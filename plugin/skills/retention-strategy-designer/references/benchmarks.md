@@ -37,7 +37,7 @@ Read this whenever a retention number is about to be quoted, targeted or compare
 
 Regional D1 medians, same population: Oceania 25.63 · NA 23.28 · Europe 22.20 · Middle East 21.90 · Central America 21.37 · South America 20.09 · Africa 18.52 · Asia 17.50. Asia D7 median 2.68%, D30 0.53% against Oceania 1.39.
 
-**[corrected]** Cite that table, never the report's prose: "the top 1% exceed 45% in every region" is false for Africa (P99 D1 = 43.30%) and "Asia and Africa trail slightly below 19%" overstates Asia. Only 8 regions appear in the published regional table despite the 9-region scope, and the page is a living document.
+Cite that table, never the report's prose: "the top 1% exceed 45% in every region" is false for Africa (P99 D1 = 43.30%) and "Asia and Africa trail slightly below 19%" overstates Asia. Only 8 regions appear in the published regional table despite the 9-region scope, and the page is a living document.
 
 **PC, same report** (3,582 games, ≥100 MAU and 4+ months live, 2025 data): D1 median ~7%, D30 ~0.2–0.25%, DAU/MAU 4–5%, playtime 32–33 min/day over ~18-min sessions. D7 is **[contested]** — 1.1–1.3% on the HTML page against 1.7–1.8% in the PDF — and D1/D30 were revised down (9%→7%, 0.3%→0.2–0.25%) between the January and August 2026 versions, so date any PC figure to the version read.
 
@@ -74,7 +74,7 @@ Gaming D30 5% against the GameAnalytics median 0.68–0.79% is ~7× from populat
 
 **Population:** panel-**modelled estimates**, not measured analytics; top 25 games *by revenue*, install cohorts · Sensor Tower. Top-25 casual, December 2025: D1 ~30% / D7 14.9% / D30 7–8%. Top-25 midcore: D1 44–45% / D7 20.9% / D30 11–12% / D365 4–5%. Per-title January-2026 cohort estimates (H1 2026 Digital Gaming Market Index, https://sensortower.com/blog/h1-2026-digital-gaming-market-index): Royal Match D1 60.9 / D7 31.5 / D30 17.8 / D180 6.8 · Whiteout Survival D1 42.7 / D7 14.1 · MONOPOLY GO! D1 22.6 / D180 1.76.
 
-14.9% sits between P90 (11–12%) and P99 (25–28%): a designer told to hit it is told to reach roughly the 95th percentile. **[corrected]** That 14.9% and the "top-25 casual D7 declining since early 2022" trend come from two different Sensor Tower reports and must not be merged; and do not state "hybridcasual out-retains hypercasual" as a durable rule — in the same H1 2026 per-title data the hypercasual leader out-retains every listed hybridcasual leader at D7.
+14.9% sits between P90 (11–12%) and P99 (25–28%): a designer told to hit it is told to reach roughly the 95th percentile. That 14.9% and the "top-25 casual D7 declining since early 2022" trend come from two different Sensor Tower reports and must not be merged; and do not state "hybridcasual out-retains hypercasual" as a durable rule — in the same H1 2026 per-title data the hypercasual leader out-retains every listed hybridcasual leader at D7.
 
 ## East Asia, and the Korea proxy
 

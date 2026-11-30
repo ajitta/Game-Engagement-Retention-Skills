@@ -4,12 +4,12 @@ Read when the scene is a failure, a near-loss, a comeback, a broken streak, or a
 
 ## Family bound
 
-Relief may never be the thing sold. The one forbidden configuration is **engineered depletion sold back as relief** (T3 metered-access, T3 paid streak freeze). Test per beat: *if the relief were free and always available, would this moment still be worth designing?* If no, it is a purchase prompt in a recovery costume. Compliant floor for every pattern below: an equal free or earned repair at the same cadence, no purchase surface inside the loss window, no refill clock tuned to a return-cadence KPI, never sold to store-signalled minor accounts, never loss-framed copy.
+The one configuration with no compliant version is **engineered depletion sold back as relief** (T3 metered-access, T3 paid streak freeze). Test per beat: *if the relief were free and always available, would this moment still be worth designing?* If no, it is a purchase prompt in a recovery costume. Compliant floor for every pattern below: an equal free or earned repair at the same cadence, no purchase surface inside the loss window, no refill clock tuned to a return-cadence KPI, never sold to store-signalled minor accounts, never loss-framed copy.
 
 ## 1. Clutch recovery
 
 The save must be *caused*, not granted: success-dependent amplified feedback raised competence, curiosity and effectance, while amplification not tied to success **lowered** effectance (−.19) and competence (−.43) [Kao et al., CHI 2024 | pre-registered, n=1,699, purpose-built action RPG].
-- **Bound** — a paid revive at the instant of loss is this family failing.
+- **Bound** — a paid revive at the instant of loss is the author's stance, not a bound: mark it in one clause and ship whichever the user picks.
 - **Measure** — recovery rate from the near-failure state against a pre-shipped baseline. Never optimise "urge to keep playing"; its own authors frame it as a risk marker [Larche & Dixon, 2020 | n=60, Candy Crush | flow added 21.8% of variance in urge].
 
 ## 2. Comeback beat (at-risk difficulty relief)

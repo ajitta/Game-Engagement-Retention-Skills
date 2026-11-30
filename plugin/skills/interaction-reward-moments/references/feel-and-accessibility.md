@@ -35,7 +35,7 @@ Voluntary playtime spanned 6.17 min (standard feedback) to 10.18 min (amplified 
 - **Sound coherence** — the paper's term, defined to include audio–visual desync ("improper sound effects and time delay between visual and audio feedback"). Sync audio to the impact frame.
 - **Camera control** — reserve camera response for heavy and finisher hits.
 
-Keep the paper's "may" — not a causal result. Scope: 16 hand-coded games, Chinese-only corpus, camera finding resting on five beat-'em-ups. **[corrected]** The two games lacking hit stop rank 39th and 40th of 44 — not the overall bottom two; ranks 43–44 do use hit stop.
+Keep the paper's "may" — not a causal result. Scope: 16 hand-coded games, Chinese-only corpus, camera finding resting on five beat-'em-ups. The two games lacking hit stop rank 39th and 40th of 44 — not the overall bottom two; ranks 43–44 do use hit stop.
 
 ## The impact sequence — craft defaults to open at
 
@@ -121,8 +121,6 @@ When a device cannot afford the full stack, **cut layers, never timing**. Every 
 ## Numbers that do not exist
 
 No transferable range is published in the source research for hit-stop duration in ms, shake amplitude or decay, particle count, haptic pulse duration or intensity, or camera-impulse magnitude. Seki & Ishikawa parameterised eight visual and temporal properties but report no usable values. Do not emit a ms range as if it were a benchmark.
-
-**"Not published" is not "not answerable."** The craft-default tables above exist exactly because this section is true: they are dials a designer opens at and tunes, and they ship with that label attached. Declining to name a millisecond leaves the designer with nothing to build, which is a worse answer than a labelled starting point. The distinction the reader needs is between a number measured in a population and a number chosen by a designer — give the number, and say which kind it is.
 
 **Calibrate instead of quoting.** Averaging the settings chosen by 16 in-house adjusters achieved **>80% "optimal" ratings from new users** [Seki & Ishikawa | adjust N=16, validation N=116]. The procedure: ~16 people tune the effect in-build, ship the average as default, ship the slider, err low.
 
