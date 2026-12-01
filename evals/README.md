@@ -203,6 +203,16 @@ every list item and fails any over two. It replaced the judge's reading of that 
 between runs. The script is not an invariant check and does not run in CI; it runs on a
 saved transcript.
 
+`scripts/answer-features.py` counts four answer features that decide most gate verdicts,
+from the answer text alone: an intake message where a deliverable was due, text between
+the label line and the first `##` (the refusal preamble), a compliance stamp ("already
+true", "이미 충족", ✓), and a mechanic-family slug or tier code. It costs no judge call and
+does not vary between judges, so read these counts before the LLM verdicts when two arms
+differ. Re-judging the same 90 answers moved 4 of 30 tp verdicts and 1 of 60 fp verdicts
+(2026-12-01); none of the four features moves that way. A
+feature present is not a verdict: an intake message is correct for an underspecified
+prompt. Like the bullet counter, it is not an invariant check and does not run in CI.
+
 `anti-fabrication.md` is a **penalty** grader, and it exists because LLM judges reward
 comprehensive-looking output: a baseline that invents "week 1, two engineers, +5% D1"
 reads as rigor. Every ship week, headcount, cost, untagged benchmark, out-of-band effort

@@ -13,6 +13,7 @@ The version here is the `version` field of `.claude-plugin/plugin.json`. An inst
 
 ### Tooling
 
+- **`scripts/answer-features.py` counts the answer features that decide most gate verdicts** — intake-only reply, refusal preamble, compliance stamp, slug or tier-code leak — from saved answers, with no judge call. Checked against 288 saved answers of 2026-11-30/12-01. The same day showed that the tp judge flips 4 of 30 verdicts on a re-judge, so arm differences of that size are now read on these counts first (`evals/README.md`).
 - **`scripts/release.sh` now creates the GitHub Release.** It pushed the branch and the tag but left the Releases page alone, so 3.6.1 was tagged while GitHub still showed 3.6.0 as Latest; that release was created by hand. The script now checks `gh` and its login before pushing anything, takes the notes from the version's CHANGELOG entry, creates the release with the version as title and marks it Latest. An existing release for the tag is left as is.
 
 ## [3.6.1] — 2026-11-04
