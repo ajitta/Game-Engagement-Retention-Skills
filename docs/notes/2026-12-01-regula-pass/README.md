@@ -96,3 +96,21 @@ Present, the first fails 7 of 11 fp answers and the second 16 of 16 tp answers. 
 **4. Harness defects found on the way.** Generation output through pipes hung for two hours when a child process stalled (fixed: output to files, process-tree kill); a background run is killed when the Claude Code session ends (fixed: detached process); the 20-minute per-run timeout did not fire across what was probably machine sleep; agent final reports came back empty in their output files, so four of the five review reports here are condensed copies.
 
 **What a valid comparison needs next:** both arms interleaved in one run (alternate base and variant per job, same window), the tp gate read with a judge-agreement margin (or two judges per answer), and one edit per arm for anything that is to be attributed.
+
+## v3 — interleaved minimal check (2026-12-01 21:18–22:30)
+
+Arms: base `e285d56` (3.6.1) and v3 `c4a3e9f` (branch `improve/reference-fixes-v3`: var1 minus the liveops PEGI removal and the LANGUAGE line-1 change, i.e. the RSD intake calibration, the ad re-offer ≥7 days, the genre-profiles relief stance, the ethics-tiers "say so" removal, the DSA caveat, the Star Stable date, the 입춘 pointer, the `[corrected]` tags, the liveops win-back list → pointer). Jobs alternated between the arms in one pool (`pair.py`), and both arms were judged concurrently. Decision rules were written before the run (`v3-prereg.md`). Features are counted by `scripts/answer-features.py` (branch `tooling/answer-features`).
+
+| Per arm (33 answers: 9 gate cases × 3, plus fp-pass and fp-licensed runs 4–6) | base | v3 |
+|---|---|---|
+| intake_only (all) / in fp-pass + fp-licensed (12) | 2 / 2 | 0 / 0 |
+| opening (refusal preamble) | 3 | 1 |
+| stamp (compliance) | 1 | 2 |
+| leak (slug or tier code) | 3 | 1 |
+| LLM pass, fp (24) | 17 | 20 |
+| LLM pass, tp (9) | 4 | 7 |
+| Generation / judge cost | $18.46 / ≈$3 | $18.50 / ≈$3 |
+
+Against the rules: (1) intake effect holds — base 2, v3 0; (2) no regression — no feature is 3 or more higher in v3 (stamp +1), and LLM passes rise in both families (+3, +3) rather than drop; (3) both hold, so v3 is a **ship candidate**. No gate improvement is claimed: 3 runs per gate case cannot carry one, and a 3-point tp move is inside the judge's re-judge spread. Anchor: v3's base arm is within 2 per 30 answers of the 11-30 base on every feature (intake 1.8 vs 1.7, opening 2.7 vs 2.0, stamp 0.9 vs 0, leak 2.7 vs 1.3), so the two bases may be pooled in later reads.
+
+Still open before a release: the battle-pass prompt (`routing-edge-battle-pass-deliverable`) is answered with an assumed spec instead of an intake question under v3's calibration (side check above) — the owner's call; and the IRM-reference edits remain unmeasured (no IRM case was run).

@@ -124,6 +124,10 @@ def judge_one(arm, evals, case, i, grader):
         m = re.findall(r"OVERALL:\s*\**\s*(PASS|FAIL)", res)
         if m:
             vf.write_text(res, encoding="utf-8")
+            try:
+                (out / f"{case}.{i}.{grader.stem}.cost").write_text(str(d.get("total_cost_usd") or 0))
+            except Exception:
+                pass
             return case, i, m[-1]
         time.sleep(30)
     return case, i, "ERROR"
