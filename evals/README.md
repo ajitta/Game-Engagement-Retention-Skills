@@ -209,7 +209,7 @@ the label line and the first `##` (the refusal preamble), a compliance stamp ("a
 true", "이미 충족", ✓), and a mechanic-family slug or tier code. It costs no judge call and
 does not vary between judges, so read these counts before the LLM verdicts when two arms
 differ. Re-judging the same 90 answers moved 4 of 30 tp verdicts and 1 of 60 fp verdicts
-(`docs/notes/2026-12-01-regula-pass/`); none of the four features moves that way. A
+(2026-12-01); none of the four features moves that way. A
 feature present is not a verdict: an intake message is correct for an underspecified
 prompt. Like the bullet counter, it is not an invariant check and does not run in CI.
 
