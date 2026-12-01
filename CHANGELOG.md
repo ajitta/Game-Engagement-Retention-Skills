@@ -11,6 +11,27 @@ The version here is the `version` field of `.claude-plugin/plugin.json`. An inst
 
 ## [Unreleased]
 
+## [3.6.2] — 2026-12-01
+
+A dia-regula review of the three skills and an inventory of the reference files, then two confounded measurements and one interleaved one. The record, the reviews and the harness are in `docs/notes/2026-12-01-regula-pass/`.
+
+### Changed
+
+- **`retention-strategy-designer` answers a named mechanic instead of asking first.** The intake calibration's `"Design a battle pass for our shooter"` → ask example is gone, and "a named genre plus a named mechanic → assume" is now "a named mechanic → assume". The example contradicted the rule it illustrated (a guess that changes only the tuning is assumed), and `fp-pass-weeklies` failed on an intake-only reply. A battle-pass request with its tiers named now gets a spec with its guesses tagged `[assumed]`, not a question.
+- **A declined rewarded offer is not re-offered for ≥7 days** in `liveops-cadence.md` (energy bounds) and `genre-profiles.md` (hybrid-casual), matching the owner row in `games.md`; both said "after a decline in-session" or left the window open.
+- **`ethics-tiers.md` no longer tells the runtime model to "say so"** about an uncheckable T3 row — a row-writer's rule that asked for ethics prose the contract forbids.
+- **Facts:** `ethics-tiers.md` restores the DSA Art. 28 guidelines' "voluntary and does not automatically guarantee compliance" caveat from `jurisdictions.md`; `games.md` gives 2025-03-21 to the CPC principles, not to the Star Stable action; the 입춘 pointer in `liveops-cadence.md` now names `korea-fortune.md`; `[corrected]` edit tags are removed from four reference files.
+- **Cleanup:** `liveops-cadence.md`'s copy of the win-back evidence list is replaced by a pointer to its owner, `churn-and-winback.md`; the `feel-and-accessibility.md` paragraph restating the CARD rule is removed; the maintainer HTML comment in `churn-and-winback.md` moved to `CONTRIBUTING.md`.
+
+### Measured
+
+Interleaved arms (jobs alternating in one pool, judged concurrently), claude-opus-5-5 at medium effort, rules written before the run. Against 3.6.1 pooled over three runs after an anchor check (141 answers): 96 answers, at least 10 per gate case. No regression: fp 51/66 vs 76/96 (p = 0.85), tp 18/30 vs 28/45 (p = 1.0), refusal preamble 5/96 vs 11/141, compliance stamp 3/96 vs 1/141 (p = 0.31), slug/tier leak 7/96 vs 7/141 (p = 0.58). Intake-only replies 0/96 vs 8/141 (p = 0.02); on `fp-pass-weeklies` 0/13 vs 6/18 (p = 0.03). No gate improvement is claimed, and neither gate is met (fp Wilson LB 65.8%, tp 42.3%). Two earlier 10-run arms were run in different time windows from their base; answer features tracked the window, so their readings were withdrawn. Re-judging 90 base answers flipped 4 of 30 tp verdicts.
+
+### Held back
+
+- **Paid continue as the author's stance, not a bound** (`patterns-relief.md`, `moment-lenses.md`, the `genre-profiles.md` roguelite lever). It matches the owner row in `games.md`, but it is an ethics change and no eval case exercises a paid revive. It waits for one.
+- **Removing the PEGI sentence from `liveops-cadence.md`** and **a LANGUAGE line-1 clause against announcing declined parts.** Measured only in a confounded arm; not shipped.
+
 ### Tooling
 
 - **`scripts/answer-features.py` counts the answer features that decide most gate verdicts** — intake-only reply, refusal preamble, compliance stamp, slug or tier-code leak — from saved answers, with no judge call. Checked against 288 saved answers of 2026-11-30/12-01. The same day showed that the tp judge flips 4 of 30 verdicts on a re-judge, so arm differences of that size are now read on these counts first (`evals/README.md`).

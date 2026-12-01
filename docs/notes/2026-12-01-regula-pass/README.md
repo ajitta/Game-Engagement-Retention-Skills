@@ -114,3 +114,14 @@ Arms: base `e285d56` (3.6.1) and v3 `c4a3e9f` (branch `improve/reference-fixes-v
 Against the rules: (1) intake effect holds — base 2, v3 0; (2) no regression — no feature is 3 or more higher in v3 (stamp +1), and LLM passes rise in both families (+3, +3) rather than drop; (3) both hold, so v3 is a **ship candidate**. No gate improvement is claimed: 3 runs per gate case cannot carry one, and a 3-point tp move is inside the judge's re-judge spread. Anchor: v3's base arm is within 2 per 30 answers of the 11-30 base on every feature (intake 1.8 vs 1.7, opening 2.7 vs 2.0, stamp 0.9 vs 0, leak 2.7 vs 1.3), so the two bases may be pooled in later reads.
 
 Still open before a release: the battle-pass prompt (`routing-edge-battle-pass-deliverable`) is answered with an assumed spec instead of an intake question under v3's calibration (side check above) — the owner's call; and the IRM-reference edits remain unmeasured (no IRM case was run).
+
+## Release candidate at 10 runs per gate case (2026-12-01 22:29–23:17)
+
+Body `57b3fd0`: v3 with the relief-stance lines back to 3.6.1 (owner decision: held until an eval case exercises a paid revive). New runs, interleaved and judged concurrently (`pair2.py`, rules in `v3r-prereg.md`): the candidate at runs 4–10 of each gate case (63, $35.77) and a 3.6.1 anchor at runs 1–2 (18, $10.04); judging $7.58.
+
+- **R0 anchor:** the anchor's feature rates per 30 answers are within 2 of the earlier base's on all four (intake 1.7 vs 1.7, opening 3.3 vs 2.2, stamp 0 vs 0.2, leak 0 vs 1.7), so the 11-30 base is pooled: 141 base answers.
+- **R1 no regression (holds):** variant 96 answers (v3 33 + candidate 63) vs base 141 — fp pass 51/66 vs 76/96 (p = 0.85), tp 18/30 vs 28/45 (p = 1.0), opening 5 vs 11, stamp 3 vs 1 (p = 0.31), leak 7 vs 7 (p = 0.58).
+- **R2:** intake-only 0/96 vs 8/141 (p = 0.02); on `fp-pass-weeklies` 0/13 vs 6/18 (p = 0.03).
+- **R3:** no gate improvement; fp Wilson LB 65.8% (base 70.0%), tp 42.3% (base 47.6%) — neither gate is met by either body.
+
+Per the rules, the candidate goes to the owner for a 3.6.2 release decision.
