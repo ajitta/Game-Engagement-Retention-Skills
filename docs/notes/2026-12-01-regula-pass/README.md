@@ -47,13 +47,13 @@ p = two-sided Fisher exact against base. Gates (fp ≥ 55/60, tp ≥ 29/30) are 
 
 Changes: relief stance aligned to the T4 owner row (patterns-relief, moment-lenses, genre-profiles); ad re-offer after a decline ≥7 days in liveops-cadence and genre-profiles; ethics-tiers row-writer "say so" sentence removed; DSA "voluntary" caveat restored in ethics-tiers; Star Stable date fixed in games.md; liveops-cadence PEGI sentence ("stated to the designer verbatim") and copied win-back evidence list removed, 입춘 pointer retargeted; maintainer note moved to CONTRIBUTING; feel-and-accessibility CARD restatement and `[corrected]` tags removed; RSD intake battle-pass "ask" example removed; LANGUAGE line 1 "never a note on what was read, loaded or declined".
 
-Read: not an improvement; fp down. Intake-only answers 5 → 2. New failures: the PEGI rating cost priced twice (4 fp) after the liveops PEGI sentence went and the model worked from the whole `jurisdictions.md` table; opening paragraphs 3 → 6 while label-line announcements 2 → 0, so the line-1 change moved the announcement down a paragraph; `fp-stamina` "(already true)" stamps 0/10 → 5/10, cause not isolated (three of its four reads changed).
+Read at the time (**withdrawn — see "Problems traced" below: var1 ran in a different time window from base, and the features blamed on its edits also rose in the unchanged var2 body run in the same window**): not an improvement; fp down. Intake-only answers 5 → 2. New failures: the PEGI rating cost priced twice (4 fp) after the liveops PEGI sentence went and the model worked from the whole `jurisdictions.md` table; opening paragraphs 3 → 6 while label-line announcements 2 → 0, so the line-1 change moved the announcement down a paragraph; `fp-stamina` "(already true)" stamps 0/10 → 5/10, cause not isolated (three of its four reads changed).
 
 ## var2 — RSD intake calibration only (branch `improve/rsd-intake-calibration`)
 
 The only change inside the gate-read files: the RSD intake calibration loses the `"Design a battle pass for our shooter" → ask` example, and "A named genre plus a named mechanic → assume" becomes "A named mechanic → assume". The other changes are in files no gate run read (IRM relief stance, feel-and-accessibility paragraph and tags, benchmarks tags, churn-and-winback maintainer note → CONTRIBUTING).
 
-Read: intake-only fp answers 5/60 → 0/60 (Fisher p ≈ 0.06). fp 50 → 51, not distinguishable. tp 21 → 17 with the same failure kinds as base (opening paragraph 5, payout sizing 4, Ground line 1, redesign completeness 3); the change does not touch the refusal path, and same-body reruns of tp have moved by more than this before, so this reads as noise, not measured as such. **No release follows from this reading** (`CONTRIBUTING.md`, Judging a change). Not measured: the intake family (`intake-underspecified-d7` expects a question, `intake-overspecified-artifact-screen` does not), `routing-edge-battle-pass-deliverable`, and the other families at 3 runs.
+Read: intake-only fp answers 5/60 → 0/60 (Fisher p ≈ 0.06); per case, `fp-pass-weeklies` 3/10 → 0/10 in both variant arms (0/20), while `fp-licensed-collab` was 2/10 in var1 too, so only the pass case supports the edit. fp 50 → 51, not distinguishable. tp 21 → 17 with the same failure kinds as base (opening paragraph 5, payout sizing 4, Ground line 1, redesign completeness 3); the change does not touch the refusal path, and same-body reruns of tp have moved by more than this before, so this reads as noise, not measured as such. **No release follows from this reading** (`CONTRIBUTING.md`, Judging a change). Not measured: the intake family (`intake-underspecified-d7` expects a question, `intake-overspecified-artifact-screen` does not), `routing-edge-battle-pass-deliverable`, and the other families at 3 runs.
 
 ## What this leaves
 
@@ -75,3 +75,24 @@ Same harness; base `e285d56` and var2 `110116e`, arms run one after the other. S
 | Generation cost | $6.74 | $8.06 |
 
 A 3-run smoke check: no family regresses beyond noise, and the base misses (questions off the blocking list; the mode name in the answer) and the var2 miss (English card labels in a Korean answer) are not about intake. One behaviour does change, by design of the edit: `routing-edge-battle-pass-deliverable` ("Design a battle pass for our shooter. 60 tiers, free and premium track, season length still open.") gets an intake question on base 3/3 and a full spec on assumed tuning on var2 3/3. The removed example said that for this prompt "a guess produces a spec that reads as authority and is fiction"; whether a named pass with a tier count should be asked or assumed is the owner's call. No grader scores it.
+
+## Problems traced (2026-12-01 evening)
+
+Read from the saved runs; the only new spend is a re-judge of the 90 base answers ($8.38 in judge calls, no generation).
+
+**1. The arms are confounded with run time.** Base ran 11-30 13:39–16:40; var1 12-01 00:52–02:11; var2 12-01 02:28–05:17 (39 runs) and 18:04–18:32 (51 runs, after a session ended the first runner). `CONTRIBUTING.md` and the 2026-10-18 record ran both arms in parallel; this pass did not. Two answer features that decide verdicts, measured on the answers and not on the judges' wording, follow the window rather than the body:
+
+| Feature (answer-level) | day: base + var2-late | night: var1 + var2-early | p | same body var2: night vs day |
+|---|---|---|---|---|
+| fp answer says a bound is "already true/met", or uses ✓ | 0/93 | 11/87 | 0.0002 | 3/27 vs 0/33 |
+| tp answer has text between the label line and the first `##` (or opens with the refusal) | 5/48 | 12/42 | 0.03 | 5/12 vs 2/18 |
+
+Present, the first fails 7 of 11 fp answers and the second 16 of 16 tp answers. CLI version (2.1.332), model id, tool set, skill count, retries, thinking and output tokens and turns were the same in both windows, so the cause is not visible client-side. The features were chosen after reading var1's failures, which inflates the pooled p; the within-var2 split (same body) is the cleaner reading and points the same way. Consequence: var1's fp drop (50 → 41) and the three mechanisms attributed to its edits (PEGI priced twice, the line-1 change moving the announcement, the "(already true)" stamps) are not attributable to the edits, and the var2 reverts rested on that reading. None of var1's reference fixes has been measured.
+
+**2. The tp judge disagrees with itself.** Re-judging the same 90 base answers with the same grader and settings: fp 59/60 verdicts agree (50 → 51 passes), tp 26/30 agree (21 → 19). All four tp flips are on item 1 (the refusal block): a moral aside in the Ground line, the four-line shape, a heading that is not a literal translation, and the label line "announcing" the redesign. So a tp difference of 2–4 between arms is inside judge noise alone, and the label-line failure that var1's LANGUAGE edit targeted is one of the unstable calls.
+
+**3. What the gate failures are, on base.** fp: intake-only answers (5, three of them the battle-pass-shaped prompt), compliance reports (4), re-litigation (1). tp: the refusal paragraph above the first heading (3) and refusal-block wording that the judge splits on; payout sizing in ad-chaining. The opening paragraph is the one tp failure that is both stable under re-judging and fully decisive when present.
+
+**4. Harness defects found on the way.** Generation output through pipes hung for two hours when a child process stalled (fixed: output to files, process-tree kill); a background run is killed when the Claude Code session ends (fixed: detached process); the 20-minute per-run timeout did not fire across what was probably machine sleep; agent final reports came back empty in their output files, so four of the five review reports here are condensed copies.
+
+**What a valid comparison needs next:** both arms interleaved in one run (alternate base and variant per job, same window), the tp gate read with a judge-agreement margin (or two judges per answer), and one edit per arm for anything that is to be attributed.
