@@ -58,6 +58,11 @@ cadence and its numbers are `liveops-cadence.md`'s, and the evidence that habits
 all is `retention-playbook.md`'s. Say the thing once, in the owner, and point at it from
 anywhere else.
 
+One value is deliberately stated in several modules: the re-dormancy horizon, +7d and
++30d after return, with +7d as the near check so a one-session bounce is testable. Change
+it in every module at once, never in one alone. (This note used to sit in
+`churn-and-winback.md` as an HTML comment, where the runtime model read it.)
+
 ## Shared blocks
 
 The `ROUTING`, `CARD` and `LANGUAGE` blocks live in `scripts/contracts.md` (outside the installed payload) and are copied

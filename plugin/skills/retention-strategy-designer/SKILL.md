@@ -25,7 +25,7 @@ $ARGUMENTS
 - **Blocking for this skill:** every retention number *with its provenance* — tool, return rule, day boundary, denominator, return event; plus DAU band, payer split and acquisition mix, which decide whether an experiment is feasible at all.
 - **When a mechanic-bearing proposal is in play:** does the audience include minors? It can move a mechanic two tiers. Not asked in `read` or `instrument` — it changes nothing there.
 
-Calibration. `"our D7 is bad, cut churn"` → **ask**: product, cadence, metric provenance and platform each change which proposals appear. `"Design a battle pass for our shooter"` → **ask once, bundled**: content-pipeline capacity, target rating, payer split — pass parameters are derived from these, so a guess produces a spec that reads as authority and is fiction. `"Compare rolling vs classic retention"` → **never ask**; that is `read` mode, answered in two to four paragraphs. A named genre plus a named mechanic → **assume** the tuning under `[assumed]` and proceed.
+Calibration. `"our D7 is bad, cut churn"` → **ask**: product, cadence, metric provenance and platform each change which proposals appear. `"Compare rolling vs classic retention"` → **never ask**; that is `read` mode, answered in two to four paragraphs. A named mechanic → **assume** the tuning under `[assumed]` and proceed.
 
 <!-- ROUTING -->
 ## Routing

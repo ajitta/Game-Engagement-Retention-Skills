@@ -1,0 +1,31 @@
+# dia-regula — retention-strategy-designer (SKILL.md outside shared blocks + references/) — condensed copy of the agent report (all findings kept)
+
+Review only, no file changed; own check, not independent. Target from README.md and contracts.md, not user's words. Reading adds: README card example defines user-harm metric / return event / kill threshold; followed README:106 + SKILL.md (no ethics bullet) over README:10, :59.
+
+1. Three-module cap conflicts with read instructions (Rule 1; Structure 1). SKILL.md:14 cap + fallback; :82 "do not defer that half … pull the `economics` frame into the same answer" (retention-economics.md not read by strategy/cadence/calendar); references self-open: experiments.md:3 "any card's Measure / Guardrails / Kill if bullets" (+ SKILL.md:102 points there), metric-definitions.md:3 "any time a user pastes a figure", benchmarks.md:3 "including when the user pastes one at you", genre-profiles.md:3 "when a cadence is about to be recommended", churn-and-winback.md:58 "reproduce both from `jurisdictions-korea.md` before proposing one". Cap status/precedence unstated. Minor: "Each mode names its three" but read/instrument name two.
+2. Intake ≥5 cases as chained sentences (Structure 3; Rule 2). :22–25 ask/assume, then "**Blocking for this skill:** every retention number *with its provenance*" undefined; non-interactive "assume everything" covers provenance vs :92 "A diagnosis without the day convention and the denominator is not a diagnosis" and read row :76 "stop if unknown"; benchmarks.md:21 "when a user quotes a number, first ask which of the five they can supply" vs "Never ask twice". Needs sub-items: interactive, non-interactive, read, missing provenance.
+3. Calibration examples decide same case oppositely (Rule 1). :28 "Design a battle pass for our shooter → ask once, bundled" vs "A named genre plus a named mechanic → assume"; asked items (pipeline capacity, target rating) not in Required (:24).
+4. Guardrail count and "user-harm" conflict (Rule 4). :104 "two to three per card, at least one … user-harm" incl. opt-out/uninstall/refund vs experiments.md:30–34 "Mandatory guardrails — all of these" (6+), user-harm limited to spend concentration, review keywords, minors' share.
+5. "Return event" two things (Rule 4). :90 designed value event ("App-open, session-start, push-tap and notification-click never qualify") vs :92 measurement axis; metric-definitions.md:14 "any session / critical event"; vendor benchmarks count any session.
+6. cadence jurisdiction file choice split, undefined cases (Rule 1; Structure 3; Rule 4). :77 "jurisdictions-korea.md for Korea, jurisdictions.md otherwise" vs :84 "korea-market.md replaces the jurisdiction file unless a T1, T2a or T2b candidate is present" (exception in exception; "candidate" undefined); multi-market and non-Korean market naming a Korean mechanic undefined.
+7. Legal claims outside jurisdiction files (Structure 2; Rule 4): genre-profiles.md:13 (§33(2), §33-2, Brazil Lei 15.211), liveops-cadence.md:75 (PEGI), :125 (§50, 전자상거래법), churn-and-winback.md:58, retention-economics.md:49 (15 s / 5 s), metric-definitions.md:73. strategy/calendar/economics read no jurisdiction file.
+8. Assumptions test stated three ways (Rule 4): :22 tuning-only guess; "would change the answer if wrong"; README "would change which proposals you get".
+9. Fixed sections per mode undefined (Rule 1): read row :76 silent on Assumptions ("always present"); cadence/calendar/economics/instrument silent on Order/Measurement plan; steps 6–7 (:102, :104) "per card" in modes without cards.
+10. Step 5 fallback (:100 "an unfilled field is deleted, never shipped as a placeholder") vs CARD :158 "Every card carries every tagged bullet". Rule 1.
+11. Failed read reported in two places: :15 one line + Basis vs :108 Basis only; CARD Assumptions "never opens with what the skill could not do". Rule 4.
+12. "Re-dormancy" named for the opposite: churn-and-winback.md:99 "the share of reactivated users still active at +7d and +30d" (also experiments.md:54, liveops-cadence.md:135, SKILL.md:102). Kill direction can flip. Rule 4.
+13. "Kill if" vs rollback trigger: experiments.md:81 "Trigger fires on | Guardrails plus crash/ANR — never the primary metric" vs card Kill if (:102), README example, retention-economics.md:30 on primary metric. Rule 4.
+14. Two citation formats: benchmarks.md:22 five fields, metric-definitions.md:75 five; CARD :154 four. Rule 4.
+15. liveops-cadence.md:73 "cumulative-count calendar (day 1..N counted by visits, not by dates)" vs :75 advice "against cumulative-day dailies". Rule 4.
+16. Win-back has two homes: liveops-cadence.md:3 and §7 vs SKILL.md:84 → strategy + churn-and-winback.md; cadence row :77 omits. Rule 4.
+17. "Dormant" defined twice: retention-playbook.md:60 "many cycles missed" vs churn-and-winback.md:39 "current gap > the longest gap this player has ever returned from". Structure 2.
+18. "User" = requester (:22, :181) and end user (:90, CARD); requester also "client" (:82), "designer", "reader". Rule 4.
+19. liveops-cadence.md:169 "Refuse to supply these" uses ethics-tier word for missing numbers. Rule 4.
+20. churn-and-winback.md:93 "Absence-penalty framing and loss-copy … are T2b/T3 families" without index family names. Rule 4.
+21. Restated: :112 restates CARD :144 outside markers (can drift); "During generation, not as a filter" ×3 (:100, :108, :110); "From memory" :15 and :108; :182 "Never average across benchmark rows" no reason (reason at benchmarks.md:23). Rule 3 + Structure 2.
+22. Maintainer note read at runtime: churn-and-winback.md:100 "Do not change it in one module alone." Rule 3.
+23. experiments.md:79 "one full daily cycle including a weekend day" ambiguous. Rule 2.
+
+Holds: shared-file claims check out; frontmatter caps 1,023/1,024 and 1,501/1,536.
+Leads: calibration examples (:28) → one rule with labelled cases (also clears 3); Reads cell listing conditional reads would let swap rule (:84) go.
+Open: (1) pointer in reference counts against cap? :14 vs :82; (2) non-interactive: assume provenance or stop?; (3) multi-market cadence jurisdiction file; (4) Kill if = rollback trigger?; (5) guardrail set and user-harm metrics; (6) read keeps Assumptions?; (7) win-back strategy or cadence?; (8) do liveops-cadence/genre-profiles count as jurisdiction reference?; (9) rename re-dormancy?

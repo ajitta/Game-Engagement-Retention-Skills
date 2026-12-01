@@ -43,7 +43,7 @@ Run these on each proposal **as it is drafted**, never as a filter pass afterwar
 
 Triggered by "directed at or likely accessed by", not by a declared target audience; from June 2026 the store may assert the age for you. Answer yes when minors are declared, likely (rating, art style, platform, an existing under-18 cohort in the data), or store-signalled.
 
-- **EU DSA Art. 28 guidelines (2025-07-14):** streaks, autoplay, push **default off**; persuasive design aimed predominantly at engagement removed; accounts private by default.
+- **EU DSA Art. 28 guidelines (2025-07-14):** streaks, autoplay, push **default off**; persuasive design aimed predominantly at engagement removed; accounts private by default. Following them "is voluntary and does not automatically guarantee compliance," yet the Commission uses them to assess Art. 28(1) compliance.
 - **Brazil Lei 15.211 (in force 2026-03-17):** paid random items **prohibited outright** where the rating admits minors or access is likely; fines to 10% of Brazilian group revenue, capped R$50m per infraction.
 - **China 未成年人网络保护条例 Art. 44:** per-transaction and per-day spend caps by age band.
 - **US:** Texas SB 2420 — store age signal, re-consent when the app adds monetization; CA SB 243 — three-hour break reminders.
@@ -90,7 +90,7 @@ A failed check is not a refusal: redesign the item until the check passes and sh
 
 ## Every T3 row carries a numeric or observable compliant spec
 
-A T3 row whose spec cannot be checked against a build is a ban wearing a spec's clothes. Every T3 row states a numeric threshold or a test a reviewer can run against a build — which makes "energy is forbidden" literally unwritable. Observable counts: *no surface displays or animates a broken streak — testable by inventorying 72h of messages on a broken test account.* A T3 row you cannot check that way is not a spec: say so and name the alternative deliverable. Where a family has no compliant configuration, the row says so and names that alternative (companion farewells: closure summary plus clean exit).
+A T3 row whose spec cannot be checked against a build is a ban wearing a spec's clothes. Every T3 row states a numeric threshold or a test a reviewer can run against a build — which makes "energy is forbidden" literally unwritable. Observable counts: *no surface displays or animates a broken streak — testable by inventorying 72h of messages on a broken test account.* Where a family has no compliant configuration, the row says so and names that alternative (companion farewells: closure summary plus clean exit).
 
 ## Compliant-spec index
 

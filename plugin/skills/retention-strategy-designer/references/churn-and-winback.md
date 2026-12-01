@@ -97,7 +97,6 @@ Ethics: a returning-player offer is a mechanic-bearing proposal. Read `${CLAUDE_
 - **Define dormancy per player** (above), and record the dormancy length at reactivation — a 5-day and a 90-day returner belong in different cells.
 - **Randomized holdout of equally lapsed users, matched on dormancy length and lapse cause.** Not pre/post: a smile in the curve is the arithmetic of resurrection plus survivorship and is produced by anything that brings lapsed users back, including a marketing burst.
 - **Primary metric = re-dormancy**, i.e. the share of reactivated users still active at **+7d and +30d after return**, against the holdout — not the comeback click, because reactivation rate is trivially inflatable by a large enough bribe. **A resurrected user who bounces in one session is a failed resurrection.**
-<!-- Maintainer note: +7d/+30d is the one re-dormancy horizon every module states; the near check is +7d so the one-session bounce above is testable. Do not change it in one module alone. -->
 - Guardrails: notification opt-out rate, uninstall, support complaints, refund rate, and re-lapse *speed* (median gap after return vs before).
 - Report the resurrected cohort separately in every curve. Never merge them into new or current.
 - Novelty guard: observe at least two full weekly cycles and re-measure at week 3–4 (`${CLAUDE_SKILL_DIR}/../retention-strategy-designer/references/experiments.md`).
