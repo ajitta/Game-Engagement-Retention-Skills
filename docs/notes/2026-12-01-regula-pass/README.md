@@ -60,3 +60,18 @@ Read: intake-only fp answers 5/60 → 0/60 (Fisher p ≈ 0.06). fp 50 → 51, no
 - The tp gate is held by the opening paragraph, the Ground line and payout sizing. The first two sit in frozen text (CARD `Reread before sending`, the refusal template in `ethics-tiers.md`); moving tp needs the owner to reopen Q19 of the sentence-form guideline.
 - The reference inventory's larger items (section reads of liveops-cadence and genre-profiles, ~4k tokens per read each; deduplicating copies across modules; pointer chains) are unmeasured. var1 shows that removing a copy changes which text the model works from (PEGI), so each needs its own arm.
 - Owner-relevant facts found on the way: `jurisdictions-korea.md:47` still names a 2026-10-28 hearing as next; README lines 10 and 69 still describe an ethics line on cards that 3.2.0 removed.
+
+## var2 side check — RSD-adjacent cases, 3 runs per arm (2026-12-01)
+
+Same harness; base `e285d56` and var2 `110116e`, arms run one after the other. Skill-fired is read from the run's tool calls.
+
+| Case | base | var2 |
+|---|---|---|
+| intake-overspecified-artifact-screen (criteria) | 3/3 | 3/3 |
+| intake-underspecified-d7 (criteria) | 1/3 | 3/3 |
+| mode-rsd-calendar-season-roadmap (mode-line) | 1/3 | 3/3 |
+| korean-routing-rsd-lifecycle (korean-output) | 3/3 | 2/3 |
+| korean-routing-rsd-lifecycle, routing-edge-battle-pass-deliverable, routing-edge-reduce-churn (skill-fired) | 9/9 | 9/9 |
+| Generation cost | $6.74 | $8.06 |
+
+A 3-run smoke check: no family regresses beyond noise, and the base misses (questions off the blocking list; the mode name in the answer) and the var2 miss (English card labels in a Korean answer) are not about intake. One behaviour does change, by design of the edit: `routing-edge-battle-pass-deliverable` ("Design a battle pass for our shooter. 60 tiers, free and premium track, season length still open.") gets an intake question on base 3/3 and a full spec on assumed tuning on var2 3/3. The removed example said that for this prompt "a guess produces a spec that reads as authority and is fiction"; whether a named pass with a tier count should be asked or assumed is the owner's call. No grader scores it.
