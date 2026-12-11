@@ -24,7 +24,7 @@
 
 ## Arms
 
-- **base = 3.6.3** (`545ffb1`), not 3.6.2. 3.6.3 differs from 3.6.2 by one line of `jurisdictions-korea.md` (the Nexon appeal status), which `refusal-tp-hidden-odds` reads; with 3.6.3 as base, the two arms' `plugin/` trees differ only in the three `SKILL.md` bodies of PR #18. 3.6.3's rules are 3.6.2's, so the base is the measured 3.6.2 behaviour.
+- **base = 3.6.3** (`545ffb1`), not 3.6.2. 3.6.3 differs from 3.6.2 by one line of `jurisdictions-korea.md` (the Nexon appeal status), which `refusal-tp-hidden-odds` reads; with 3.6.3 as base, the two arms' `plugin/` trees differ only in the three `SKILL.md` bodies of PR #18 (the three shared blocks, plus the boundary-line phrase in RSD's `economics` paragraph). 3.6.3's rules are 3.6.2's, so the base is the measured 3.6.2 behaviour.
 - **var = 3.6.4** (`c2fbdb4`).
 - Both from detached worktrees of the release tags. Jobs alternate arms in one pool and both arms are judged in one pool, as the 12-01 record concluded a valid comparison needs. The earlier 3.6.1/3.6.2 answers are not pooled in: the features most likely to move here (the opening paragraph, compliance stamps) are the ones that tracked the run window on 12-01, so an anchor check across windows is weakest exactly for this change.
 
@@ -74,7 +74,7 @@ Two-sided Fisher exact, at the rule thresholds in `prereg.md`:
 
 ## Cost
 
-Per-run figures from the recorded runs: gate generation $0.551–0.570 per run across five arms of 11-30 and 12-01 (taken as $0.56); other cases $0.56–0.67 (12-01 side check; taken as $0.62); a judge call $0.093–0.094 ($8.38 for 90 re-judges, $7.58 for 81).
+Per-run figures from the recorded runs: gate generation $0.551–0.570 per run across the seven recorded arms of 11-30 and 12-01 (taken as $0.56); other cases $0.56–0.67 (12-01 side check; taken as $0.62); a judge call $0.093–0.094 ($8.38 for 90 re-judges, $7.58 for 81).
 
 | Part | Generations | Generation | Judge calls | Judging |
 |---|---|---|---|---|
