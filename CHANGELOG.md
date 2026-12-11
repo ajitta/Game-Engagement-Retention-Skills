@@ -11,6 +11,14 @@ The version here is the `version` field of `.claude-plugin/plugin.json`. An inst
 
 ## [Unreleased]
 
+### Evals
+
+- **`routing-edge-battle-pass-deliverable` now grades the answer, not only the route.** The owner decided on 2026-12-11 to keep the 3.6.2 intake behaviour: a battle pass with its tiers and tracks named gets a spec on assumed tuning, not a question. The case had only `skill-fired.md`, so nothing checked that. A new `criteria.md` (llm_judge, with-only) passes a `Field | Value` pass spec with 60 tiers and both tracks, the season length tagged `[assumed]` with a one-line basis (the sizing rule, the capacity rule or a reference cadence), plus acceptance bounds, reviewer flags and one worked fill. It fails an intake-only answer, a spec that also asks for the season length, and a season length stated as settled with no tag. No skill changed, so there is no version bump.
+
+### Measured
+
+Nothing. No saved answers for this case are in the repository, and no new generation was run.
+
 ## [3.6.3] — 2026-12-11
 
 ### Fixed
