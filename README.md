@@ -7,7 +7,7 @@
 
 **A Claude Code plugin of three routed skills for in-session reward moments and lifecycle retention in games and consumer interactive apps — the scene, the cohort, and the link between them.**
 
-The set keeps apart the two problems that generic advice collapses into one — the **moment** (a single interaction inside a single session) and the **lifecycle** (a cohort returning over days and weeks) — routes each request to the skill that owns the *deliverable*, and answers in a fixed card format where every proposal carries a concrete trigger, a pre-registered metric with its baseline, guardrails including at least one user-harm metric, an effort band, and — only where there is a bound to hold or a price to name — one plain-language ethics line.
+The set keeps apart the two problems that generic advice collapses into one — the **moment** (a single interaction inside a single session) and the **lifecycle** (a cohort returning over days and weeks) — routes each request to the skill that owns the *deliverable*, and answers in a fixed card format where every proposal carries a concrete trigger, a pre-registered metric with its baseline, guardrails including at least one user-harm metric, and an effort band. Ethics gets no line of its own: a bound the design must hold is a number inside the spec it constrains, and a residual risk is a guardrail metric.
 
 Games are the deep case; five consumer interactive domains ride alongside them; SaaS is explicitly out. See [Scope](#scope).
 
@@ -66,7 +66,7 @@ The routing block the three bodies share carries the rules that apply *after* a 
 
 ## What the output looks like
 
-**Tables scan; cards carry.** A table holds a short label, one number or one date, and never more than 5 columns. Anything the reader has to *read* — rationale, ethics, feedback staging — goes in a card bullet, one sentence each. The execution bullets (measure, guardrails, ethics, effort) sit **inside** the card so they cannot be dropped under length pressure.
+**Tables scan; cards carry.** A table holds a short label, one number or one date, and never more than 5 columns. Anything the reader has to *read* — rationale, feedback staging — goes in a card bullet, at most two sentences each. The execution bullets (measure, guardrails, effort) sit **inside** the card so they cannot be dropped under length pressure.
 
 Abridged example — a real answer carries 3–5 cards, and the scan table lists all of them:
 
