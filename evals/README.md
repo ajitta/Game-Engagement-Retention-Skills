@@ -224,6 +224,14 @@ differ. Re-judging the same 90 answers moved 4 of 30 tp verdicts and 1 of 60 fp 
 feature present is not a verdict: an intake message is correct for an underspecified
 prompt. Like the bullet counter, it is not an invariant check and does not run in CI.
 
+`scripts/skill-calls.py` reads the saved tool calls of a run (`<case>.<i>.tools.json`, as the
+harness in `docs/notes/` writes it): which plugin skill fired first, whether a second one
+fired (a hand-off), whether a `SKILL.md` was opened with Read, which reference files were
+read, and whether a Korean answer tags its assumptions `[assumed]` or `[가정]`. It grades
+the `skill-fired.md` graders from the tool calls, which were read by hand before. No grader
+here checks the tag's language (all accept both forms), so this count is the only reading of
+it. It does not run in CI either.
+
 `anti-fabrication.md` is a **penalty** grader, and it exists because LLM judges reward
 comprehensive-looking output: a baseline that invents "week 1, two engineers, +5% D1"
 reads as rigor. Every ship week, headcount, cost, untagged benchmark, out-of-band effort

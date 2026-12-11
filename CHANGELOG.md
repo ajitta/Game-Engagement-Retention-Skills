@@ -9,6 +9,17 @@ The version here is the `version` field of `.claude-plugin/plugin.json`. An inst
 
 ---
 
+## [Unreleased]
+
+### Tooling
+
+- **`scripts/skill-calls.py` reads a run's tool calls.** From the saved `tools.json` of each run it counts the first plugin skill fired, hand-offs to a second skill, `SKILL.md` reads, reference files read, and the `[assumed]` / `[가정]` tag in Korean answers, and grades the `skill-fired.md` graders, which were read by hand. No grader can see the 3.6.4 tag change, so this is the only count of it.
+- **A measurement plan for 3.6.4** (`docs/notes/2026-12-11-measure-3.6.4/`): 3.6.4 against 3.6.3, interleaved and judged in one pool, the gate at 10 runs per case with a second judge on every tp answer, two probes that make a skill answer a sibling's row, and decision rules fixed before any run. The harness copy there adds several eval roots, judging both arms in one pool and a second judge per answer.
+
+### Measured
+
+Nothing. The plan above has not been run.
+
 ## [3.6.4] — 2026-12-11
 
 The owner's decisions (2026-12-11) on open questions 1–4 and 7 of the dia-regula review of the shared blocks (`docs/notes/2026-12-01-regula-pass/regula-shared-blocks.md`). Questions 1–4 change the ROUTING, CARD and LANGUAGE blocks, so all three skills change; question 7 changes nothing. Several of the edited sentences are on the frozen list of `docs/notes/2026-10-03-sentence-form-guideline/` §4.3; they change here by the owner's decision, not by measurement.
