@@ -30,7 +30,7 @@ The owner's decisions (2026-12-11) on open questions 1–4 and 7 of the dia-regu
 
 ### Measured
 
-Nothing. These changes ship unmeasured, by the owner's decision: no generation or judge run was made for them, and the battle-pass grader above has not been run against saved answers either. The body sizes after the change are 31,947 B (IRM), 30,962 B (RSD) and 30,312 B (ADV), against the 32,000-byte cap.
+Nothing. These changes ship unmeasured, by the owner's decision: no generation or judge run was made for them, and the battle-pass grader above has not been run against saved answers either. The body sizes after the change are 31,975 B (IRM), 30,990 B (RSD) and 30,340 B (ADV), against the 32,000-byte cap.
 
 ## [3.6.3] — 2026-12-11
 

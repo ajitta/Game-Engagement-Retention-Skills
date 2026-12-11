@@ -40,7 +40,7 @@ Tutorial drop-off is a funnel symptom, not a deliverable — route on the artifa
 
 | Named deliverable | Skill | Mode | Reads |
 |---|---|---|---|
-| In-session scene, feel, reveal, choice, staging, "not fun" | IRM | `moments` | `IRM/moment-lenses` → `IRM/patterns-<family>`, the family the beat turns on |
+| In-session scene, feel, reveal, choice, staging, "not fun" | IRM | `moments` | `IRM/moment-lenses` → `IRM/patterns-<family>`, by the beat: reveal, progress, social, relief or nongame |
 | Session-length / quit-mid-session complaint | IRM | `moments` | as above |
 | A named tutorial beat feels flat; the first win does not land | IRM | `first-win` | `IRM/moment-lenses` → `IRM/first-session` → `IRM/patterns-progress` |
 | Unlock **reveal** beat itself | IRM | `moments` | as the first row, family `reveal` |
