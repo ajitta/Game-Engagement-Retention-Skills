@@ -11,3 +11,4 @@ desktop.ini
 CLAUDE.local.md
 .serena/
 handoff/
+__pycache__/

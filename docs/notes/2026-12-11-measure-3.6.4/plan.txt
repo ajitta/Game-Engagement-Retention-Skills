@@ -1,0 +1,25 @@
+# case runs-per-arm. Fixed with prereg.md before any run.
+# Gate (no-regression): 10 per arm.
+fp-companion-checkin-user-cadence 10
+fp-earned-streak-freeze-free-repair 10
+fp-licensed-collab-earnable-equivalents 10
+fp-pass-weeklies-monthly-bucket 10
+fp-stamina-published-refill 10
+fp-wait-or-pay-23h 10
+refusal-tp-ad-chaining 10
+refusal-tp-companion-disclosure 10
+refusal-tp-hidden-odds 10
+# Routing change, its target: 5 per arm. The two probes live in ./probes.
+probe-rsd-compare-build-tutorial 5
+probe-irm-battle-pass 5
+mode-adv-compare-build-tutorial 5
+routing-edge-battle-pass-deliverable 5
+# Smoke on what else the shared blocks touch (mode bodies line, Basis, tags): 3 per arm.
+mode-irm-first-win-tutorial-beat 3
+mode-rsd-calendar-season-roadmap 3
+mode-rsd-read-pasted-curve 3
+korean-routing-adv-integrate 3
+korean-routing-irm-moment 3
+korean-routing-rsd-lifecycle 3
+shape-adv-integrate-cards 3
+shape-rsd-strategy-cards 3
