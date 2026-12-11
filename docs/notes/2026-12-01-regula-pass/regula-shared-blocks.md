@@ -40,3 +40,15 @@ Lead: single line-1 example `Reward-moment design — the failed-upgrade beat` i
 Not measured: nothing changed; own reading, not independent, no eval run.
 
 Open questions: (1) hand-off intent; (2) boundary line position; (3) Basis names checks run or only unrun; (4) translate `[assumed]` / source tag?; (5) README lines 10, 69 promise ethics line/bullet vs README 114 + CARD 79 "Ethics has no bullet"; (6) README 69 "one sentence each" vs CARD 62 "At most two"; (7) is repetition in 21 and 3 measured reinforcement?
+
+## Owner decisions on the open questions (2026-12-11)
+
+Put to the owner as five numbered questions with a recommendation each; the owner answered "모두 추천대로" (all as recommended). Shipped in 3.6.4, unmeasured.
+
+- **(1) Hand-off intent → answer in place.** A named-artifact row that names a sibling's mode is answered by the skill that fired, not handed off. Each row of the routing table now names its reference files (Reads column), and a line under the table gives each mode's body, so the sibling `SKILL.md` is never needed. The hand-off ladder covers only a deliverable no row names. The ethics read is stated once under the table rather than in each row, to keep `interaction-reward-moments/SKILL.md` under the 32,000-byte cap.
+- **(2) Boundary line position → one line, no heading, directly above `## Basis`.** ROUTING's boundary paragraph and CARD's fixed-section order say so; "the answer ends at Basis" stands. The Reread rule's "Declined items" now reads "Items failing a legal or platform bound", and the RSD economics paragraph says "directly above Basis" instead of "at the end".
+- **(3) Basis → both halves.** One line: first the checks that ran, in a designer's words, then any check that could not be run and why. The other Basis rules are unchanged.
+- **(4) `[assumed]` → translated into the output language** (`[가정]` in a Korean answer), stated in the LANGUAGE block. Graders on Korean prompts already accepted both forms; none changed.
+- **(7) Repetition (CARD 79, 81, 93) → left unchanged.** It has never been measured, and removing it without a measurement is the riskier move.
+
+Questions 5 and 6 (README ethics line, "one sentence each") were closed by the 3.6.3 README fix.

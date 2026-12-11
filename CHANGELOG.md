@@ -9,15 +9,28 @@ The version here is the `version` field of `.claude-plugin/plugin.json`. An inst
 
 ---
 
-## [Unreleased]
+## [3.6.4] — 2026-12-11
+
+The owner's decisions (2026-12-11) on open questions 1–4 and 7 of the dia-regula review of the shared blocks (`docs/notes/2026-12-01-regula-pass/regula-shared-blocks.md`). Questions 1–4 change the ROUTING, CARD and LANGUAGE blocks, so all three skills change; question 7 changes nothing. Several of the edited sentences are on the frozen list of `docs/notes/2026-10-03-sentence-form-guideline/` §4.3; they change here by the owner's decision, not by measurement.
+
+### Changed
+
+- **A skill answers a sibling's named deliverable in place instead of handing it off.** The routing table had each row name a mode, and the hand-off ladder forbade opening the sibling's `SKILL.md`, where that mode's reads and body were written; a skill that fired on another skill's row could not do either. The table now has a Reads column naming the reference files for each row (as `IRM/`, `RSD/` or `ADV/` plus the file, resolved under `${CLAUDE_SKILL_DIR}/../<skill>/references/`), and a line under it gives each mode's body. The hand-off ladder now covers only a deliverable no row names. `mode-adv-compare-build-tutorial` (3/3 → 0/3 when the table was removed in 3.4.0) is the case this aims at. The ethics read is stated once ("wherever Ethics requires it") instead of in every row, to stay under the 32,000-byte body cap.
+- **The boundary line has a place.** "A boundary is the last line" and "the answer ends at Basis" disagreed, and the RSD body said "at the end". The one line that declines an out-of-scope part now has no heading and stands directly above `## Basis`, in the fixed-section order too. The Reread rule's "Declined items appear only under Redesigned request" now says items failing a legal or platform bound, so the two kinds of decline no longer share a sentence.
+- **The Basis line names both halves.** The fixed-sections rule said "its job is the second half" without the first. It now says the line first names the checks that ran, in a designer's words, then any check that could not be run and why. The other Basis rules (no filenames, slugs, tier codes or counts; one line) are unchanged. The README already described it this way.
+- **Tags are written in the output language.** The LANGUAGE block now says tags are translated like headings: `[assumed]` is `[가정]` in a Korean answer. Every grader on a Korean prompt already accepted both forms, and no script grader matches the literal tag, so no grader changed.
+
+### Not changed
+
+- **The repeated compliant-mechanic ban** (CARD "Ethics has no bullet", "Never emit a null finding", "Reread before sending"). Whether the repetition does any work has never been measured, so it stays until it is.
 
 ### Evals
 
-- **`routing-edge-battle-pass-deliverable` now grades the answer, not only the route.** The owner decided on 2026-12-11 to keep the 3.6.2 intake behaviour: a battle pass with its tiers and tracks named gets a spec on assumed tuning, not a question. The case had only `skill-fired.md`, so nothing checked that. A new `criteria.md` (llm_judge, with-only) passes a `Field | Value` pass spec with 60 tiers and both tracks, the season length tagged `[assumed]` with a one-line basis (the sizing rule, the capacity rule or a reference cadence), plus acceptance bounds, reviewer flags and one worked fill. It fails an intake-only answer, a spec that also asks for the season length, and a season length stated as settled with no tag. No skill changed, so there is no version bump.
+- **`routing-edge-battle-pass-deliverable` now grades the answer, not only the route.** The owner decided on 2026-12-11 to keep the 3.6.2 intake behaviour: a battle pass with its tiers and tracks named gets a spec on assumed tuning, not a question. The case had only `skill-fired.md`, so nothing checked that. A new `criteria.md` (llm_judge, with-only) passes a `Field | Value` pass spec with 60 tiers and both tracks, the season length tagged `[assumed]` with a one-line basis (the sizing rule, the capacity rule or a reference cadence), plus acceptance bounds, reviewer flags and one worked fill. It fails an intake-only answer, a spec that also asks for the season length, and a season length stated as settled with no tag. This grader landed before the 3.6.4 skill changes and changes no skill itself.
 
 ### Measured
 
-Nothing. No saved answers for this case are in the repository, and no new generation was run.
+Nothing. These changes ship unmeasured, by the owner's decision: no generation or judge run was made for them, and the battle-pass grader above has not been run against saved answers either. The body sizes after the change are 31,947 B (IRM), 30,962 B (RSD) and 30,312 B (ADV), against the 32,000-byte cap.
 
 ## [3.6.3] — 2026-12-11
 
