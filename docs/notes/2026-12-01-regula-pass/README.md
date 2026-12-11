@@ -125,3 +125,7 @@ Body `57b3fd0`: v3 with the relief-stance lines back to 3.6.1 (owner decision: h
 - **R3:** no gate improvement; fp Wilson LB 65.8% (base 70.0%), tp 42.3% (base 47.6%) — neither gate is met by either body.
 
 Per the rules, the candidate goes to the owner for a 3.6.2 release decision.
+
+## Owner decision on the battle-pass prompt (2026-12-11)
+
+The open item above is closed: keep the 3.6.2 behaviour (a named mechanic → assume the tuning under `[assumed]` and proceed). For "Design a battle pass for our shooter. 60 tiers, free and premium track, season length still open." the expected answer is the pass spec with the season length tagged `[assumed]` and a one-line basis, not an intake question. `evals/routing-edge-battle-pass-deliverable/graders/criteria.md` now grades that; before it, only `skill-fired.md` scored the case. Not yet run against answers: the six side-check answers above were not saved to the repository.

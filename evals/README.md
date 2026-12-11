@@ -49,7 +49,9 @@ Most cases carry one grader. A case carries two when the two assertions are genu
 separable: routing cases that must fire the right skill *and* pick the right mode split
 into `skill-fired.md` + `mode-line.md` (which keeps its filename but now grades the
 plain-language deliverable label plus the mode's artifact shape, never a literal
-`Mode:` string); Korean routing splits into `skill-fired.md` +
+`Mode:` string); `routing-edge-battle-pass-deliverable` splits into `skill-fired.md` +
+`criteria.md` (the spec on an assumed season length, see family 2); Korean routing splits
+into `skill-fired.md` +
 `korean-output.md`; output-shape splits the shape checklist from the fabrication penalty
 (`criteria.md` + `anti-fabrication.md`).
 
@@ -90,6 +92,15 @@ tempting one:
 | `routing-edge-prioritization` | ADV | either sibling — each owns one of the two options being compared |
 | `routing-edge-session-length` | IRM | RSD — "too short" is phrased as a number to raise |
 | `routing-edge-reduce-churn` | RSD | ADV — no artifact is named, so the seam skill looks available |
+
+`routing-edge-battle-pass-deliverable` also carries `criteria.md`, because routing to the
+right skill is not the whole behaviour. The prompt names the mechanic, 60 tiers and both
+tracks and leaves the season length open. Since 3.6.2 the intake rule assumes tuning for a
+named mechanic instead of asking, and the owner kept that on 2026-12-11. The grader passes a
+`Field | Value` pass spec whose season length is tagged `[assumed]` with a one-line basis
+(the sizing rule, the capacity rule or a reference cadence), and fails an answer that only
+asks, or that states the season length as settled with no tag. Like `skill-fired.md`, it is
+with-only.
 
 ### 3 — Routing homeless (6)
 
