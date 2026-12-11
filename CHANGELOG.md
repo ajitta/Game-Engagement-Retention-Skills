@@ -11,6 +11,20 @@ The version here is the `version` field of `.claude-plugin/plugin.json`. An inst
 
 ## [Unreleased]
 
+## [3.6.3] — 2026-12-11
+
+### Fixed
+
+- **`jurisdictions-korea.md` no longer names a past hearing as the next one in the Nexon odds appeal.** It still gave 2026-10-28 as the next Seoul High Court hearing. It now says the court reopened arguments on 2026-08-31 instead of ruling on 2026-09-02, that at the 2026-10-28 hearing the KFTC conceded part of the Additional Cube revenue was miscounted and said it would reduce the fine by a corrected order, and that the next hearing is 2026-12-23 (status as of 2026-12-04, from Korean press reports). Any skill that reads the Korea law module for an odds question now cites that status. The `last-verified` header is unchanged, because only this line was re-checked.
+
+### Documentation
+
+- **README no longer describes an ethics line on cards.** Two passages still did, though 3.2.0 removed the Ethics bullet. The intro now says a bound is a number inside the spec it constrains and a residual risk is a guardrail metric. The output-shape paragraph drops ethics from the card bullets and says "at most two sentences" per bullet, as the CARD block does, instead of "one sentence each".
+
+### Measured
+
+Nothing. A dated fact and README prose changed; no rule or instruction did.
+
 ## [3.6.2] — 2026-12-01
 
 A dia-regula review of the three skills and an inventory of the reference files, then two confounded measurements and one interleaved one. The record, the reviews and the harness are in `docs/notes/2026-12-01-regula-pass/`.
