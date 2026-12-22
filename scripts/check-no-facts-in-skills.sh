@@ -70,10 +70,13 @@ scan() {   # $1 = a SKILL.md; prints one FAIL per rule hit, returns 1 on any
   hits=$(printf '%s\n' "$body" | grep -nE 'https?://|doi:|et al\.,? [0-9]{4}|\([12][0-9]{3}\)|\bper [A-Z][A-Za-z]+|according to [A-Z]|\bstud(y|ies) show|research shows|연구에 따르면|[A-Z][a-z]+ (found|showed|reports)' || true)
   [ -n "$hits" ] && { echo "FAIL($f): citation in a skill body — belongs in a reference module"; printf '%s\n' "$hits" | head -5; rc=1; }
 
-  # Size ratchet. Lines are the wrong unit here — these bodies run 300–800 chars
-  # per line, so a 194-line body is already ~8.9k tokens. Bytes are what the
-  # context window actually pays: at the measured ~3.1 bytes/token, 32000 bytes
-  # is ~10k tokens, and an invocation loads one body plus up to three modules.
+  # Size ratchet, kept in this script because it reads the same files. Lines are
+  # the wrong unit here — these bodies run 300–800 chars per line — so the cap
+  # is in bytes, and it is on the whole SKILL.md file, frontmatter included
+  # (the documents call it the body cap). The figure was set when a body of this
+  # size was estimated at about 10k tokens; the CLI's estimate for the same
+  # bytes has since changed (README, Token cost), so read 32000 as a fixed
+  # ceiling on growth, not as a token budget.
   b=$(wc -c < "$f" | tr -d ' ')
   [ "$b" -gt 32000 ] && { echo "FAIL($f): $b bytes, over the 32000-byte body cap"; rc=1; }
   return $rc
