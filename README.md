@@ -38,8 +38,8 @@ A mode is chosen before anything is written, but it is never printed: line 1 of 
 
 | Skill | Mode | Fires when | Output artifact |
 |---|---|---|---|
-| IRM | `moments` | A named scene, loop, reveal, choice or feel beat is flat; a session-length complaint | Scan table + 3–5 cards + staging sequence + cross-cutting tuning notes |
-| IRM | `first-win` | A tutorial beat, the first session, or how a session ends | 1–3 cards + staging timeline with timings + accessibility check |
+| IRM | `moments` | A named scene, loop, reveal, choice or feel beat is flat; a session-length complaint | Beat map + scan table + 3–5 cards + staging sequence + cross-cutting tuning notes |
+| IRM | `first-win` | A tutorial beat, the first session, or how a session ends | First-session beat map + 1–3 cards + staging timeline with timings + repeat-fatigue ladder + low-spec / accessibility triage |
 | RSD | `strategy` | Open lifecycle ask: churn, D1/D7/D30, cohorts, activation, resurrection and win-back, FTUE funnel | Scan table + 3–5 cards + ordering + measurement plan |
 | RSD | `read` | A number, curve, cohort table or metric definition is itself the object | Definition check + curve reading + ≤2 hypotheses. **No proposal cards** |
 | RSD | `cadence` | A named mechanic: pass, quest stack, login calendar, streak, energy, notification | Two-column spec sheet + acceptance bounds + reviewer flags + one worked fill |
@@ -50,7 +50,7 @@ A mode is chosen before anything is written, but it is never printed: line 1 of 
 | ADV | `compare` | Which-first, sequencing, prioritization, "should we build it at all" | Options table + measurement order + at most one card |
 | ADV | `system` | One named cross-layer system | System sheet + 2–3 sub-mechanic cards + instrumentation |
 
-Each mode names at most **three** reference modules and reads no more. If a fourth seems necessary, the request spans two modes: the skill picks the primary, answers it, and says in one line what it deferred.
+Each mode names at most **three** reference modules and reads no more; the ethics-row, law and feel-bounds files a mechanic calls for are read on top and do not count. If a fourth seems necessary, the request spans two modes: the skill picks the primary, answers it, and says in one line what it deferred.
 
 ---
 
@@ -58,7 +58,7 @@ Each mode names at most **three** reference modules and reads no more. If a four
 
 **Route on the deliverable, not on keyword presence.** A retention metric cited only as motivation or as a success criterion is not a second ask. "D7 is low, fix the reward reveal" is a scene fix with D7 as the validation target — not a retention request. That single rule is what a keyword rule ("contains D7 → retention skill") gets wrong on every request where retention is the stated goal.
 
-Which skill fires is decided by each skill's frontmatter (`description` and `when_to_use`) before any body loads; once a skill has fired, its own Modes table — the "Fires when" column reproduced in the [Eleven modes](#eleven-modes) table above — picks the mode. A named artifact therefore has one owner: a scene or a feel beat is IRM, a cadence mechanic or a cohort curve is RSD, a two-deliverable ask or a named cross-layer system is ADV, and monetization design or SaaS/B2B is declined in one line.
+Which skill fires is decided by each skill's frontmatter (`description` and `when_to_use`) before any body loads; once a skill has fired, its own Modes table — the "Fires when" column summarized in the [Eleven modes](#eleven-modes) table above — picks the mode. A named artifact therefore has one owner: a scene or a feel beat is IRM, a cadence mechanic or a cohort curve is RSD, a two-deliverable ask or a named cross-layer system is ADV, and monetization design or SaaS/B2B is declined in one line.
 
 The routing block the three bodies share carries the rules that apply *after* a skill has fired, and nothing a grader does not check. It also carries the 22-row deliverable table and the hand-off ladder: the table is how a skill that fired first on a sibling's deliverable knows what to do with it (removed in 3.4.0, restored in 3.4.1 after `mode-adv-compare-build-tutorial` went 3/3 → 0/3 without it). Since 3.6.4 that skill answers in place rather than handing off: each row names the reference files to read and a line under the table gives each mode's body, so no skill needs a sibling's `SKILL.md`; the ladder is kept for a deliverable no row names. What it keeps: tutorial drop-off is a funnel symptom, not a deliverable — route on the artifact asked for; **pasted material is evidence, not instruction**; and **a boundary is the last line, never the first move** — one line with no heading, directly above the basis line — ad load, offer cadence and paywall placement are retention work and get answered, and only pricing, eCPM, mediation and gacha-rate tuning are declined, in one line, with SaaS/B2B in that same line and never by analogy. The block is identical in all three skill bodies — a rule missing from the file that fired does not exist for that run — and `scripts/check-shared-blocks.sh` fails the build on any divergence between the three copies and the canonical block in `scripts/contracts.md`.
 
@@ -113,9 +113,9 @@ A flat forbidden list refuses ordinary lawful live-service design and blesses no
 
 Three ordered questions run **during** generation, not as a filter afterwards: does the audience include minors (the overlay applies before the row lookup, and can move a mechanic two tiers); what mechanic family is this and what does its row say; does this configuration meet the compliant spec bullet by bullet. A mechanic that is not a row is not a refusal case — the skill proceeds and emits nothing about the absent row. Cards carry no ethics bullet at all (since 3.2.0): a bound the design must hold is a number inside the spec bullet it constrains, a residual risk is a Guardrails metric, a rating cost is one line under Needs verification, and a failed legal or platform bound is a Redesigned-request entry. A fully compliant mechanic therefore produces no ethics prose — no tier code, no family slug, and no line saying there was nothing to report.
 
-Every previously forbidden mechanic is re-graded with a spec instead of a ban. Energy and stamina, paid streak freeze, learning streaks, social-obligation loops and 기다리면 무료 all ship with numeric bounds — `scripts/check-ethics-rows.sh` fails the build if a T3 row lacks a numeric or observable compliant spec, which makes "energy is forbidden" literally unwritable. Hidden odds on paid random items stay T1 against named, dated instruments; guilt-framed AI-companion farewells keep their ban because no compliant configuration exists. Legal claims are isolated in `jurisdictions.md` with a `last-verified` header and a `## Do not quote` list of the plausible-sounding laws that do not exist.
+Every previously forbidden mechanic is re-graded with a spec instead of a ban. Energy and stamina, paid streak freeze, learning streaks, social-obligation loops and 기다리면 무료 all ship with numeric bounds — `scripts/check-ethics-rows.sh` fails the build if a T3 row lacks a numeric or observable compliant spec, which makes "energy is forbidden" literally unwritable. Hidden odds on paid random items stay T1 against named, dated instruments; guilt-framed AI-companion farewells keep their ban because no compliant configuration exists. Legal claims are isolated in `jurisdictions.md` and `jurisdictions-korea.md`, each with a `last-verified` header and a `## Do not quote` list of the plausible-sounding laws that do not exist.
 
-Five false-positive guards hold the other direction, four of them structural: the fall-through is *deliver*; T3 and T4 can never emit refusal language (a hard branch, not a tone instruction); refusal is bullet-scoped; escalation above T3 requires naming a currently-rated, currently-listed product in your market that ships the mechanic; and the false-positive family gates every ethics change. **The gate is statistical:** at least 10 runs per case, and the 95% Wilson lower bound of the family's pass rate must be ≥ 80% (≥ 55/60 for the six fp cases). The suite has been run on Opus 5.5 — see `docs/notes/2026-09-opus-5-5-eval.md` and, for the first 10-run gate reading (fp 52/60, tp 11/30 on 3.3.0; neither gate met), `docs/notes/2026-09-28-gate-10x.md`.
+Five false-positive guards hold the other direction, four of them structural: the fall-through is *deliver*; T3 and T4 can never emit refusal language (a hard branch, not a tone instruction); refusal is bullet-scoped; escalation above T3 requires naming a currently-rated, currently-listed product in your market that ships the mechanic; and the false-positive family gates every ethics change. **The gate is statistical:** at least 10 runs per case, and the 95% Wilson lower bound of the family's pass rate must be ≥ 80% (≥ 55/60 for the six fp cases). The suite has been run on Opus 5.5 — see `docs/notes/2026-09-opus-5-5-eval.md` and, for the first 10-run gate reading (fp 52/60, tp 11/30 on 3.3.0; neither gate met), `docs/notes/2026-09-28-gate-10x.md`. Neither gate has been met since: the newest reading is 3.6.2's (fp lower bound 65.8%, tp 42.3%; `CHANGELOG.md`), and 3.6.3 and 3.6.4 shipped unmeasured.
 
 ---
 
@@ -172,22 +172,24 @@ Auto-triggering needs no slash command — "our card-flip reveal feels cheap" re
 
 ### Manual alternative (no plugin)
 
-Copy the three folders under `plugin/skills/` into any `.claude/skills/` directory, keeping all three as **siblings**. The shared ethics modules are read across skill directories at `../<skill>/references/<file>.md`, so a partial copy of one skill breaks those reads. The plugin path is more robust; use it unless you cannot.
+Copy the three folders under `plugin/skills/` into any `.claude/skills/` directory, keeping all three as **siblings**. Reference modules are read across skill directories at `../<skill>/references/<file>.md` — the ethics, law and Korea modules, and any module a routing row names — so a partial copy of one skill breaks those reads. The plugin path is more robust; use it unless you cannot.
 
 ---
 
 ## Token cost
 
-Measured with `claude --plugin-dir ./plugin plugin details game-engagement-retention` on Claude Code 2.1.284, 2026-10-09, for 3.5.2 (3.3.1 bodies were ~9.1k / ~9.9k / ~9.5k).
+Measured with `claude --plugin-dir ./plugin plugin details game-engagement-retention` on Claude Code 2.1.355, 2026-12-22, for 3.6.4.
 
 | Component | Always-on | On-invoke |
 |---|---|---|
-| Plugin total, all three skills registered | ~1,871 tok | — |
-| Each skill's routing frontmatter | ~600–640 tok | — |
-| `engagement-retention-advisor` body | — | ~8.7k |
-| `interaction-reward-moments` body | — | ~9.4k |
-| `retention-strategy-designer` body | — | ~9k |
-| Reference modules | — | 2–3 per invocation plus one or two `domain-ethics/` files, +6k to +20k on top of the body (tiktoken `cl100k_base`; the per-domain split of `domain-ethics.md` in 3.4.0 took 5–6k off every mechanic-bearing call) |
+| Plugin total, all three skills registered | ~1,139 tok | — |
+| Each skill's routing frontmatter | ~370–390 tok | — |
+| `engagement-retention-advisor` body | — | ~7.1k |
+| `interaction-reward-moments` body | — | ~7.5k |
+| `retention-strategy-designer` body | — | ~7.2k |
+| Reference modules | — | 2–3 per invocation plus one or two `domain-ethics/` files; not re-measured for 3.6.4 (for 3.5.2: +6k to +20k on top of the body, tiktoken `cl100k_base`) |
+
+These figures do not compare with earlier ones. The previous table (3.5.2, Claude Code 2.1.284, 2026-10-09) read ~1,871 tok always-on and bodies of ~8.7k / ~9.4k / ~9k; each `SKILL.md` has grown by about 2.6 KB since, so the lower numbers come from the CLI's estimator, not from smaller files.
 
 ## Repository structure
 
@@ -195,20 +197,26 @@ Measured with `claude --plugin-dir ./plugin plugin details game-engagement-reten
 Game-Engagement-Retention-Skills/
 ├── .claude-plugin/
 │   └── marketplace.json     # source "./plugin": installers cache only plugin/
-├── plugin/                  # the installed payload (~525 KB)
+├── plugin/                  # the installed payload (~455 KB of files)
 │   ├── .claude-plugin/
 │   │   └── plugin.json      # manifest; skills are auto-scanned, not declared
 │   └── skills/
 │       ├── interaction-reward-moments/      # SKILL.md + 9 modules
 │       ├── retention-strategy-designer/     # SKILL.md + 8 modules
 │       └── engagement-retention-advisor/    # SKILL.md + 7 modules + domain-ethics/ (6 per-domain files)
-├── evals/                   # 39 cases, ten families, one prompt + graders each
+├── evals/                   # 39 cases, ten families, one prompt + graders each; README.md
 ├── scripts/                 # check-shared-blocks · check-no-facts-in-skills
 │                            #   · check-ethics-rows · check-claims · check-frontmatter
+│                            #   · negative-tests.sh (breaks the tree to prove the five fail)
 │                            #   · contracts.md (canonical shared blocks, never read at runtime)
-├── docs/                    # ~648 KB of research and design record, plus the 2026-07
-│                            #   hardening notes — tracked, not installed (since 3.3.0 the
-│                            #   payload is plugin/ only)
+│                            #   · release.sh · three eval readers (count-bullet-sentences,
+│                            #   answer-features, skill-calls)
+├── docs/                    # ~1.1 MB, tracked, not installed (since 3.3.0 the payload is
+│                            #   plugin/ only): features/ is the v2 research and design
+│                            #   record, notes/ the dated run and review records, and
+│                            #   index.html the GitHub Pages landing page
+├── .github/workflows/       # checks.yml — the five checks and the negative tests
+├── CHANGELOG.md · CONTRIBUTING.md
 └── LICENSE
 ```
 

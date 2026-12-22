@@ -20,7 +20,7 @@ tally: python run.py tally --arm NAME [--arm NAME2]
 Every generation runs from its own empty directory, with user settings and other plugins
 not loaded (--setting-sources project, --strict-mcp-config), tools Skill/Read/Glob/Grep,
 claude-opus-5-5 at medium effort. Judges get prompt.md + the grader file + the final message,
-no tools. Outputs land in ../runs/<arm>/.
+no tools. Outputs land in ./runs/<arm>/ next to this file (or under GERS_RUNS).
 """
 import argparse, concurrent.futures as cf, json, os, re, shutil, subprocess, sys, time
 from pathlib import Path

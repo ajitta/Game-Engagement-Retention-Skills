@@ -4,7 +4,7 @@ All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-The version here is the `version` field of `.claude-plugin/plugin.json`. An installed copy stays on its cached version until that number changes, so every user-visible change ships with a bump and a `{name}--v{version}` tag. Tags start at
+The version here is the `version` field of `plugin/.claude-plugin/plugin.json`. An installed copy stays on its cached version until that number changes, so every user-visible change ships with a bump and a `{name}--v{version}` tag. Tags start at
 2.1.0: 1.0.0, 1.1.0 and 2.0.0 were released before the tagging ritual and have none.
 
 ---
@@ -16,9 +16,26 @@ The version here is the `version` field of `.claude-plugin/plugin.json`. An inst
 - **`scripts/skill-calls.py` reads a run's tool calls.** From the saved `tools.json` of each run it counts the first plugin skill fired, hand-offs to a second skill, `SKILL.md` reads, reference files read, and the `[assumed]` / `[가정]` tag in Korean answers, and grades the `skill-fired.md` graders, which were read by hand. No grader can see the 3.6.4 tag change, so this is the only count of it.
 - **A measurement plan for 3.6.4** (`docs/notes/2026-12-11-measure-3.6.4/`): 3.6.4 against 3.6.3, interleaved and judged in one pool, the gate at 10 runs per case with a second judge on every tp answer, two probes that make a skill answer a sibling's row, and decision rules fixed before any run. The harness copy there adds several eval roots, judging both arms in one pool and a second judge per answer.
 
+### Checks
+
+A repository health pass on 2026-12-22 audited the check scripts as well as the files they check. No skill text, reference module or grader changed.
+
+- **The negative tests are run, not listed.** Each check's header listed edits that must make it fail; nothing ran the list, and it had rotted. `scripts/negative-tests.sh` applies each edit to a scratch copy and requires the check to fail, and CI runs it. It tells a check that still passes (`ROT`) from an edit whose wording has left the tree (`STALE`).
+- **`check-ethics-rows.sh` reads each T3 row's own text.** Its evidence window ran six lines past the row, so a spec-less row passed on its neighbours' numbers, and it counted nine lines that are not rows. It now reads the row's own block, counts 16 rows, and runs a negative self-test. Three shipped rows had passed only on their neighbours; each states an observable test in words, so four phrases joined the evidence list and no row changed.
+- **`check-claims.sh` keys the counts the documents state now.** README's structure diagram and CONTRIBUTING's "These five run in CI" were matched by no pattern. Tag reachability is tested against the default branch instead of the current branch's upstream, which failed falsely on a work branch forked before the newest tag. A case is a directory holding `prompt.md`, so a results directory under `evals/` is not a 40th case.
+- **`check-no-facts-in-skills.sh`** no longer exempts a percentage on a line that contains "e.g."; **it and `check-frontmatter.sh`** fail when no `SKILL.md` is found instead of printing OK for zero files. **`check-shared-blocks.sh`** compares trailing blank lines too.
+- **`scripts/release.sh`** stops on a failing `plugin.json` validator (it printed a warning that cited a README section removed in 3.3.0) and stops while entries remain under `[Unreleased]`.
+
+### Documentation
+
+- **CONTRIBUTING** pointed at `05-plan.md` for what is open (that file describes 3.2.2), named `integration-patterns.md` as the owner of the hand-off rules (they are in the ROUTING block), said the `plugin.json` validator exits 1 locally (it exits 0), and cited two figures more strongly than their records do. All corrected; the negative-test step is documented.
+- **README**: the token-cost table is re-measured for 3.6.4 on Claude Code 2.1.355 (the estimator changed, so the figures do not compare with 3.5.2's); the two IRM rows of the modes table name the beat map; the gate paragraph says neither gate has been met since the first reading; the structure diagram lists what `scripts/` and `docs/` hold now.
+- **`evals/README.md`**: the shape family has four graders, not three; the manual commands use absolute paths, as the paragraph under them requires; the with-only families are read from tool calls, which the plain command does not save; `plugin.json`'s `experimental.evals` names `plugin/evals/`, which does not exist, so the `claude plugin eval` route to this suite is open.
+- **The 3.6.4 plan** (`docs/notes/2026-12-11-measure-3.6.4/`): `run.py`'s docstring named the old output folder, and the README left the version field out of what differs between the arms.
+
 ### Measured
 
-Nothing. The plan above has not been run.
+Nothing. The plan above has not been run, and the health pass ran no generation or judge call.
 
 ## [3.6.4] — 2026-12-11
 
