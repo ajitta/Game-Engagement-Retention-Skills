@@ -35,6 +35,12 @@
 #                   origin/main behind a tag (a tag pushed without its branch)
 #   evals/:         `mkdir evals/results` must NOT fail (a case is a directory
 #                   holding prompt.md; a results directory is not a case)
+#   checks.yml:     replace the step that runs a check script, or the negative tests
+#   CONTRIBUTING.md: "≥ 55/60" -> "≥ 50/60" (a gate count the Wilson bound does not give)
+#   plugin/:        change or add a file while the declared version is already tagged
+#   CHANGELOG.md:   rename the newest released entry's "### Measured" heading
+#   git:            delete the newest release's tag while work sits under [Unreleased]
+#                   (with nothing under [Unreleased] this must NOT fail: a release in flight)
 #   plugin.json:    rename "name" without adding the old one to LEGACY_NAMES
 #                   (every tag cut under the old prefix goes missing at once)
 #   marketplace.json: plugins[0].name -> anything but plugin.json's name, or
@@ -157,8 +163,8 @@ while IFS= read -r hit; do
   [ -z "$hit" ] && continue
   l=${hit%%:*}; text=${hit#*:}
   seen_modules=$((seen_modules+1))
-  skill=$(printf '%s' "$text" | sed -E 's/^[^a-z]*([a-z-]+)\/.*/\1/')
-  c=$(printf '%s' "$text" | sed -E 's/.*SKILL\.md \+ ([0-9]+) modules.*/\1/')
+  skill=$(printf '%s' "$text" | sed -E 's/^[^a-z0-9]*([a-z0-9-]+)\/.*/\1/')
+  c=$(printf '%s' "$text" | sed -E 's/.*SKILL\.md \+ ([0-9]+) modules?.*/\1/')
   have=$(ls "plugin/skills/$skill/references/"*.md 2>/dev/null | wc -l | tr -d ' ')
   [ "$c" = "$have" ] || fail "README.md:$l claims $c modules for $skill; plugin/skills/$skill/references/ has $have"
   if printf '%s' "$text" | grep -qE '\([0-9]+ per-domain files\)'; then
@@ -166,7 +172,7 @@ while IFS= read -r hit; do
     have=$(ls "plugin/skills/$skill/references/domain-ethics/"*.md 2>/dev/null | wc -l | tr -d ' ')
     [ "$c" = "$have" ] || fail "README.md:$l claims $c per-domain files for $skill; references/domain-ethics/ has $have"
   fi
-done < <(grep -nE '[a-z-]+/ +# SKILL\.md \+ [0-9]+ modules' README.md)
+done < <(grep -nE '[a-z0-9-]+/ +# SKILL\.md \+ [0-9]+ modules?' README.md)
 [ "$seen_modules" = "$n_skills" ] || \
   fail "README.md's structure diagram states a module count for $seen_modules skills; plugin/skills/ has $n_skills — the count check has lost its lines"
 
@@ -186,6 +192,19 @@ while IFS=: read -r f l text; do
   [ "$w" = "$n_scripts" ] || fail "$f:$l claims $w scripts run in CI; scripts/ has $n_scripts"
 done < <(claims "These $NUM run in CI")
 
+# The count above is compared with scripts/check-*.sh, which says nothing about
+# what CI runs. So each of those scripts, and the negative tests, must be a step
+# of the workflow; a script that exists and is not run there guards nothing.
+wf=.github/workflows/checks.yml
+if [ -f "$wf" ]; then
+  for sc in scripts/check-*.sh scripts/negative-tests.sh; do
+    grep -qE "^[[:space:]]*run:[[:space:]]*bash $sc[[:space:]]*$" "$wf" || \
+      fail "$wf has no step running 'bash $sc' — the documents say CI runs it"
+  done
+else
+  fail "$wf is missing — the documents say the checks run in CI"
+fi
+
 # "three routed skills", "the three skills". A number token again, and only
 # the full set — "two of the three skills" is a subset, not a count claim.
 while IFS=: read -r f l text; do
@@ -202,19 +221,47 @@ newest=$(grep -oE '^## \[[0-9]+\.[0-9]+\.[0-9]+\]' CHANGELOG.md | head -1 | tr -
 [ "$declared" = "$newest" ] || \
   fail "plugin.json declares $declared but the newest CHANGELOG entry is $newest — an installed copy re-fetches on the declared version, so the two cannot drift"
 
+# A change under plugin/ ships with a version bump in the same commit
+# (CONTRIBUTING, Changing a skill): the declared version is the only thing that
+# makes an installed copy re-fetch. So once the declared version is tagged, the
+# payload is frozen at that tag; a difference means a payload change rode in
+# without its bump. A version with no tag yet is the release in flight and is
+# free to change.
+declared_tag=$(resolve_tag "$declared" || true)
+if [ -n "$declared_tag" ]; then
+  if ! git diff --quiet "$declared_tag" -- plugin/ 2>/dev/null || \
+     [ -n "$(git ls-files --others --exclude-standard -- plugin/ 2>/dev/null)" ]; then
+    fail "plugin/ differs from $declared_tag but plugin.json still declares $declared — a change under plugin/ needs a version bump in the same commit, or installed copies never re-fetch it"
+    git diff --stat "$declared_tag" -- plugin/ 2>/dev/null | tail -4
+  fi
+fi
+
+# Every release says what was measured for it, including "nothing". The gates
+# and the 10-run rule are bars for a claim, and a release can ship below them
+# only if its entry says so (CONTRIBUTING, Judging a change); a missing section
+# is the one way to ship below them silently.
+if [ -n "$newest" ]; then
+  awk -v v="## [$newest]" 'index($0,v)==1 {on=1; next} on && /^## \[/ {exit} on' CHANGELOG.md \
+    | grep -qE '^### (Measured|Not measured)' || \
+    fail "the [$newest] CHANGELOG entry has no '### Measured' section — say what was measured for this release, or that nothing was and why"
+fi
+
 # --- 3. every release the changelog says is tagged, is tagged ----------------
 # CHANGELOG states tags begin at 2.1.0; earlier releases predate the ritual.
+unreleased_body=$(awk '/^## \[Unreleased\]/ {on=1; next} on && /^## \[/ {exit} on' CHANGELOG.md | tr -d '[:space:]')
 if [ -n "$(git tag 2>/dev/null)" ]; then
   for v in $(grep -oE '^## \[[0-9]+\.[0-9]+\.[0-9]+\]' CHANGELOG.md | tr -d '#[] '); do
     case "$v" in 1.*|2.0.*) continue;; esac
-    # The version plugin.json declares is the release in flight: its entry is
-    # written and its tag does not exist yet, by definition. Requiring one here
-    # would deadlock scripts/release.sh, which runs this check before tagging.
-    # release.sh verifies the tag itself, and section 5 verifies it landed on
-    # the published branch.
-    [ "$v" = "$declared" ] && continue
+    # The version plugin.json declares can be the release in flight: its entry
+    # is written and its tag does not exist yet. Requiring one then would
+    # deadlock scripts/release.sh, which runs this check before tagging. But a
+    # release in flight has nothing under [Unreleased] (release.sh stops
+    # otherwise), so once work sits there the declared version is a release
+    # that has shipped, and it is the one users are installing: it must be
+    # tagged like the rest.
+    [ "$v" = "$declared" ] && [ -z "$unreleased_body" ] && continue
     resolve_tag "$v" >/dev/null || \
-      fail "CHANGELOG documents $v but there is no tag $name--v$v (nor under any legacy name)"
+      fail "CHANGELOG documents $v but there is no tag $name--v$v (nor under any legacy name)$([ "$v" = "$declared" ] && echo " — if $v is a release in flight, move the [Unreleased] entries into its entry first")"
   done
 else
   echo "note: no tags fetched, skipping the tag-coverage check (CI needs fetch-depth: 0)"
@@ -246,7 +293,7 @@ if [ -n "$(git tag 2>/dev/null)" ] && [ "$newest_heading" != "## [Unreleased]" ]
 fi
 
 # --- 5. every tag is reachable from the published branch ---------------------
-# `claude plugin tag . --push` pushes the TAG, not the branch. The commit it
+# `claude plugin tag ./plugin --push` pushes the TAG, not the branch. The commit it
 # names then exists on the remote as a dangling object: `git ls-remote --tags`
 # resolves it, but it is on no branch. A git-based marketplace clones the
 # default branch, so during that window an installer gets the previous release
@@ -282,6 +329,28 @@ if ls docs/notes/*eval*.md >/dev/null 2>&1; then
       fail "$f still states the retired all-pass 6/6 gate; the gate is the Wilson lower bound"
   done
   grep -q "Wilson" evals/README.md || fail "evals/README.md must define the statistical release gate"
+  # The gate is stated in three documents as a bound and as the count that
+  # meets it ("≥ 55/60", "≥ 29/30"). The count is derived, so it is re-derived:
+  # the smallest k of n whose 95% Wilson lower bound reaches the stated 80%.
+  wilson_min() {  # $1 = n
+    awk -v n="$1" 'BEGIN { z = 1.959964
+      for (k = 0; k <= n; k++) { p = k / n
+        lb = (p + z*z/(2*n) - z * sqrt(p*(1-p)/n + z*z/(4*n*n))) / (1 + z*z/n)
+        if (lb >= 0.80) { print k; exit } } }'
+  }
+  for n in 60 30; do
+    want=$(wilson_min "$n"); seen=0
+    while IFS=: read -r f l text; do
+      [ -z "${text:-}" ] && continue
+      seen=$((seen+1))
+      k=$(printf '%s' "$text" | sed -E 's/^≥ ([0-9]+)\/.*/\1/')
+      [ "$k" = "$want" ] || fail "$f:$l states the gate as ≥ $k/$n; the 95% Wilson lower bound first reaches 80% at $want/$n"
+    done < <(grep -noE "≥ [0-9]+/$n\b" README.md CONTRIBUTING.md evals/README.md)
+    [ "$seen" -gt 0 ] || fail "no document states the gate count for n=$n any more — the gate-number check has lost its lines"
+  done
+  for f in README.md CONTRIBUTING.md evals/README.md; do
+    tr '\n' ' ' < "$f" | grep -qE '(lower bound|LB)[^.|]{0,60}≥ 80%' || fail "$f no longer states the gate as a Wilson lower bound of ≥ 80%"
+  done
 else
   fail "no docs/notes/*eval*.md record — the documents claim runs exist"
 fi
@@ -313,11 +382,11 @@ fi
 # Each was in a shipped document and each was wrong.
 retired=(
   "Skill wins 2/2"            # a headline that outlived its test
-  "Both validators[^.]{0,60}pass"  # false: the plugin.json validator exits 1 locally.
-                              # Scoped to the assertion — naming the two validators
-                              # in order to run them is not the retired claim.
+  "Both validators[^.]{0,60}pass"  # there are three, and when this was written one
+                              # of them failed locally. Scoped to the assertion —
+                              # naming validators in order to run them is not it.
   "and run \*\*manually\*\*"  # the suite is documented to run, not run
-  "all in CI"                 # two validate targets are local; CI has no CLI
+  "all in CI"                 # the three validate targets are local; CI has no CLI
 )
 # CHANGELOG.md and docs/ are historical records: an entry saying a claim was
 # retired has to quote it. Only the documents that assert things about the
