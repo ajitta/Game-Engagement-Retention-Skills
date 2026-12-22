@@ -63,5 +63,44 @@ if grep -rn '\${CLAUDE_SKILL_DIR}/references/' plugin/skills/*/references/*.md p
   status=1
 fi
 
-[ $status -eq 0 ] && echo "OK: ROUTING, CARD and LANGUAGE blocks identical across $(ls plugin/skills/*/SKILL.md | wc -l | tr -d ' ') skills; RULE-ZERO identical in both jurisdiction files; no own-directory pointers in reference modules"
+# Every reference file a body, the routing block or a module names must exist.
+# A path that resolves to nothing fails silently at runtime: the skill reads
+# nothing and answers without the module (3.5.5 shipped to fix one such path).
+# Three written forms are resolved: `${CLAUDE_SKILL_DIR}/…/<file>.md` from the
+# skill whose file names it, and the routing block's `IRM/<file>`, `RSD/<file>`
+# and `ADV/<file>` shorthands. A path with a placeholder (`<domain>`, `<file>`)
+# is a pattern, not a file, and is skipped.
+PY=$(command -v python3 || command -v python)
+if [ -z "$PY" ]; then
+  echo "FAIL: python3 is required to resolve the reference paths"; status=1
+else
+"$PY" - <<'PYEOF' || status=1
+import glob, os, re, sys
+short = {'IRM': 'interaction-reward-moments', 'RSD': 'retention-strategy-designer', 'ADV': 'engagement-retention-advisor'}
+files = sorted(glob.glob('plugin/skills/*/SKILL.md') + glob.glob('plugin/skills/*/references/**/*.md', recursive=True))
+bad, seen = [], 0
+for p in files:
+    skill_dir = os.path.join('plugin/skills', p.split('/')[2])
+    text = open(p, encoding='utf-8').read()
+    for m in re.finditer(r'\$\{CLAUDE_SKILL_DIR\}(/[A-Za-z0-9_./<>*{},-]+\.md)', text):
+        rel = m.group(1)
+        if re.search(r'[<>*{}]', rel):
+            continue
+        seen += 1
+        if not os.path.isfile(os.path.normpath(skill_dir + rel)):
+            bad.append(f'{p}: ${{CLAUDE_SKILL_DIR}}{rel}')
+    if p.endswith('SKILL.md'):
+        for m in re.finditer(r'`(IRM|RSD|ADV)/([A-Za-z0-9_/-]+)`', text):
+            seen += 1
+            if not os.path.isfile(f'plugin/skills/{short[m.group(1)]}/references/{m.group(2)}.md'):
+                bad.append(f'{p}: {m.group(1)}/{m.group(2)}')
+for b in sorted(set(bad)):
+    print(f'FAIL: a named reference file does not exist — {b}')
+if seen == 0:
+    print('FAIL: no reference paths found in plugin/skills — the path check has nothing to read'); sys.exit(1)
+sys.exit(1 if bad else 0)
+PYEOF
+fi
+
+[ $status -eq 0 ] && echo "OK: ROUTING, CARD and LANGUAGE blocks identical across $(ls plugin/skills/*/SKILL.md | wc -l | tr -d ' ') skills; RULE-ZERO identical in both jurisdiction files; no own-directory pointers in reference modules; every named reference file exists"
 exit $status
