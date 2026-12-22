@@ -97,6 +97,9 @@ if missing or check('name: x\n', 'x') == [] or check('---\nname: a: b\n---\n', '
 
 status = 0
 files = sorted(glob.glob('plugin/skills/*/SKILL.md'))
+if not files:
+    print('FAIL: no plugin/skills/*/SKILL.md found — nothing was checked')
+    sys.exit(1)
 for p in files:
     text = open(p, encoding='utf-8', newline='').read().replace('\r\n', '\n')
     for e in check(text, os.path.basename(os.path.dirname(p))):

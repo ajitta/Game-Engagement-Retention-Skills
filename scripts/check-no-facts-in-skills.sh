@@ -15,6 +15,7 @@
 #
 #   Korea has required per-item odds disclosure since March 2024.   → jurisdiction + date
 #   Puzzle D7 lands between nine and twelve percent for mobile.     → percentage, spelled out
+#   Roughly 12% of players churn in week one, e.g. on mobile.       → percentage beside "e.g." (once exempted)
 #   Median mobile D7 is 12 for puzzle.                              → benchmark, no % sign
 #   Forbidden: paid streak freeze, expiring login chains.           → prohibition list, prose
 #   * Never recommend a one-shot event on core content.             → prohibition list, bullet
@@ -41,7 +42,7 @@ scan() {   # $1 = a SKILL.md; prints one FAIL per rule hit, returns 1 on any
   body=$(sed '1,/^---$/d' "$f")   # drop frontmatter; descriptions may name triggers
 
   # Retention percentages — with the sign, and spelled out without it
-  hits=$(printf '%s\n' "$body" | grep -niE '\b[0-9]+(\.[0-9]+)? ?%|percent|퍼센트|%p|percentage point' | grep -viE 'e\.g\.|for example|<n>|N%' || true)
+  hits=$(printf '%s\n' "$body" | grep -niE '\b[0-9]+(\.[0-9]+)? ?%|percent|퍼센트|%p|percentage point' || true)
   [ -n "$hits" ] && { echo "FAIL($f): percentage in a skill body — move to a reference module"; printf '%s\n' "$hits" | head -5; rc=1; }
 
   # Benchmark-shaped figures that carry no percent sign at all
@@ -90,6 +91,7 @@ done < <(sed -n 's/^#   \(.*[^ ]\)  *→.*/\1/p' "scripts/${0##*/}")   # not "$0
 [ "$n" -eq 0 ] && { echo "FAIL(selftest): no negative-test lines found in this script's header"; status=1; }
 
 for f in plugin/skills/*/SKILL.md; do
+  [ -f "$f" ] || { echo "FAIL: no plugin/skills/*/SKILL.md found — nothing was scanned"; status=1; break; }
   scan "$f" || status=1
 done
 
