@@ -2,7 +2,7 @@
 # The release ritual, in one command, because its two halves were separable and
 # that cost a release.
 #
-# `claude plugin tag . --push` pushes the TAG. It does not push the branch. The
+# `claude plugin tag ./plugin --push` pushes the TAG. It does not push the branch. The
 # tagged commit then reaches the remote as a dangling object — `git ls-remote`
 # resolves the tag, and the commit is on no branch. A git-based marketplace
 # clones the default branch, so for as long as that lasts an installer gets the
@@ -51,6 +51,14 @@ newest=$(grep -oE '^## \[[0-9]+\.[0-9]+\.[0-9]+\]' CHANGELOG.md | head -1 | tr -
 [ "$newest" = "$version" ] || \
   die "plugin.json says $version but the newest CHANGELOG entry is $newest. If work has landed since the last tag, it belongs under '## [Unreleased]' until you bump"
 
+step "Nothing is left under [Unreleased]"
+# CONTRIBUTING: tooling, CI and document fixes wait under [Unreleased] and are
+# absorbed by the next release. Absorbing is an edit someone has to make; left
+# undone, the release notes omit them and the section goes on describing work
+# that has shipped.
+left=$(awk '/^## \[Unreleased\]/ {on=1; next} on && /^## \[/ {exit} on' CHANGELOG.md | tr -d '[:space:]')
+[ -z "$left" ] || die "CHANGELOG.md still has entries under '## [Unreleased]'. Move them into the [$version] entry (or delete the section) before releasing"
+
 step "GitHub CLI is available and the CHANGELOG entry has a body"
 command -v gh >/dev/null 2>&1 || die "gh is not on PATH; it creates the GitHub Release after the tag"
 gh auth status >/dev/null 2>&1 || die "gh is not logged in (gh auth login)"
@@ -72,8 +80,10 @@ if command -v claude >/dev/null 2>&1; then
   printf '  %-34s' "validate ./plugin/skills --strict"
   claude plugin validate ./plugin/skills --strict >/dev/null 2>&1 && echo "PASS" || die "skills validator"
   printf '  %-34s' "validate plugin.json --strict"
-  if claude plugin validate plugin/.claude-plugin/plugin.json --strict >/dev/null 2>&1; then echo "PASS"
-  else echo "warns (expected locally: untracked CLAUDE.local.md — see README)"; fi
+  # Fatal like the other two. It used to be excused as "expected locally: an
+  # untracked CLAUDE.local.md", which was true while the plugin root was the
+  # repository root; the plugin root is plugin/ now, so a failure here is real.
+  claude plugin validate plugin/.claude-plugin/plugin.json --strict >/dev/null 2>&1 && echo "PASS" || die "plugin.json validator"
 else
   die "the claude CLI is not on PATH; the three validators are release checks and cannot be skipped"
 fi

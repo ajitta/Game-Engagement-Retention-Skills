@@ -4,9 +4,9 @@ desktop.ini
 .in_use
 
 # Local Claude Code state and personal project instructions.
-# CLAUDE.local.md is untracked, so it never reaches installers; `claude plugin
-# validate .claude-plugin/plugin.json --strict` still warns about it in a local
-# checkout, because this repository is both a plugin root and a project root.
+# CLAUDE.local.md is untracked, so it never reaches installers. The plugin root
+# is plugin/, so a copy at the repository root does not affect the validators;
+# only a CLAUDE.md or CLAUDE.local.md inside plugin/ makes one fail.
 .claude/
 CLAUDE.local.md
 .serena/
