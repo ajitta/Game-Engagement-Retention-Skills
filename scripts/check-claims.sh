@@ -198,7 +198,7 @@ done < <(claims "These $NUM run in CI")
 wf=.github/workflows/checks.yml
 if [ -f "$wf" ]; then
   for sc in scripts/check-*.sh scripts/negative-tests.sh; do
-    grep -qE "^[[:space:]]*run:[[:space:]]*bash $sc[[:space:]]*$" "$wf" || \
+    grep -qE "^[[:space:]]*(-[[:space:]]+)?(run:[[:space:]]*)?([A-Z_]+=[^[:space:]]+[[:space:]]+)*bash $sc([[:space:]]|$)" "$wf" || \
       fail "$wf has no step running 'bash $sc' — the documents say CI runs it"
   done
 else
@@ -242,8 +242,8 @@ fi
 # is the one way to ship below them silently.
 if [ -n "$newest" ]; then
   awk -v v="## [$newest]" 'index($0,v)==1 {on=1; next} on && /^## \[/ {exit} on' CHANGELOG.md \
-    | grep -qE '^### (Measured|Not measured)' || \
-    fail "the [$newest] CHANGELOG entry has no '### Measured' section — say what was measured for this release, or that nothing was and why"
+    | awk '/^### (Measured|Not measured)/ {on=1; next} on && /^### / {on=0} on && NF {found=1} END {exit !found}' || \
+    fail "the [$newest] CHANGELOG entry has no '### Measured' section with text under it — say what was measured for this release, or that nothing was and why"
 fi
 
 # --- 3. every release the changelog says is tagged, is tagged ----------------
@@ -345,7 +345,7 @@ if ls docs/notes/*eval*.md >/dev/null 2>&1; then
       seen=$((seen+1))
       k=$(printf '%s' "$text" | sed -E 's/^≥ ([0-9]+)\/.*/\1/')
       [ "$k" = "$want" ] || fail "$f:$l states the gate as ≥ $k/$n; the 95% Wilson lower bound first reaches 80% at $want/$n"
-    done < <(grep -noE "≥ [0-9]+/$n\b" README.md CONTRIBUTING.md evals/README.md)
+    done < <(grep -noE "≥ ?[0-9]+/$n\b" README.md CONTRIBUTING.md evals/README.md | sed -E 's/≥([0-9])/≥ \1/')
     [ "$seen" -gt 0 ] || fail "no document states the gate count for n=$n any more — the gate-number check has lost its lines"
   done
   for f in README.md CONTRIBUTING.md evals/README.md; do

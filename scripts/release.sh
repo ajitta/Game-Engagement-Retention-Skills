@@ -48,7 +48,7 @@ step "On the default branch"
 # the 2.2.1 state this script exists to prevent: a tag on no published commit.
 default=$(git symbolic-ref -q --short refs/remotes/origin/HEAD 2>/dev/null || true)
 default=${default#origin/}; default=${default:-main}
-[ "$branch" = "$default" ] || die "on '$branch', not '$default'. Merge the release there first, then run this from '$default'"
+[ "$branch" = "$default" ] || die "on '$branch', not '$default'. Merge the release there first, then run this from '$default'. (The default branch is read from origin/HEAD; if that names the wrong branch, run: git remote set-head origin -a)"
 
 step "This version is not already tagged"
 ! git rev-parse -q --verify "refs/tags/$tag" >/dev/null || \
@@ -72,7 +72,12 @@ step "Something under plugin/ changed since the last release"
 # bump makes every installed copy re-fetch. The version line itself is ignored.
 prev=$(git describe --tags --abbrev=0 --match "$name--v*" HEAD 2>/dev/null || true)
 if [ -n "$prev" ]; then
-  changed=$(git diff "$prev" HEAD -- plugin/ | grep -E '^[+-]' | grep -vE '^(\+\+\+|---) ' | grep -vE '^[+-][[:space:]]*"version"[[:space:]]*:' || true)
+  # Any difference outside the manifest counts, including a rename, a mode change
+  # or a binary file, none of which shows as a text line. Inside the manifest,
+  # only the version line is ignored.
+  changed=""
+  git diff --quiet "$prev" HEAD -- plugin/ ':(exclude)plugin/.claude-plugin/plugin.json' || changed=yes
+  [ -n "$changed" ] || changed=$(git diff "$prev" HEAD -- plugin/.claude-plugin/plugin.json | grep -E '^[+-]' | grep -vE '^(\+\+\+|---) ' | grep -vE '^[+-][[:space:]]*"version"[[:space:]]*:' || true)
   [ -n "$changed" ] || die "plugin/ is identical to $prev apart from the version. Tooling, CI and document changes ship under [Unreleased] without a bump"
 fi
 
