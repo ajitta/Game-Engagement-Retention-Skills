@@ -27,7 +27,7 @@ exit 1 naming it.
 
 A term appearing *normatively* in two modules is the drift this table prevents: the two
 copies diverge, the reader gets whichever module was read that invocation, and nothing
-fails. **This is enforced by review, not by a script** — no check compares modules against
+fails. **This is enforced by review, not by a script** — apart from the Rule zero block of the two law files, no check compares modules against
 each other. If you add a fact, find its owner here first.
 
 In the Owner column, `advisor/`, `rsd/` and `irm/` stand for
@@ -139,7 +139,14 @@ fires differently, when only a fact was corrected), with a `### Measured` sectio
 says what was measured for it, "nothing" included. `check-claims.sh` holds both: once a
 version is tagged, `plugin/` must stay identical to that tag, and the newest entry must
 carry the section. Then re-measure the always-on cost and put it in the Token cost table of
-`README.md`, with the CLI version and the date:
+`README.md`, with the CLI version and the date.
+
+The bump commit is also the release commit, and three things follow from how
+`check-claims.sh` reads the tree. It moves everything under `## [Unreleased]` into the new
+version's entry (a version that is not tagged yet passes only while that section is empty).
+Only the first payload change after a tag bumps: a second change before the tag joins the
+same version. And nothing new goes under `[Unreleased]` until the tag exists, so merge the
+bump, run `scripts/release.sh` on the default branch, and open the next section after it.
 
 ```sh
 claude --plugin-dir ./plugin plugin details game-engagement-retention
@@ -190,8 +197,10 @@ What the gate has decided in practice is narrower than "gate" suggests, and this
 used to leave it unsaid. No reading has met both gates (fp three times in 2026-10, tp
 never), and every release since they were defined has shipped. So read them as the bar for
 a *claim*: nothing here says the ethics behaviour meets its bar until both are met in one
-reading. What a release needs instead is under Judging a change. `evals/README.md` (Release
-gates) carries the same statement; change the two together.
+reading. A release that changes an ethics module, a law module or a sentence the fp and tp
+graders read reports both families' counts in its entry, or says it did not measure them;
+what else a release needs is under Judging a change. `evals/README.md` (Release gates)
+carries the same statement; change the two together.
 
 ## Judging a change
 
@@ -207,9 +216,9 @@ a 3-run delta of that size is noise.
   improvement only below 0.05.
 - **A release below that bar says so.** This rule used to read "no version is bumped on a
   3-run result", and the record does not bear it out: releases have shipped on one, three
-  and five runs per case and with no run at all, each by the owner's decision and each
-  saying so in its entry (3.5.2: "below the CONTRIBUTING bar of 10+ runs per case"; 3.6.4:
-  "ship unmeasured, by the owner's decision"). That is the rule as practised, so it is the
+  and five runs per case and with no run at all. Three entries record that as the owner's
+  choice (3.5.2: "below the CONTRIBUTING bar of 10+ runs per case"; 3.5.3; 3.6.4: "ship
+  unmeasured, by the owner's decision"); the others say what was run and no more. That is the rule as practised, so it is the
   rule as written: shipping below the bar is the owner's decision, the entry's
   `### Measured` section states runs per case, arms and what was not measured, and the
   release is not described as an improvement anywhere. `check-claims.sh` fails a newest

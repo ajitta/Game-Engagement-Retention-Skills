@@ -12,3 +12,8 @@ CLAUDE.local.md
 .serena/
 handoff/
 __pycache__/
+
+# Outputs of a measurement harness run in place (docs/notes/<date>-measure-*/run.py
+# writes these beside itself). Copy the harness out of the checkout to run it.
+docs/notes/*/runs/
+docs/notes/*/iso/

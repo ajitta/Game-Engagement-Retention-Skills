@@ -1,0 +1,4 @@
+# Every tracked file is text and uses LF. The check scripts are bash and the
+# byte cap counts bytes, so a CRLF checkout (core.autocrlf on Windows) would stop
+# the scripts from running and push a SKILL.md over the cap.
+* text=auto eol=lf
