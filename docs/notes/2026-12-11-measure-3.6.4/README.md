@@ -1,12 +1,12 @@
-# Measuring 3.6.4 — plan, 2026-12-11 (not yet run)
+# Measuring 3.6.4 — plan, 2026-12-11 (generation started, not finished)
 
-3.6.4 changed the ROUTING, CARD and LANGUAGE blocks of all three skills (PR #18) and shipped unmeasured, by the owner's decision. This folder is the plan to measure it: the arms, the cases and run counts, the judging, the rules fixed before any run (`prereg.md`), the cost, and the harness the owner runs on their own machine. Nothing here has been generated or judged.
+3.6.4 changed the ROUTING, CARD and LANGUAGE blocks of all three skills (PR #18) and shipped unmeasured, by the owner's decision. This folder is the plan to measure it: the arms, the cases and run counts, the judging, the rules fixed before any run (`prereg.md`), the cost, and the harness the owner runs on their own machine. State on 2026-12-22: 100 of the 268 generations exist (50 per arm, all from 2026-12-12) on the owner's machine; nothing has been judged or read. To finish the run, see "Resuming" below.
 
 ## Files
 
 | File | What |
 |---|---|
-| `prereg.md` | The decision rules, fixed before any run |
+| `prereg.md` | The decision rules, fixed before any run; amended 2026-12-22, before any judging |
 | `plan.txt` | Cases and runs per arm (134 generations per arm) |
 | `run.py` | The 12-01 harness with the judging changes below; generation unchanged |
 | `pair3.py` | Interleaved two-arm generation from `plan.txt` |
@@ -129,6 +129,22 @@ python read.py --repo $repo --evals $ev --base base363 --var var364 > reading.tx
 python run.py tally --arm base363 --arm var364 > tally.txt
 python "$repo\scripts\answer-features.py" --summary runs\base363\gen runs\var364\gen > features.txt
 python "$repo\scripts\skill-calls.py" --evals $ev runs\base363\gen runs\var364\gen > calls.txt
+```
+
+### Resuming
+
+The run stopped on 2026-12-12 after 100 generations. Do not repeat the block above from the top: `claude --version > run.log` would overwrite the log of the first window. Refresh the harness, append to the log, then go on from step 1; `pair3.py` skips the answers that exist.
+
+```powershell
+$repo = "C:\path\to\game-engagement-retention-skills"   # your checkout, on main
+$w = "C:\gers"
+$env:PYTHONUTF8 = "1"
+cd $repo; git pull
+Copy-Item "$repo\docs\notes\2026-12-11-measure-3.6.4\*" "$w\h364" -Recurse -Force
+cd "$w\h364"
+claude --version >> run.log
+git -C $repo rev-parse HEAD >> run.log
+$ev = "$w\wt\364\evals;$w\h364\probes"
 ```
 
 If `reading.txt` says rule 1b wants a second fp judge, run step 2's second command again with the six fp cases in `--cases`, then step 3 again. If it lists smoke flags, re-run each flagged case at 10 per arm with a one-line `plan.txt` before reading anything from it.

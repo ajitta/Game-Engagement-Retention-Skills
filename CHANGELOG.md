@@ -48,14 +48,14 @@ Written rules whose stated consequence the record contradicted now say what the 
 
 ### Measurement tools
 
-Changed before any run of the 3.6.4 plan; `prereg.md` carries a dated amendment listing each.
+Changed after 100 of the 3.6.4 plan's 268 generations and before any judging; `prereg.md` carries a dated amendment listing each. The amendment first said "before any generation"; it is corrected there, and the plan's README now says how to resume the run without overwriting its log.
 
 - **`read.py` printed "R0 holds" and an outcome on a tree with no verdicts.** It counted only the verdict files that existed, and `run.py` writes none when a judge fails three times. R0 now fails on any planned verdict that is missing, on a verdict that does not end in its `OVERALL` line, and when an arm has no start times, and nothing is read after a failed R0. The probe artifact rule divides by counting runs, as the rule says; the script graders named by "any grader" are now run; a flag alone prints "re-run the flagged cases", as R4 says.
 - **`scripts/answer-features.py` did not count a tier code or slug followed directly by a Korean particle** ("T3에", "metered-access는"), so `leak` under-counted on Korean answers; two of the nine gate cases are Korean. Its slug list is unchanged, and the docstring now names the five family keys it leaves out.
 
 ### Measured
 
-Nothing. The plan above has not been run, and the health pass ran no generation or judge call.
+Nothing. The plan above is part-run: 100 of 268 generations, 50 per arm, from 2026-12-12; none is judged. The health pass ran no generation or judge call.
 
 ## [3.6.4] — 2026-12-11
 
