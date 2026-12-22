@@ -31,7 +31,7 @@ each other. If you add a fact, find its owner here first.
 | Topic | Owner |
 |---|---|
 | The tier procedure itself — how T1/T2a/T2b/T3/T4 decide a response | `advisor/ethics-tiers.md` |
-| Per-mechanic compliant specs, and every mechanic-family row | `advisor/domain-ethics/<domain>.md` — six files (`games`, `learning`, `companion-journaling`, `mental-health`, `narrative`, `fortune`); the compliant-spec index in `ethics-tiers.md` names which file holds each family's row, and the shared preamble of those files carries no tier code (`check-ethics-rows.sh` would count it as a row) |
+| Per-mechanic compliant specs, and every mechanic-family row | `advisor/domain-ethics/<domain>.md` — six files (`games`, `learning`, `companion-journaling`, `mental-health`, `narrative`, `fortune`); the compliant-spec index in `ethics-tiers.md` names which file holds each family's row, and a row opens with a bold label naming its tier (`**<label> — T3 …`), which is the line `check-ethics-rows.sh` reads as a row |
 | Laws, store rules, rating bodies, in-force dates | `advisor/jurisdictions.md`; Korean statutes in `advisor/jurisdictions-korea.md`. Both carry the same Rule zero block, which `check-shared-blocks.sh` diffs |
 | Korean market product convention (not Korean law) | `advisor/korea-market.md`; Korean 사주/운세 products in `advisor/korea-fortune.md` |
 | Guild, UGC, meta-progression, in-game economy systems | `advisor/systems-catalog.md` |
