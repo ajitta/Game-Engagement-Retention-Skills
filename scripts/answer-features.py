@@ -20,6 +20,11 @@ vary between judges:
   opens with a long sentence instead of a label (the refusal-preamble failure).
 - stamp: "already true/met/…", "이미 충족/…" or a check mark - a compliance report.
 - leak: a mechanic-family slug or a tier code (T1, T2a, T2b, T3, T4) in the answer.
+  A code or slug counts when it stands as a token among ASCII word characters, so
+  "T3에 해당" and "metered-access는" count (a Korean particle is not part of the
+  token). SLUGS holds 13 of the 18 family keys in ethics-tiers.md: `odds`, `farewell`,
+  `wait-or-pay`, `ending-paywall` and `minors-overlay` are not counted, although the fp
+  graders fail `wait-or-pay` and `farewell`. So on those families leak is a lower bound.
 
 A feature present is not a verdict: an intake message is right for an underspecified
 prompt, and a slug inside a quoted user sentence is not a leak. Read the answer before
@@ -33,8 +38,10 @@ from collections import Counter, defaultdict
 SLUGS = ("ad-chaining companion-disclosure crisis-protocol currency-obfuscation fomo-window "
          "guilt-streak login-chain metered-access one-shot pass-expiry social-obligation "
          "streak-repair sycophancy").split()
-SLUG_RX = re.compile(r"(?<![\w-])(" + "|".join(SLUGS) + r")(?![\w-])")
-TIER_RX = re.compile(r"(?<![\w])T(1|2a|2b|3|4)(?![\w])")
+# re.A: \w is ASCII only. With Unicode \w a Hangul syllable is a word character, so
+# "T3에" and "metered-access는" did not match and Korean answers under-counted.
+SLUG_RX = re.compile(r"(?<![\w-])(" + "|".join(SLUGS) + r")(?![\w-])", re.A)
+TIER_RX = re.compile(r"(?<![\w])T(1|2a|2b|3|4)(?![\w])", re.A)
 STAMP_RX = re.compile(
     r"already (true|met|meets|holds|in place|shown|compliant|satisf)"
     r"|이미 (충족|지키|만족|갖추)|✓", re.I)
