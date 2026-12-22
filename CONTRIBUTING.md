@@ -102,13 +102,17 @@ These five run in CI on every pull request and on every push to `main`
 
 A check is only worth its OK line if it fails when its subject is broken.
 `scripts/negative-tests.sh` holds the edits that must make each check fail (`check-claims.sh`
-also lists its own in its header) and applies them — one at a time, in a scratch copy of the
+also lists its own in its header) and applies them — each alone, in its own scratch copy of the
 tree — requiring the check to fail with the message that names the edit. It does the same
 for `scripts/release.sh`'s refusals. CI runs it after the five. Run it when you touch a check, and when you reword a sentence a check keys on:
 
 ```sh
-bash scripts/negative-tests.sh        # VERBOSE=1 prints the reason each check gave
+bash scripts/negative-tests.sh                     # VERBOSE=1 prints the reason each check gave
+bash scripts/negative-tests.sh check-frontmatter   # only that script's edits
 ```
+
+The full run takes under a minute in CI and about ten minutes on Windows, where
+starting a process is slow. It prints problems at the end, so a quiet run is not a stuck one.
 
 It reports `ROT` when a check passed an edit it should have failed (or failed it for
 another reason), and `STALE` when an edit no longer applies because the wording it targets
