@@ -37,10 +37,12 @@
 # The last section does the same for scripts/release.sh's refusals, with
 # --dry-run. It stops before the validators, so it needs no Claude Code CLI.
 #
-# VERBOSE=1 prints the line each check gave.
+# VERBOSE=1 prints the line each check gave. JOBS=n sets how many edits run at once.
 #
 # Needs bash, coreutils, git and python3.
-# Usage: bash scripts/negative-tests.sh          (VERBOSE=1 to see each reason)
+# Usage: bash scripts/negative-tests.sh [SCRIPT]   (VERBOSE=1 to see each reason)
+#   SCRIPT, e.g. check-frontmatter or release, runs only that script's edits: for
+#   the script you are changing. CI runs them all.
 set -uo pipefail
 cd "$(dirname "$0")/.."
 root=$PWD
@@ -51,7 +53,13 @@ root=$PWD
 [ -n "$(git tag)" ] || { echo "FAIL: this clone has no tags (git fetch --tags); several checks skip without them and their edits would read as rot"; exit 1; }
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
-status=0; ran=0; skipped=0
+status=0; ran=0; skipped=0; n=0; running=0
+only=${1:-}
+# Every core up to 4. The checks start hundreds of processes each, and on Windows
+# the virus scanner looks at every one: 8 at once kept a 16-core machine at 97%
+# CPU and still took 16 minutes, so more jobs mostly buy load.
+cores=$(getconf _NPROCESSORS_ONLN 2>/dev/null || nproc 2>/dev/null || echo 2)
+JOBS=${JOBS:-$(( cores < 4 ? cores : 4 ))}
 
 # ed sub FILE REGEX REPL        replace the first match; the regex must match
 # ed ins FILE REGEX TEXT        insert TEXT as a new line after the first matching line
@@ -93,36 +101,77 @@ PY
 #   SCRIPT  the script under scripts/ to run, with any arguments
 #   EXPECT  for fail: an extended regex the script's output must contain
 #   EDIT    a function to run in the copy; return 77 to skip (print the reason)
+#
+# t starts the edit in the background, JOBS at a time, each in its own copy. The
+# subshell has its own snapshot of the functions, so redefining `e` for the next
+# edit does not touch one already started. `finish` prints the outcomes in order.
 t() {
-  local want=$1 script=$2 label=$3 expect=$4; shift 4
-  rm -rf "$work/t"; cp -a "$root" "$work/t"
-  ( cd "$work/t" && "$@" ) > "$work/edit.log" 2>&1; local erc=$?
+  [[ "$2" == "$only"* ]] || return 0
+  n=$((n+1))
+  local d="$work/$n"; mkdir "$d"
+  ( one "$d" "$@" > "$d/report" 2>&1; exit 0 ) &
+  running=$((running+1))
+  if [ $running -ge "$JOBS" ]; then
+    # bash before 4.3 has no `wait -n`: wait for the whole batch there.
+    if wait -n 2>/dev/null; then running=$((running-1)); else wait; running=0; fi
+  fi
+}
+# one DIR WANT SCRIPT LABEL EXPECT EDIT…   run one edit; the outcome goes to DIR/result
+one() {
+  local d=$1 want=$2 script=$3 label=$4 expect=$5; shift 5
+  local res=ok
+  cp -a "$root" "$d/t"
+  ( cd "$d/t" && "$@" ) > "$d/edit.log" 2>&1; local erc=$?
   if [ $erc -eq 77 ]; then
-    echo "SKIP: [${script%% *}] $label — $(tail -1 "$work/edit.log")"; skipped=$((skipped+1)); return
+    echo "SKIP: [${script%% *}] $label — $(tail -1 "$d/edit.log")"; echo skip > "$d/result"; rm -rf "$d/t"; return
   elif [ $erc -ne 0 ]; then
-    echo "STALE: [${script%% *}] $label — $(tail -1 "$work/edit.log")"; status=1; return
+    echo "STALE: [${script%% *}] $label — $(tail -1 "$d/edit.log")"; echo stale > "$d/result"; rm -rf "$d/t"; return
   fi
   # shellcheck disable=SC2086
-  ( cd "$work/t" && PATH="$work/bin:$PATH" bash scripts/$script ) > "$work/out.log" 2>&1; local rc=$?
-  ran=$((ran+1))
-  [ -n "${VERBOSE:-}" ] && printf '%s | %s\n    exit %s: %s\n' "${script%% *}" "$label" "$rc" "$(grep -m1 -E "${expect:-FAIL|OK}" "$work/out.log" | cut -c1-200)"
+  ( cd "$d/t" && PATH="$work/bin:$PATH" bash scripts/$script ) > "$d/out.log" 2>&1; local rc=$?
+  [ -n "${VERBOSE:-}" ] && printf '%s | %s\n    exit %s: %s\n' "${script%% *}" "$label" "$rc" "$(grep -m1 -E "${expect:-FAIL|OK}" "$d/out.log" | cut -c1-200)"
   if [ "$want" = reach ]; then
-    grep -qE "$expect" "$work/out.log" || { echo "FALSE ALARM: [${script%% *}] $label — it stopped before /$expect/:"; grep -m2 FAIL "$work/out.log" | cut -c1-200; status=1; }
+    grep -qE "$expect" "$d/out.log" || { echo "FALSE ALARM: [${script%% *}] $label — it stopped before /$expect/:"; grep -m2 FAIL "$d/out.log" | cut -c1-200; res=bad; }
   elif [ "$want" = fail ]; then
     if [ $rc -eq 0 ]; then
-      echo "ROT: [${script%% *}] $label — the check still passed"; status=1
-    elif ! grep -qE "$expect" "$work/out.log"; then
-      echo "ROT: [${script%% *}] $label — it failed, but not with /$expect/:"; grep -m2 FAIL "$work/out.log" | cut -c1-200; status=1
+      echo "ROT: [${script%% *}] $label — the check still passed"; res=bad
+    elif ! grep -qE "$expect" "$d/out.log"; then
+      echo "ROT: [${script%% *}] $label — it failed, but not with /$expect/:"; grep -m2 FAIL "$d/out.log" | cut -c1-200; res=bad
     fi
   elif [ $rc -ne 0 ]; then
-    echo "FALSE ALARM: [${script%% *}] $label"; head -3 "$work/out.log"; status=1
+    echo "FALSE ALARM: [${script%% *}] $label"; head -3 "$d/out.log"; res=bad
   fi
+  rm -rf "$d/t"
+  echo $res > "$d/result"
+}
+# Wait for every edit, print the reports in order and add up the outcomes. An
+# edit that left no result did not finish, and that is a failure, not a pass.
+finish() {
+  wait
+  local i
+  for i in $(seq 1 $n); do
+    cat "$work/$i/report"
+    case "$(cat "$work/$i/result" 2>/dev/null)" in
+      ok)    ran=$((ran+1)) ;;
+      bad)   ran=$((ran+1)); status=1 ;;
+      skip)  skipped=$((skipped+1)) ;;
+      stale) status=1 ;;
+      *)     echo "FAIL: edit $i left no result"; status=1 ;;
+    esac
+  done
 }
 
 # --- baseline: an edit proves nothing if the untouched tree already fails -----
 for s in scripts/check-*.sh; do
-  bash "$s" > "$work/base.log" 2>&1 || { echo "FAIL: $s fails on the untouched tree; fix that first"; head -5 "$work/base.log"; exit 1; }
+  b=$(basename "$s"); [[ "$b" == "$only"* ]] || continue
+  ( bash "$s" > "$work/$b.log" 2>&1; echo $? > "$work/$b.rc" ) &
 done
+wait
+for s in scripts/check-*.sh; do
+  b=$(basename "$s"); [[ "$b" == "$only"* ]] || continue
+  [ "$(cat "$work/$b.rc" 2>/dev/null)" = 0 ] || { echo "FAIL: $s fails on the untouched tree; fix that first"; head -5 "$work/$b.log"; exit 1; }
+done
+echo "The untouched tree passes. Running the edits, $JOBS at a time; only problems and skips are printed, at the end."
 
 ADV=plugin/skills/engagement-retention-advisor
 IRM=plugin/skills/interaction-reward-moments
@@ -379,8 +428,11 @@ t fail "$R" 'release: nothing under plugin/ changed since the last release' 'plu
 # so each is required only to get past every guard above.
 e() { ed add $RSD/references/benchmarks.md 'A payload change.' && bump && drop_unreleased && on_default; }
 t reach "$R" 'release: a bump with a payload change is not refused' '==> Invariant scripts' e
-e() { chmod +x plugin/LICENSE && bump && drop_unreleased && on_default; }
+# Windows has no executable bit in the file system, so the index carries it too.
+e() { chmod +x plugin/LICENSE && git update-index --chmod=+x plugin/LICENSE && bump && drop_unreleased && on_default; }
 t reach "$R" 'release: a bump whose only payload change is a file mode is not refused' '==> Invariant scripts' e
 
-[ $status -eq 0 ] && echo "OK: $ran edits, each caught by its check with the message that names it (or, for those that must pass, passed)$([ $skipped -gt 0 ] && echo "; $skipped skipped, see above")"
+finish
+[ $n -gt 0 ] || { echo "FAIL: no edits for a script named '$only'"; exit 1; }
+[ $status -eq 0 ] && echo "OK: $ran edits${only:+ for $only}, each caught by its check with the message that names it (or, for those that must pass, passed)$([ $skipped -gt 0 ] && echo "; $skipped skipped, see above")"
 exit $status

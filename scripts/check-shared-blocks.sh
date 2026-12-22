@@ -91,7 +91,8 @@ else
 "$PY" - <<'PYEOF' || status=1
 import glob, os, re, sys
 short = {'IRM': 'interaction-reward-moments', 'RSD': 'retention-strategy-designer', 'ADV': 'engagement-retention-advisor'}
-files = sorted(glob.glob('plugin/skills/*/SKILL.md') + glob.glob('plugin/skills/*/references/**/*.md', recursive=True))
+# glob returns backslashes on Windows; everything below reads the path with '/'.
+files = sorted(f.replace(os.sep, '/') for f in glob.glob('plugin/skills/*/SKILL.md') + glob.glob('plugin/skills/*/references/**/*.md', recursive=True))
 bad, seen = [], 0
 for p in files:
     skill_dir = os.path.join('plugin/skills', p.split('/')[2])
