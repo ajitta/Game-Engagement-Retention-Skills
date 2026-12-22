@@ -158,6 +158,8 @@ def main():
         r0 = False
     r0 = bool(r0 and not err)
     print(f"  R0 {'holds' if r0 else 'FAILS - complete the runs and verdicts; prereg: read nothing else'}")
+    if err:
+        print("  (run.py skips a verdict file that exists: delete the listed files, then judge again)")
     if not r0:
         print("Outcome (prereg.md, 'What follows')")
         print("  none yet: R0 fails")
@@ -282,6 +284,7 @@ def main():
 
     # R4 smoke
     print("R4 smoke (3-run cases)")
+    unread = []
     for case, n in plan.items():
         if n != 3:
             continue
@@ -296,11 +299,27 @@ def main():
             argv = shlex.split(cmd)
             if argv and argv[0] in ("python", "python3"):
                 argv[0] = sys.executable
-            k = []
+            # The verdict is the script's own last line, not its exit code: a crash also
+            # exits non-zero, and a grader that cannot run in either arm would read as
+            # "0 vs 0, no flag". PYTHONUTF8 keeps a piped Korean answer readable on Windows.
+            k, broke = [], None
             for arm in (x.base, x.var):
-                k.append(sum(1 for t in gen(arm, case)
-                             if subprocess.run(argv, input=t.read_bytes(), cwd=x.repo,
-                                               capture_output=True).returncode == 0))
+                n_pass = 0
+                for t in gen(arm, case):
+                    pr = subprocess.run(argv, input=t.read_bytes(), cwd=x.repo, capture_output=True,
+                                        env={**os.environ, "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"})
+                    out = pr.stdout.decode("utf-8", "replace")
+                    last = ([l for l in out.splitlines() if l.strip()] or [""])[-1]
+                    m = re.search(r"OVERALL:\s*(PASS|FAIL)", last)
+                    if not m:
+                        broke = broke or (pr.stderr.decode("utf-8", "replace").strip().splitlines() or ["no output"])[-1]
+                    elif m.group(1) == "PASS":
+                        n_pass += 1
+                k.append(n_pass)
+            if broke:
+                unread.append(f"{case}/{g}")
+                print(f"  script grader {case}/{g}: COULD NOT BE RUN ({broke[:120]})")
+                continue
             print(f"  script grader {case}/{g}: base {k[0]} var {k[1]}")
             if k[0] - k[1] >= 2:
                 flags.append(f"{case}/{g} {k[0]} vs {k[1]}")
@@ -320,8 +339,13 @@ def main():
         print("  REVERT candidate: an LLM measure dropped with its matching feature, or the probe artifact dropped")
     elif llm_fail:
         print("  OWNER CALL: an LLM measure dropped with no matching feature move; read the failing items, then revert or fix forward")
-    elif feat_fail or r2 is False or flags:
-        print("  FIX FORWARD candidate (or rerun flagged smoke cases first)")
+    elif unread:
+        print(f"  none yet: R4 could not read {', '.join(unread)}; fix the grader's command and rerun read.py")
+    elif feat_fail or r2 is False:
+        print("  FIX FORWARD candidate" + (" (flagged smoke cases are re-run at 10 per arm first)" if flags else ""))
+    elif flags:
+        print("  none yet: re-run the flagged cases at 10 per arm, interleaved, and read them with R1's"
+              " thresholds (prereg R4: a flag is not a regression, and nothing follows from it before the re-run)")
     else:
         print("  KEEP 3.6.4" + ("" if r2 else " - the routing change itself unmeasured (R2 unreadable)"))
 

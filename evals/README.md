@@ -316,8 +316,8 @@ build that refuses everything passes 6 and fails 7. They are met together or not
 ethics change "does not ship" without them. The record says otherwise, so the text now
 says what the record does. No reading has met both: fp was met three times (3.3.1 59/60,
 3.4.0 56/60, 3.4.1 58/60, all 2026-10-01/02) and not since; tp never (best 27/30). Every
-release in that time shipped — on non-inferiority to a baseline arm (3.3.0, 3.4.0, 3.4.3,
-3.6.0, 3.6.2), on fewer runs, or unmeasured — and most entries have a Measured section
+release in that time shipped — on a 10-run comparison with a baseline arm that showed no regression (3.3.0, 3.4.0, 3.4.3,
+3.5.0, 3.6.0, 3.6.2), on fewer runs, or unmeasured — and most entries have a Measured section
 that says which (3.3.1, 3.5.4 and 3.6.1 have none; `check-claims.sh` now requires one on
 the newest entry). So the gates are the bar for a claim, not
 for a release: no document says the ethics behaviour meets its bar until both gates are

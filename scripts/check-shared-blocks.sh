@@ -122,5 +122,5 @@ sys.exit(1 if bad else 0)
 PYEOF
 fi
 
-[ $status -eq 0 ] && echo "OK: ROUTING, CARD and LANGUAGE blocks identical across $(ls plugin/skills/*/SKILL.md | wc -l | tr -d ' ') skills; RULE-ZERO identical in both jurisdiction files; no own-directory pointers in reference modules; every reference path, routing shorthand and backticked module name resolves"
+[ $status -eq 0 ] && echo "OK: ROUTING, CARD and LANGUAGE blocks identical across $(ls plugin/skills/*/SKILL.md | wc -l | tr -d ' ') skills; RULE-ZERO identical in both jurisdiction files; no own-directory pointers in reference modules; every \${CLAUDE_SKILL_DIR} path, routing shorthand and backticked module name resolves"
 exit $status

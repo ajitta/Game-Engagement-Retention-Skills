@@ -50,7 +50,7 @@ Written rules whose stated consequence the record contradicted now say what the 
 
 Changed before any run of the 3.6.4 plan; `prereg.md` carries a dated amendment listing each.
 
-- **`read.py` printed "KEEP 3.6.4" on a tree with no verdicts.** It counted only the verdict files that existed, and `run.py` writes none when a judge fails three times. R0 now fails on any planned verdict that is missing, on a verdict that does not end in its `OVERALL` line, and when an arm has no start times, and nothing is read after a failed R0. The probe artifact rule divides by counting runs, as the rule says; the script graders named by "any grader" are now run.
+- **`read.py` printed "R0 holds" and an outcome on a tree with no verdicts.** It counted only the verdict files that existed, and `run.py` writes none when a judge fails three times. R0 now fails on any planned verdict that is missing, on a verdict that does not end in its `OVERALL` line, and when an arm has no start times, and nothing is read after a failed R0. The probe artifact rule divides by counting runs, as the rule says; the script graders named by "any grader" are now run; a flag alone prints "re-run the flagged cases", as R4 says.
 - **`scripts/answer-features.py` did not count a tier code or slug followed directly by a Korean particle** ("T3에", "metered-access는"), so `leak` under-counted on Korean answers; two of the nine gate cases are Korean. Its slug list is unchanged, and the docstring now names the five family keys it leaves out.
 
 ### Measured
