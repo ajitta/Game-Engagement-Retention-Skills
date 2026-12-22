@@ -42,6 +42,14 @@ step "Releasing $name $version as $tag from $branch"
 step "Working tree is clean"
 [ -z "$(git status --porcelain)" ] || die "dirty tree — commit or stash first"
 
+step "On the default branch"
+# A marketplace install clones the default branch, and check-claims.sh requires
+# every tag to be reachable from it. Tagging from any other branch reproduces
+# the 2.2.1 state this script exists to prevent: a tag on no published commit.
+default=$(git symbolic-ref -q --short refs/remotes/origin/HEAD 2>/dev/null || true)
+default=${default#origin/}; default=${default:-main}
+[ "$branch" = "$default" ] || die "on '$branch', not '$default'. Merge the release there first, then run this from '$default'"
+
 step "This version is not already tagged"
 ! git rev-parse -q --verify "refs/tags/$tag" >/dev/null || \
   die "$tag already exists. Bump the version in plugin.json and add a CHANGELOG entry first"
@@ -58,6 +66,15 @@ step "Nothing is left under [Unreleased]"
 # that has shipped.
 left=$(awk '/^## \[Unreleased\]/ {on=1; next} on && /^## \[/ {exit} on' CHANGELOG.md | tr -d '[:space:]')
 [ -z "$left" ] || die "CHANGELOG.md still has entries under '## [Unreleased]'. Move them into the [$version] entry (or delete the section) before releasing"
+
+step "Something under plugin/ changed since the last release"
+# CONTRIBUTING: a change that leaves plugin/ as it was gets no bump, because a
+# bump makes every installed copy re-fetch. The version line itself is ignored.
+prev=$(git describe --tags --abbrev=0 --match "$name--v*" HEAD 2>/dev/null || true)
+if [ -n "$prev" ]; then
+  changed=$(git diff "$prev" HEAD -- plugin/ | grep -E '^[+-]' | grep -vE '^(\+\+\+|---) ' | grep -vE '^[+-][[:space:]]*"version"[[:space:]]*:' || true)
+  [ -n "$changed" ] || die "plugin/ is identical to $prev apart from the version. Tooling, CI and document changes ship under [Unreleased] without a bump"
+fi
 
 step "GitHub CLI is available and the CHANGELOG entry has a body"
 command -v gh >/dev/null 2>&1 || die "gh is not on PATH; it creates the GitHub Release after the tag"
@@ -110,8 +127,8 @@ claude plugin tag ./plugin -m "$msg %s" --push || die "tagging failed; the branc
 
 step "Verifying the tag is reachable from the published branch"
 git fetch --quiet origin
-git merge-base --is-ancestor "$(git rev-parse "$tag^{}")" "origin/$branch" || \
-  die "$tag is not on origin/$branch — run: git push origin $branch"
+git merge-base --is-ancestor "$(git rev-parse "$tag^{}")" "origin/$default" || \
+  die "$tag is not on origin/$default — run: git push origin $default"
 
 step "Creating the GitHub Release"
 if gh release view "$tag" >/dev/null 2>&1; then
