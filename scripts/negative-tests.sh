@@ -44,6 +44,11 @@
 set -uo pipefail
 cd "$(dirname "$0")/.."
 root=$PWD
+# The scratch copies must own their git data. In a linked worktree .git is a
+# file pointing at the shared repository, so the tag and ref edits below would
+# rewrite the real one.
+[ -d .git ] || { echo "FAIL: run this from a full clone, not a linked worktree — the edits include git tags and refs"; exit 1; }
+[ -n "$(git tag)" ] || { echo "FAIL: this clone has no tags (git fetch --tags); several checks skip without them and their edits would read as rot"; exit 1; }
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 status=0; ran=0; skipped=0
@@ -84,7 +89,7 @@ PY
 }
 
 # t WANT SCRIPT LABEL EXPECT EDIT…
-#   WANT    fail or pass
+#   WANT    fail, pass, or reach (the output must contain EXPECT, whatever the exit)
 #   SCRIPT  the script under scripts/ to run, with any arguments
 #   EXPECT  for fail: an extended regex the script's output must contain
 #   EDIT    a function to run in the copy; return 77 to skip (print the reason)
@@ -101,7 +106,9 @@ t() {
   ( cd "$work/t" && PATH="$work/bin:$PATH" bash scripts/$script ) > "$work/out.log" 2>&1; local rc=$?
   ran=$((ran+1))
   [ -n "${VERBOSE:-}" ] && printf '%s | %s\n    exit %s: %s\n' "${script%% *}" "$label" "$rc" "$(grep -m1 -E "${expect:-FAIL|OK}" "$work/out.log" | cut -c1-200)"
-  if [ "$want" = fail ]; then
+  if [ "$want" = reach ]; then
+    grep -qE "$expect" "$work/out.log" || { echo "FALSE ALARM: [${script%% *}] $label — it stopped before /$expect/:"; grep -m2 FAIL "$work/out.log" | cut -c1-200; status=1; }
+  elif [ "$want" = fail ]; then
     if [ $rc -eq 0 ]; then
       echo "ROT: [${script%% *}] $label — the check still passed"; status=1
     elif ! grep -qE "$expect" "$work/out.log"; then
@@ -217,7 +224,7 @@ t fail $C 'README.md: the fp gate count no longer matches its Wilson bound' 'REA
 e() { need_tagged || return 77; drop_unreleased && ed ins CHANGELOG.md '^## \[[0-9]' "
 Work written into a tagged entry after its tag."; }
 t fail $C 'CHANGELOG.md: no [Unreleased], and the tagged newest entry edited' 'entry has changed since .* was cut' e
-e() { $GIT commit -q --allow-empty -m x && git tag x--v9.9.9 HEAD; }
+e() { $GIT commit -q --allow-empty -m x && $GIT tag x--v9.9.9 HEAD; }
 t fail $C 'git: a tag on a commit that is not on the default branch' 'tag x--v9\.9\.9 names a commit that is not on' e
 e() { local newest; newest=$(git tag --merged "$default_ref" --sort=-creatordate | head -1)
       [ -n "$newest" ] || { echo "no tag is merged into $default_ref in this clone"; return 1; }
@@ -261,6 +268,12 @@ e() { ed ins $ADV/references/jurisdictions-korea.md '<!-- RULE-ZERO -->' 'A sent
 t fail $C 'RULE-ZERO edited in one law file' 'RULE-ZERO diverges' e
 e() { ed add $RSD/references/benchmarks.md 'See `${CLAUDE_SKILL_DIR}/references/metric-definitions.md`.'; }
 t fail $C 'a reference module with an own-directory pointer' 'must not use own-directory paths' e
+e() { ed sub $RSD/references/churn-and-winback.md '(\$\{CLAUDE_SKILL_DIR\}/[^` ]*/)([a-z-]+)\.md' '\1\2-old.md'; }
+t fail $C 'a module: one full reference path that resolves to nothing' 'does not exist — .*churn-and-winback.md: \$\{CLAUDE_SKILL_DIR\}' e
+e() { ed sub $IRM/SKILL.md '`moment-lenses\.md`' '`moment-lens.md`'; }
+t fail $C 'a body: a backticked module name that no file has' 'moment-lens.md \(no reference module has this name\)' e
+e() { ed sub $ADV/SKILL.md '<!-- CARD -->' '<!-- CARD --> A sentence on the marker line.'; }
+t fail $C 'one body: text added on a marker line' "text on a block marker's line" e
 e() { git mv $RSD/references/liveops-cadence.md $RSD/references/cadence.md; }
 t fail $C 'a reference module renamed, its mentions left behind' 'a named reference file does not exist — .*liveops-cadence' e
 e() { for f in scripts/contracts.md $IRM/SKILL.md $RSD/SKILL.md $ADV/SKILL.md; do ed sub $f '`RSD/benchmarks`' '`RSD/benchmark-table`' || return 1; done; }
@@ -310,6 +323,12 @@ e() { ed ins $ADV/references/domain-ethics/learning.md "$ROW" '
 **Login energy — T3 — `login-energy`.** Energy is forbidden.'; }
 t fail $C 'a spec-less row whose slug contains an evidence word' "$BARE" e
 e() { ed ins $ADV/references/domain-ethics/learning.md "$ROW" '
+**T3 — Energy — `energy`.** Energy is forbidden.'; }
+t fail $C 'a T3 label that opens with the tier' 'names T3 in a bold label that is neither a row' e
+e() { ed ins $ADV/references/domain-ethics/learning.md "$ROW" '
+**Compliant spec (energy, T3).** Energy is forbidden.'; }
+t fail $C 'a row dressed as the row-group heading' 'names T3 in a bold label that is neither a row' e
+e() { ed ins $ADV/references/domain-ethics/learning.md "$ROW" '
 **Energy (T3 — the house rule).** Energy is forbidden.'; }
 t fail $C 'a T3 label in a form the script does not read as a row' 'names T3 in a bold label that is neither a row' e
 e() { python3 - "$ADV/references/domain-ethics/fortune.md" <<'PY'
@@ -347,13 +366,21 @@ e() { on_default && echo x > untracked-file; }
 t fail "$R" 'release: a dirty tree' 'dirty tree' e
 e() { on_default && git checkout -q -B some-work-branch; }
 t fail "$R" 'release: not on the default branch' "not '$default_name'" e
-e() { git tag "$name--v$version" >/dev/null 2>&1; on_default; }
+e() { $GIT tag "$name--v$version" >/dev/null 2>&1; on_default; }
 t fail "$R" 'release: the declared version is already tagged' 'already exists' e
 e() { ed add $RSD/references/benchmarks.md 'A payload change.' && bump && fill_unreleased && on_default; }
 t fail "$R" 'release: entries still under [Unreleased]' "still has entries under '## \[Unreleased\]'" e
 e() { local prev; prev=$(git describe --tags --abbrev=0 --match "$name--v*" HEAD) || { echo "no release tag reachable from HEAD"; return 1; }
       git checkout -q "$prev" -- plugin/ && bump && drop_unreleased && on_default; }
 t fail "$R" 'release: nothing under plugin/ changed since the last release' 'plugin/ is identical to .* apart from the version' e
+
+# And two releases it must not refuse. They run on into the checks and the
+# validators, which may or may not complete here (CI has no Claude Code CLI),
+# so each is required only to get past every guard above.
+e() { ed add $RSD/references/benchmarks.md 'A payload change.' && bump && drop_unreleased && on_default; }
+t reach "$R" 'release: a bump with a payload change is not refused' '==> Invariant scripts' e
+e() { chmod +x plugin/LICENSE && bump && drop_unreleased && on_default; }
+t reach "$R" 'release: a bump whose only payload change is a file mode is not refused' '==> Invariant scripts' e
 
 [ $status -eq 0 ] && echo "OK: $ran edits, each caught by its check with the message that names it (or, for those that must pass, passed)$([ $skipped -gt 0 ] && echo "; $skipped skipped, see above")"
 exit $status
