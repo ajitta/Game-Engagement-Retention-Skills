@@ -111,7 +111,7 @@ bash scripts/negative-tests.sh                     # VERBOSE=1 prints the reason
 bash scripts/negative-tests.sh check-frontmatter   # only that script's edits
 ```
 
-The full run takes under a minute in CI and about a quarter of an hour on Windows, where
+The full run takes under a minute in CI and about ten minutes on Windows, where
 starting a process is slow. It prints problems at the end, so a quiet run is not a stuck one.
 
 It reports `ROT` when a check passed an edit it should have failed (or failed it for
