@@ -3,10 +3,16 @@ name: checks
 # The five invariant scripts are the load-bearing checks: they catch the
 # divergence between a SKILL.md and contracts.md that a skill loading alone at
 # invocation would turn into a silently missing rule. They need only bash,
-# coreutils and python3 (preinstalled on the runner), so they run here on every push.
+# coreutils and python3 (preinstalled on the runner), so they run here on every
+# pull request and on every push to main.
+#
+# scripts/negative-tests.sh then breaks the tree one edit at a time, in a scratch
+# copy, and requires the matching check to fail. A check that only ever passes
+# proves nothing; this is what shows the five still guard what they say.
 #
 # The three `claude plugin validate --strict` targets are NOT run here — they need
-# the Claude Code CLI. They are release checks, run locally; README says so.
+# the Claude Code CLI. They are release checks, run locally by scripts/release.sh;
+# CONTRIBUTING.md says so.
 
 on:
   push:
@@ -26,7 +32,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           # check-claims.sh verifies that every release the CHANGELOG documents
-          # is tagged; a shallow checkout fetches no tags and it would skip.
+          # is tagged and that every tag is on the default branch; a shallow
+          # checkout fetches no tags and it would skip both.
           fetch-depth: 0
       - name: Shared blocks are byte-identical across the three bodies
         run: bash scripts/check-shared-blocks.sh
@@ -38,3 +45,5 @@ jobs:
         run: bash scripts/check-claims.sh
       - name: Frontmatter and body stay inside the hosts' limits
         run: bash scripts/check-frontmatter.sh
+      - name: Each check still fails when the thing it guards is broken
+        run: bash scripts/negative-tests.sh
