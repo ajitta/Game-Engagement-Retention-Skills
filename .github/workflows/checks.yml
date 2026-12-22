@@ -3,7 +3,7 @@ name: checks
 # The five invariant scripts are the load-bearing checks: they catch the
 # divergence between a SKILL.md and contracts.md that a skill loading alone at
 # invocation would turn into a silently missing rule. They need only bash,
-# coreutils and python3 (preinstalled on the runner), so they run here on every
+# coreutils, git and python3 (preinstalled on the runner), so they run here on every
 # pull request and on every push to main.
 #
 # scripts/negative-tests.sh then breaks the tree one edit at a time, in a scratch
