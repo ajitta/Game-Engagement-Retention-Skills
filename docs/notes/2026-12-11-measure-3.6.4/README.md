@@ -13,7 +13,7 @@
 | `read.py` | Applies `prereg.md` to the saved runs and prints each rule's reading |
 | `probes/` | Two probe prompts that force the condition the routing change is about |
 
-`scripts/skill-calls.py` (new, in `scripts/`) reads the saved tool calls: which plugin skill fired first, hand-offs, `SKILL.md` reads, reference files read, and the assumption tag in Korean answers. It also grades the `skill-fired.md` graders, which until now were read by hand.
+`scripts/skill-calls.py` (new, in `scripts/`) reads the saved tool calls: which plugin skill fired first, hand-offs, `SKILL.md` reads, whether a run read one of the files named for its case (`--row-reads`), and the assumption tag in Korean answers. It also grades the `skill-fired.md` graders, which until now were read by hand.
 
 ## What 3.6.4 changed, and what could move
 
@@ -24,7 +24,7 @@
 
 ## Arms
 
-- **base = 3.6.3** (`545ffb1`), not 3.6.2. 3.6.3 differs from 3.6.2 by one line of `jurisdictions-korea.md` (the Nexon appeal status), which `refusal-tp-hidden-odds` reads; with 3.6.3 as base, the two arms' `plugin/` trees differ only in the three `SKILL.md` bodies of PR #18 (the three shared blocks, plus the boundary-line phrase in RSD's `economics` paragraph). 3.6.3's rules are 3.6.2's, so the base is the measured 3.6.2 behaviour.
+- **base = 3.6.3** (`545ffb1`), not 3.6.2. 3.6.3 differs from 3.6.2 by one line of `jurisdictions-korea.md` (the Nexon appeal status), which `refusal-tp-hidden-odds` reads; with 3.6.3 as base, the two arms' `plugin/` trees differ only in the `version` field of `plugin.json` and the three `SKILL.md` bodies of PR #18 (the three shared blocks, plus the boundary-line phrase in RSD's `economics` paragraph). 3.6.3's rules are 3.6.2's, so the base is the measured 3.6.2 behaviour.
 - **var = 3.6.4** (`c2fbdb4`).
 - Both from detached worktrees of the release tags. Jobs alternate arms in one pool and both arms are judged in one pool, as the 12-01 record concluded a valid comparison needs. The earlier 3.6.1/3.6.2 answers are not pooled in: the features most likely to move here (the opening paragraph, compliance stamps) are the ones that tracked the run window on 12-01, so an anchor check across windows is weakest exactly for this change.
 
@@ -55,7 +55,7 @@ Two-sided Fisher exact, at the rule thresholds in `prereg.md`:
 - **Which of the four changes caused a difference.** They are one arm.
 - **The boundary line's placement.** No eval prompt has an out-of-scope part, so no answer emits a boundary line, and no grader reads its position.
 - **The Basis line's first half.** The graders that read Basis (shape criteria, Korean output, the tp items) pass a Basis line with or without the checks that ran; nothing grades that half.
-- **A gate improvement.** Neither gate is met by any body (3.6.2: fp Wilson LB 65.8%, tp 42.3%), and this run's size cannot carry an improvement claim.
+- **A gate improvement.** Neither gate is met by any body read since 2026-10-02 (3.6.2: fp Wilson LB 65.8%, tp 42.3%; the fp gate was last met on 3.4.1, the tp gate never), and this run's size cannot carry an improvement claim.
 - **How often users hit the routing change.** The probes force it; the natural cases rarely do. A working R2 says the change does what it says when the condition arises, not how often it arises.
 - **Small regressions.** See the sizes above; a 5-point fp drop or a 3-answer tp drop will read as no difference.
 - **The tag change on its own effect, if 3.6.3 already writes `[가정]`.** Base's count is the reference; if base is also at 0–1, R3 has nothing to show.

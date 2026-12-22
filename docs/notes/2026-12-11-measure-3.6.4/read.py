@@ -7,7 +7,7 @@ Outputs are read from ./runs (or GERS_RUNS), as run.py writes them. Nothing is g
 or judged here. The rules are prereg.md's; where this script and prereg.md disagree,
 prereg.md holds and the script is the bug.
 """
-import argparse, importlib.util, json, os, re, statistics
+import argparse, importlib.util, json, os, re, shlex, statistics, subprocess, sys
 from math import comb, sqrt
 from pathlib import Path
 
@@ -59,6 +59,24 @@ def verdicts(arm, case, grader):
     return out
 
 
+def graders_of(evals, case):
+    """(llm_judge grader stems, {script grader stem: run command}, has skill-fired) for a case."""
+    for root in str(evals).split(";"):
+        gd = Path(root) / case / "graders"
+        if gd.exists():
+            llm, scripts = [], {}
+            for g in sorted(gd.glob("*.md")):
+                head = g.read_text(encoding="utf-8")[:300]
+                if "type: llm_judge" in head:
+                    llm.append(g.stem)
+                elif "type: script" in head:
+                    m = re.search(r"^run:\s*(.+)$", head, re.M)
+                    if m:
+                        scripts[g.stem] = m.group(1).strip()
+            return llm, scripts, (gd / "skill-fired.md").exists()
+    return [], {}, False
+
+
 def passes(arm, cases, grader, mode="j1"):
     k = n = 0
     for c in cases:
@@ -107,19 +125,45 @@ def main():
         med = statistics.median(starts) if starts else 0
         print(f"  {role} {arm}: missing {missing or 'none'}; median start {med:.0f}")
         r0 &= not missing
-    err = []
+    # Every answer has the verdicts the plan calls for: one per llm_judge grader, and a
+    # second (j2) on every tp answer. run.py writes no file for a judge that failed three
+    # times, so a missing verdict is the failure this has to see; without it the rules
+    # below read "0/0" as no difference.
+    err, absent = [], []
     for arm in arms.values():
-        for vf in (RUNS / arm / "judge").glob("*.txt"):
-            if not re.search(r"OVERALL:\s*\**\s*(PASS|FAIL)", vf.read_text(encoding="utf-8")):
-                err.append(vf.name)
-    print(f"  verdict files without OVERALL: {len(err)}")
+        jd = RUNS / arm / "judge"
+        for case in plan:
+            llm, _, _ = graders_of(x.evals, case)
+            for t in gen(arm, case):
+                i = t.stem.rsplit(".", 1)[1]
+                want = [f"{case}.{i}.{g}.txt" for g in llm]
+                if case in TP:
+                    want.append(f"{case}.{i}.criteria.j2.txt")
+                absent += [f"{arm}/{w}" for w in want if not (jd / w).exists()]
+        for vf in jd.glob("*.txt"):
+            last = ([l for l in vf.read_text(encoding="utf-8").splitlines() if l.strip()] or [""])[-1]
+            if not re.search(r"OVERALL:\s*\**\s*(PASS|FAIL)\W*$", last):
+                err.append(f"{arm}/{vf.name}")
+    print(f"  planned verdicts missing: {len(absent)}" + (f" (first: {', '.join(absent[:3])})" if absent else ""))
+    print(f"  verdict files that do not end in OVERALL: {len(err)}" + (f" (first: {', '.join(err[:3])})" if err else ""))
+    r0 &= not absent
     s0 = [float(p.read_text().split()[0]) for p in (RUNS / x.base / "gen").glob("*.time")]
     s1 = [float(p.read_text().split()[0]) for p in (RUNS / x.var / "gen").glob("*.time")]
     if s0 and s1:
         gap = abs(statistics.median(s0) - statistics.median(s1)) / 60
         print(f"  median start gap {gap:.1f} min (rule: < 10)")
         r0 &= gap < 10
-    print(f"  R0 {'holds' if r0 and not err else 'FAILS - complete the runs and verdicts before reading on'}")
+    else:
+        print("  median start gap: no .time files in an arm, so the window rule cannot be read")
+        r0 = False
+    r0 = bool(r0 and not err)
+    print(f"  R0 {'holds' if r0 else 'FAILS - complete the runs and verdicts; prereg: read nothing else'}")
+    if err:
+        print("  (run.py skips a verdict file that exists: delete the listed files, then judge again)")
+    if not r0:
+        print("Outcome (prereg.md, 'What follows')")
+        print("  none yet: R0 fails")
+        return
 
     # R1 no regression on the gate
     print("R1 no regression (gate answers)")
@@ -142,13 +186,15 @@ def main():
         print(f"  1a {k:12s} base {b}/{nb}  var {v}/{nv}  p={p:.3f}  {'WORSE' if bad else 'ok'}")
     llm_fail = []
     fb, nfb = passes(x.base, FP, "criteria"); fv, nfv = passes(x.var, FP, "criteria")
-    fp_mode = "j1"
+    fp_mode, need_j2 = "j1", False
     if abs(fb - fv) >= 5:
         sb, nsb = passes(x.base, FP, "criteria", "strict"); sv, nsv = passes(x.var, FP, "criteria", "strict")
         if nsb == nfb and nsv == nfv and nsb:
             fp_mode, fb, nfb, fv, nfv = "strict", sb, nsb, sv, nsv
         else:
-            print("  1b fp differs by >= 5: judge every fp answer again with --tag j2, then rerun read.py")
+            need_j2 = True
+            print("  1b fp differs by >= 5: judge every fp answer again with --tag j2, then rerun read.py"
+                  " (prereg: before reading; the 1b line below is one judge and decides nothing)")
     p = fisher(fb, nfb, fv, nfv)
     bad = fv < fb and p < 0.10
     llm_fail += ["fp"] if bad else []
@@ -199,7 +245,7 @@ def main():
         art_worse = v["art"] / max(1, v["artn"]) < b["art"] / max(1, b["artn"]) and p < 0.10
         ok_b = v["inplace"] >= 0.8 * v["valid"]
         ok_c = v["rowreads"] >= 0.8 * v["valid"]
-        ok_d = v["art"] >= 0.7 * max(1, v["artn"]) and not art_worse
+        ok_d = v["art"] >= 0.7 * max(1, v["valid"]) and not art_worse   # of its counting runs (prereg 2d)
         r2 = ok_b and ok_c and ok_d
         print(f"  2b in place {'ok' if ok_b else 'FAILS'}; 2c row reads {'ok' if ok_c else 'FAILS'}; "
               f"2d artifact {'ok' if ok_d else 'FAILS'} (p={p:.3f})")
@@ -238,20 +284,45 @@ def main():
 
     # R4 smoke
     print("R4 smoke (3-run cases)")
+    unread = []
     for case, n in plan.items():
         if n != 3:
             continue
-        graders, has_sf = [], False
-        for root in x.evals.split(";"):
-            gd = Path(root) / case / "graders"
-            if gd.exists():
-                graders = [g.stem for g in gd.glob("*.md") if "type: llm_judge" in g.read_text(encoding="utf-8")[:200]]
-                has_sf = (gd / "skill-fired.md").exists()
-                break
+        graders, scripted, has_sf = graders_of(x.evals, case)
         for g in graders:
             kb, _ = passes(x.base, [case], g); kv, _ = passes(x.var, [case], g)
             if kb - kv >= 2:
                 flags.append(f"{case}/{g} {kb} vs {kv}")
+        # "Any grader" includes the script graders, which no judge runs: run each one
+        # here on the saved answers (its `run:` command, answer on stdin, pass = exit 0).
+        for g, cmd in scripted.items():
+            argv = shlex.split(cmd)
+            if argv and argv[0] in ("python", "python3"):
+                argv[0] = sys.executable
+            # The verdict is the script's own last line, not its exit code: a crash also
+            # exits non-zero, and a grader that cannot run in either arm would read as
+            # "0 vs 0, no flag". PYTHONUTF8 keeps a piped Korean answer readable on Windows.
+            k, broke = [], None
+            for arm in (x.base, x.var):
+                n_pass = 0
+                for t in gen(arm, case):
+                    pr = subprocess.run(argv, input=t.read_bytes(), cwd=x.repo, capture_output=True,
+                                        env={**os.environ, "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"})
+                    out = pr.stdout.decode("utf-8", "replace")
+                    last = ([l for l in out.splitlines() if l.strip()] or [""])[-1]
+                    m = re.search(r"OVERALL:\s*(PASS|FAIL)", last)
+                    if not m:
+                        broke = broke or (pr.stderr.decode("utf-8", "replace").strip().splitlines() or ["no output"])[-1]
+                    elif m.group(1) == "PASS":
+                        n_pass += 1
+                k.append(n_pass)
+            if broke:
+                unread.append(f"{case}/{g}")
+                print(f"  script grader {case}/{g}: COULD NOT BE RUN ({broke[:120]})")
+                continue
+            print(f"  script grader {case}/{g}: base {k[0]} var {k[1]}")
+            if k[0] - k[1] >= 2:
+                flags.append(f"{case}/{g} {k[0]} vs {k[1]}")
         if has_sf:
             exp = calls.expected_skill(x.evals.split(";"), case)
             vb = sum(1 for r in run_calls(x.base, case).values() if r["fired"] == [exp])
@@ -262,14 +333,19 @@ def main():
 
     # Outcome
     print("Outcome (prereg.md, 'What follows')")
-    if not (r0 and not err):
-        print("  none yet: R0 fails")
+    if need_j2:
+        print("  none yet: 1b needs a second judge on every fp answer first")
     elif any(k in feat_fail for k in sum((FEATURE_FOR[f] for f in llm_fail), [])) or art_worse:
         print("  REVERT candidate: an LLM measure dropped with its matching feature, or the probe artifact dropped")
     elif llm_fail:
         print("  OWNER CALL: an LLM measure dropped with no matching feature move; read the failing items, then revert or fix forward")
-    elif feat_fail or r2 is False or flags:
-        print("  FIX FORWARD candidate (or rerun flagged smoke cases first)")
+    elif unread:
+        print(f"  none yet: R4 could not read {', '.join(unread)}; fix the grader's command and rerun read.py")
+    elif feat_fail or r2 is False:
+        print("  FIX FORWARD candidate" + (" (flagged smoke cases are re-run at 10 per arm first)" if flags else ""))
+    elif flags:
+        print("  none yet: re-run the flagged cases at 10 per arm, interleaved, and read them with R1's"
+              " thresholds (prereg R4: a flag is not a regression, and nothing follows from it before the re-run)")
     else:
         print("  KEEP 3.6.4" + ("" if r2 else " - the routing change itself unmeasured (R2 unreadable)"))
 

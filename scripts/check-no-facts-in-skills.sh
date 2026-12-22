@@ -15,6 +15,7 @@
 #
 #   Korea has required per-item odds disclosure since March 2024.   → jurisdiction + date
 #   Puzzle D7 lands between nine and twelve percent for mobile.     → percentage, spelled out
+#   Roughly 12% of players churn in week one, e.g. on mobile.       → percentage beside "e.g." (once exempted)
 #   Median mobile D7 is 12 for puzzle.                              → benchmark, no % sign
 #   Forbidden: paid streak freeze, expiring login chains.           → prohibition list, prose
 #   * Never recommend a one-shot event on core content.             → prohibition list, bullet
@@ -41,7 +42,7 @@ scan() {   # $1 = a SKILL.md; prints one FAIL per rule hit, returns 1 on any
   body=$(sed '1,/^---$/d' "$f")   # drop frontmatter; descriptions may name triggers
 
   # Retention percentages — with the sign, and spelled out without it
-  hits=$(printf '%s\n' "$body" | grep -niE '\b[0-9]+(\.[0-9]+)? ?%|percent|퍼센트|%p|percentage point' | grep -viE 'e\.g\.|for example|<n>|N%' || true)
+  hits=$(printf '%s\n' "$body" | grep -niE '\b[0-9]+(\.[0-9]+)? ?%|percent|퍼센트|%p|percentage point' || true)
   [ -n "$hits" ] && { echo "FAIL($f): percentage in a skill body — move to a reference module"; printf '%s\n' "$hits" | head -5; rc=1; }
 
   # Benchmark-shaped figures that carry no percent sign at all
@@ -69,10 +70,13 @@ scan() {   # $1 = a SKILL.md; prints one FAIL per rule hit, returns 1 on any
   hits=$(printf '%s\n' "$body" | grep -nE 'https?://|doi:|et al\.,? [0-9]{4}|\([12][0-9]{3}\)|\bper [A-Z][A-Za-z]+|according to [A-Z]|\bstud(y|ies) show|research shows|연구에 따르면|[A-Z][a-z]+ (found|showed|reports)' || true)
   [ -n "$hits" ] && { echo "FAIL($f): citation in a skill body — belongs in a reference module"; printf '%s\n' "$hits" | head -5; rc=1; }
 
-  # Size ratchet. Lines are the wrong unit here — these bodies run 300–800 chars
-  # per line, so a 194-line body is already ~8.9k tokens. Bytes are what the
-  # context window actually pays: at the measured ~3.1 bytes/token, 32000 bytes
-  # is ~10k tokens, and an invocation loads one body plus up to three modules.
+  # Size ratchet, kept in this script because it reads the same files. Lines are
+  # the wrong unit here — these bodies run 300–800 chars per line — so the cap
+  # is in bytes, and it is on the whole SKILL.md file, frontmatter included
+  # (the documents call it the body cap). The figure was set when a body of this
+  # size was estimated at about 10k tokens; the CLI's estimate for the same
+  # bytes has since changed (README, Token cost), so read 32000 as a fixed
+  # ceiling on growth, not as a token budget.
   b=$(wc -c < "$f" | tr -d ' ')
   [ "$b" -gt 32000 ] && { echo "FAIL($f): $b bytes, over the 32000-byte body cap"; rc=1; }
   return $rc
@@ -90,6 +94,7 @@ done < <(sed -n 's/^#   \(.*[^ ]\)  *→.*/\1/p' "scripts/${0##*/}")   # not "$0
 [ "$n" -eq 0 ] && { echo "FAIL(selftest): no negative-test lines found in this script's header"; status=1; }
 
 for f in plugin/skills/*/SKILL.md; do
+  [ -f "$f" ] || { echo "FAIL: no plugin/skills/*/SKILL.md found — nothing was scanned"; status=1; break; }
   scan "$f" || status=1
 done
 

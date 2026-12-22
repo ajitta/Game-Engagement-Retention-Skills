@@ -4,7 +4,7 @@ All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-The version here is the `version` field of `.claude-plugin/plugin.json`. An installed copy stays on its cached version until that number changes, so every user-visible change ships with a bump and a `{name}--v{version}` tag. Tags start at
+The version here is the `version` field of `plugin/.claude-plugin/plugin.json`. An installed copy stays on its cached version until that number changes, so every change under `plugin/` ships with a bump and a `{name}--v{version}` tag. Tags start at
 2.1.0: 1.0.0, 1.1.0 and 2.0.0 were released before the tagging ritual and have none.
 
 ---
@@ -13,12 +13,49 @@ The version here is the `version` field of `.claude-plugin/plugin.json`. An inst
 
 ### Tooling
 
-- **`scripts/skill-calls.py` reads a run's tool calls.** From the saved `tools.json` of each run it counts the first plugin skill fired, hand-offs to a second skill, `SKILL.md` reads, reference files read, and the `[assumed]` / `[가정]` tag in Korean answers, and grades the `skill-fired.md` graders, which were read by hand. No grader can see the 3.6.4 tag change, so this is the only count of it.
+- **`scripts/skill-calls.py` reads a run's tool calls.** From the saved `tools.json` of each run it counts the first plugin skill fired, hand-offs to a second skill, `SKILL.md` reads, whether a named reference file was read, and the `[assumed]` / `[가정]` tag in Korean answers, and grades the `skill-fired.md` graders, which were read by hand. No grader can see the 3.6.4 tag change, so this is the only count of it.
 - **A measurement plan for 3.6.4** (`docs/notes/2026-12-11-measure-3.6.4/`): 3.6.4 against 3.6.3, interleaved and judged in one pool, the gate at 10 runs per case with a second judge on every tp answer, two probes that make a skill answer a sibling's row, and decision rules fixed before any run. The harness copy there adds several eval roots, judging both arms in one pool and a second judge per answer.
+
+### Checks
+
+A repository health pass on 2026-12-22 audited the checks and the written rules as well as the files they are about. No skill text, reference module, prompt or grader changed: `plugin/` is identical to the 3.6.4 tag, and `check-claims.sh` now holds it there.
+
+- **The negative tests are run, not listed.** Each check is trusted because it fails when its subject is broken. That was a list of edits in the script headers, run by hand in September, and it had rotted. `scripts/negative-tests.sh` applies each edit to a scratch copy and requires the check to fail with the message that names the edit; CI runs it. It tells a check that still passes (`ROT`) from an edit whose wording has left the tree (`STALE`), covers `scripts/release.sh`'s refusals and two releases it must not refuse, passes in every state of a release, and refuses to run from a linked worktree, where its scratch copies would share the real repository's tags and refs.
+- **`check-ethics-rows.sh` reads each T3 row's own text.** Its evidence window ran six lines past the row, so a spec-less row passed on its neighbours' numbers, and it counted nine lines that are not rows. It now reads the row's own block with slugs stripped, counts 16 rows, fails a T3 label written in a form it would otherwise skip, and runs a negative self-test. Three shipped rows had passed only on their neighbours; each states an observable test in words, so four phrases joined the evidence list and no row changed. Its header says what it does not prove.
+- **`check-claims.sh` checks more of what the documents state.** New: the per-skill module counts and the case count in README's structure diagram; that each check script and the negative tests are steps of the CI workflow; that the gate counts written in three documents are the ones the Wilson bound gives; that `plugin/` is unchanged once its version is tagged (a payload change needs its bump in the same commit); that the newest release's entry has a `### Measured` section; and that the newest release is tagged once work sits under `[Unreleased]`. Changed: tag reachability is tested against the default branch instead of the current branch's upstream, which failed falsely on a work branch; a case is a directory holding `prompt.md`, so a results directory is not one more case.
+- **`check-shared-blocks.sh`** compares trailing blank lines too, fails on text added to a marker's own line, and fails when a `${CLAUDE_SKILL_DIR}` path, a routing shorthand or a backticked module name in the payload matches no file. It cannot tell whether a bare name sits in the right skill's folder, which is the fault 3.5.5 fixed.
+- **`check-no-facts-in-skills.sh`** no longer exempts a percentage on a line that contains "e.g."; **it and `check-frontmatter.sh`** fail when no `SKILL.md` is found instead of printing OK for zero files.
+- **`scripts/release.sh`** stops on a failing `plugin.json` validator (it printed a warning that cited a README section removed in 3.3.0), off the default branch, while entries remain under `[Unreleased]`, and when nothing under `plugin/` has changed since the last release.
+- **`.gitattributes`** sets LF for every file. With `core.autocrlf` on, the check scripts did not run at all and a `SKILL.md` read as over the byte cap. **`.gitignore`** covers the `runs/` and `iso/` folders a measurement harness writes when run in place.
+
+### Rules
+
+Written rules whose stated consequence the record contradicted now say what the record says. No bar was lowered.
+
+- **The release gates.** `evals/README.md` called them hard gates without which the ethics change "does not ship". No reading has met both (fp three times in 2026-10, tp never) and every release since shipped. Both documents now say so: the gates are the bar for a claim, and a release's entry reports the families' counts or says they were not measured.
+- **"No version is bumped on a 3-run result."** Releases have shipped on one, three and five runs per case and unmeasured; three entries record that as the owner's choice, and the others say what was run. The rule now reads: nothing is called an improvement below 10 runs per case and p < 0.05; shipping below that bar is the owner's decision and the entry's `### Measured` section says so.
+- **"A change that does not touch a skill does not get a bump."** "A skill" is now defined as anything under `plugin/`, which is how 3.3.1 and 3.6.3 (reference modules only) were treated.
+- **One topic, one owner** against **reproduce every legal claim with its instrument and date**: a copy outside the owner is allowed only unchanged, and the owner is corrected first.
+- **Writing a fact**: the four-field source tag and the dated-instrument rule have no script, and the modules do not fully meet either (about one tag in four has all four fields; `ethics-tiers.md` names three instruments without a date). CONTRIBUTING now says so instead of stating the rule as met.
+- **Family thresholds in `evals/README.md`** are labelled as expectations, not gates; the proposed `claude plugin eval --runs 3 --threshold 1.0` is marked as a smoke check that does not express the 10-run gate.
+
+### Documentation
+
+- **CONTRIBUTING** pointed at `05-plan.md` for what is open (that file describes 3.2.2), named `integration-patterns.md` as the owner of the hand-off rules (they are in the ROUTING block), said the `plugin.json` validator exits 1 locally (it exits 0), and cited two figures more strongly than their records do. All corrected; the negative-test step is documented.
+- **README**: the token-cost table is re-measured for 3.6.4 on Claude Code 2.1.355 (the estimator changed, so the figures do not compare with 3.5.2's); the two IRM rows of the modes table name the beat map; the gate paragraph gives the gate history (it gave only the first reading); the structure diagram lists what `scripts/` and `docs/` hold now.
+- **`evals/README.md`**: the shape family has four graders, not three; the manual commands use absolute paths, as the paragraph under them requires; the with-only families are read from tool calls, which the plain command does not save; two `skill-fired.md` graders have an answer-content half no tool grades; `plugin.json`'s `experimental.evals` names `plugin/evals/`, which does not exist, so the `claude plugin eval` route to this suite is open.
+- **The 3.6.4 plan** (`docs/notes/2026-12-11-measure-3.6.4/`): `run.py`'s docstring named the old output folder, and the README left the version field out of what differs between the arms.
+
+### Measurement tools
+
+Changed before any run of the 3.6.4 plan; `prereg.md` carries a dated amendment listing each.
+
+- **`read.py` printed "R0 holds" and an outcome on a tree with no verdicts.** It counted only the verdict files that existed, and `run.py` writes none when a judge fails three times. R0 now fails on any planned verdict that is missing, on a verdict that does not end in its `OVERALL` line, and when an arm has no start times, and nothing is read after a failed R0. The probe artifact rule divides by counting runs, as the rule says; the script graders named by "any grader" are now run; a flag alone prints "re-run the flagged cases", as R4 says.
+- **`scripts/answer-features.py` did not count a tier code or slug followed directly by a Korean particle** ("T3에", "metered-access는"), so `leak` under-counted on Korean answers; two of the nine gate cases are Korean. Its slug list is unchanged, and the docstring now names the five family keys it leaves out.
 
 ### Measured
 
-Nothing. The plan above has not been run.
+Nothing. The plan above has not been run, and the health pass ran no generation or judge call.
 
 ## [3.6.4] — 2026-12-11
 

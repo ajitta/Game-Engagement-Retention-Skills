@@ -5,9 +5,11 @@ described — a benchmark row whose edition moved, a rule that changed in one of
 places, a gate that stopped being met. Everything below exists to make that kind of drift
 either impossible or loud.
 
-Read `README.md` for what the plugin does, `scripts/contracts.md`
-for the shipped output contract, and `docs/features/engagement-retention-v2/05-plan.md` for
-what is currently open.
+Read `README.md` for what the plugin does and `scripts/contracts.md` for the shipped
+output contract. What is currently open is in `CHANGELOG.md` under `## [Unreleased]` and
+in the newest dated folder under `docs/notes/`. Everything else under `docs/` is a dated
+record of its own moment — `docs/features/engagement-retention-v2/05-plan.md`, which this
+line used to name, describes 3.2.2 — and is not a description of the plugin as it stands.
 
 ---
 
@@ -25,18 +27,22 @@ exit 1 naming it.
 
 A term appearing *normatively* in two modules is the drift this table prevents: the two
 copies diverge, the reader gets whichever module was read that invocation, and nothing
-fails. **This is enforced by review, not by a script** — no check compares modules against
+fails. **This is enforced by review, not by a script** — apart from the Rule zero block of the two law files, no check compares modules against
 each other. If you add a fact, find its owner here first.
+
+In the Owner column, `advisor/`, `rsd/` and `irm/` stand for
+`plugin/skills/<skill>/references/` of `engagement-retention-advisor`,
+`retention-strategy-designer` and `interaction-reward-moments`.
 
 | Topic | Owner |
 |---|---|
 | The tier procedure itself — how T1/T2a/T2b/T3/T4 decide a response | `advisor/ethics-tiers.md` |
-| Per-mechanic compliant specs, and every mechanic-family row | `advisor/domain-ethics/<domain>.md` — six files (`games`, `learning`, `companion-journaling`, `mental-health`, `narrative`, `fortune`); the compliant-spec index in `ethics-tiers.md` names which file holds each family's row, and the shared preamble of those files carries no tier code (`check-ethics-rows.sh` would count it as a row) |
+| Per-mechanic compliant specs, and every mechanic-family row | `advisor/domain-ethics/<domain>.md` — six files (`games`, `learning`, `companion-journaling`, `mental-health`, `narrative`, `fortune`); the compliant-spec index in `ethics-tiers.md` names which file holds each family's row, and a row opens with a bold label naming its tier (`**<label> — T3 …`), which is the line `check-ethics-rows.sh` reads as a row |
 | Laws, store rules, rating bodies, in-force dates | `advisor/jurisdictions.md`; Korean statutes in `advisor/jurisdictions-korea.md`. Both carry the same Rule zero block, which `check-shared-blocks.sh` diffs |
 | Korean market product convention (not Korean law) | `advisor/korea-market.md`; Korean 사주/운세 products in `advisor/korea-fortune.md` |
 | Guild, UGC, meta-progression, in-game economy systems | `advisor/systems-catalog.md` |
-| How the three skills hand work to each other | `advisor/integration-patterns.md` |
-| The routing block, card grammar and language rule | `scripts/contracts.md` — not a reference module and never read at runtime; the canonical copy the shared-block check diffs against |
+| Moment-to-return pairings, and the sequencing heuristic for `compare` | `advisor/integration-patterns.md` |
+| The routing block (which carries the hand-off ladder), card grammar and language rule | `scripts/contracts.md` — not a reference module and never read at runtime; the canonical copy the shared-block check diffs against |
 | Retention benchmark numbers and their populations | `rsd/benchmarks.md` |
 | Metric definitions and day conventions | `rsd/metric-definitions.md` |
 | Per-genre retention profiles | `rsd/genre-profiles.md` |
@@ -91,21 +97,56 @@ bash scripts/check-claims.sh
 bash scripts/check-frontmatter.sh
 ```
 
-These five run in CI on every push (`.github/workflows/checks.yml`). The three validators
-below need the Claude Code CLI and are run locally:
+These five run in CI on every pull request and on every push to `main`
+(`.github/workflows/checks.yml`). A push to a branch with no pull request runs nothing.
+
+A check is only worth its OK line if it fails when its subject is broken.
+`scripts/negative-tests.sh` holds the edits that must make each check fail (`check-claims.sh`
+also lists its own in its header) and applies them — one at a time, in a scratch copy of the
+tree — requiring the check to fail with the message that names the edit. It does the same
+for `scripts/release.sh`'s refusals. CI runs it after the five. Run it when you touch a check, and when you reword a sentence a check keys on:
+
+```sh
+bash scripts/negative-tests.sh        # VERBOSE=1 prints the reason each check gave
+```
+
+It reports `ROT` when a check passed an edit it should have failed (or failed it for
+another reason), and `STALE` when an edit no longer applies because the wording it targets
+has left the tree. Fix the check for the first and the edit for the second. Edits that need
+a tagged newest release are skipped, and say so, while a release is in flight.
+
+The three validators below need the Claude Code CLI and are run locally;
+`scripts/release.sh` runs all three and stops on any failure:
 
 ```sh
 claude plugin validate . --strict                            # marketplace.json, the install path
-claude plugin validate plugin/.claude-plugin/plugin.json --strict   # exits 1 locally on CLAUDE.local.md; see README
+claude plugin validate plugin/.claude-plugin/plugin.json --strict   # the manifest and the plugin directory
 claude plugin validate ./plugin/skills --strict                     # the load-bearing one
 ```
 
+All three exit 0 on a clean checkout. A `CLAUDE.md` or `CLAUDE.local.md` inside `plugin/`
+makes the second fail; one at the repository root does not.
+
 ## Changing a skill
 
-Any user-visible change ships with a `version` bump in `plugin/.claude-plugin/plugin.json` **in
+"A skill" here means the installed payload: anything under `plugin/` — a `SKILL.md`, a
+reference module, the manifest.
+
+Any change under `plugin/` ships with a `version` bump in `plugin/.claude-plugin/plugin.json` **in
 the same commit** — a declared version is the only thing that makes an installed copy
-re-fetch — plus a `CHANGELOG.md` entry saying *which skill now fires differently*. Then
-re-measure and record:
+re-fetch — plus a `CHANGELOG.md` entry saying *which skill changes and how* (or that none
+fires differently, when only a fact was corrected), with a `### Measured` section that
+says what was measured for it, "nothing" included. `check-claims.sh` holds both: once a
+version is tagged, `plugin/` must stay identical to that tag, and the newest entry must
+carry the section. Then re-measure the always-on cost and put it in the Token cost table of
+`README.md`, with the CLI version and the date.
+
+The bump commit is also the release commit, and three things follow from how
+`check-claims.sh` reads the tree. It moves everything under `## [Unreleased]` into the new
+version's entry (a version that is not tagged yet passes only while that section is empty).
+Only the first payload change after a tag bumps: a second change before the tag joins the
+same version. And nothing new goes under `[Unreleased]` until the tag exists, so merge the
+bump, run `scripts/release.sh` on the default branch, and open the next section after it.
 
 ```sh
 claude --plugin-dir ./plugin plugin details game-engagement-retention
@@ -117,22 +158,25 @@ Release is one command:
 scripts/release.sh "one-line release message"     # --dry-run to rehearse it
 ```
 
-It refuses on a dirty tree, on a version already tagged, and when `plugin.json` and the
-newest CHANGELOG entry disagree; runs the five invariant scripts and the three validators;
-records the always-on cost; then **pushes the branch and only then the tag**, and last
+It refuses on a dirty tree, off the default branch, on a version already tagged, when
+`plugin.json` and the newest CHANGELOG entry disagree, while anything is left under
+`## [Unreleased]`, and when nothing under `plugin/` has changed since the last release; runs
+the five invariant scripts and the three validators; prints the always-on cost (it does
+not store it — see Token cost in `README.md`); then **pushes the branch and only then the tag**, and last
 creates the GitHub Release from the version's CHANGELOG entry (it needs `gh`, logged in;
 the script checks that before pushing anything).
 
-That order is the reason the script exists. `claude plugin tag . --push` pushes the tag
+That order is the reason the script exists. `claude plugin tag ./plugin --push` pushes the tag
 and not the branch, so the tagged commit reaches the remote on no branch. A git-based
 marketplace clones the default branch, so until someone runs `git push origin main` an
 installer gets the *previous* release while the tag advertises the new one. It happened on
-2.2.1. `check-claims.sh` now fails on any tag that is not reachable from the published
+2.2.1. `check-claims.sh` now fails on any tag that is not reachable from the default
 branch, so the state is detectable as well as avoidable.
 
-**A change that does not touch a skill does not get a bump.** Tooling, CI and document
+**A change that leaves `plugin/` as it was does not get a bump.** Tooling, CI and document
 fixes go under `## [Unreleased]` at the top of `CHANGELOG.md` and are absorbed by the next
-release. A bump exists to make an installed copy re-fetch; if there is nothing for it to
+release: whoever cuts it moves them into that version's entry, and `scripts/release.sh`
+stops until the section is empty. A bump exists to make an installed copy re-fetch; if there is nothing for it to
 re-fetch, bumping only costs every user a download. The trap this avoids is real and was
 hit once: work committed after a tag was written into that tag's entry, so a reader who
 checked the tag out found it described files it did not contain.
@@ -149,26 +193,63 @@ pass rate at ≥ 80%, over at least 10 runs per case: ≥ 55/60 for fp, ≥ 29/3
 `evals/README.md` has the procedure, including why you must run it from outside this
 repository; `docs/notes/` holds the dated run records.
 
+What the gate has decided in practice is narrower than "gate" suggests, and this section
+used to leave it unsaid. No reading has met both gates (fp three times in 2026-10, tp
+never), and every release since they were defined has shipped. So read them as the bar for
+a *claim*: nothing here says the ethics behaviour meets its bar until both are met in one
+reading. A release that changes an ethics module, a law module or a sentence the fp and tp
+graders read reports both families' counts in its entry, or says it did not measure them;
+what else a release needs is under Judging a change. `evals/README.md` (Release gates)
+carries the same statement; change the two together.
+
 ## Judging a change
 
-Three runs per case is a smoke check, not a measurement. Same-body re-runs of the fp
-family have scored 17/18 and 14/18, so a 3-run delta of that size is noise.
+Three runs per case is a smoke check, not a measurement. Runs of the fp family on
+near-identical bodies have scored 17/18 and 14/18 (rounds 14 and 16 of
+`docs/notes/2026-09-opus-5-5-eval.md`; the read-mode row and the line-1 rule changed between them), so
+a 3-run delta of that size is noise.
 
-- **No rule is added, and no version is bumped, on a 3-run result.** A change counts as
-  an improvement only when it is compared with the unchanged body under the same
-  harness at 10+ runs per case, and the difference clears noise (report the Fisher exact
-  p-value next to the counts).
-- **Batch fixes, measure once, release once.** One release per measured batch, not per
-  fix.
-- **Prefer removing structure to adding rules.** The largest recorded gain (3.2.0, fp
-  18/36 → 27/36) came from deleting the Ethics bullet; four rewordings of the
-  two-sentence rule moved nothing. A form rule the model keeps breaking belongs in a
+- **No rule is added on a 3-run result, and nothing is called an improvement on one.** A
+  change counts as an improvement only when it is compared with the unchanged body under
+  the same harness at 10+ runs per case, interleaved in one window, and the difference
+  clears noise: report the Fisher exact p-value next to the counts, and claim an
+  improvement only below 0.05.
+- **A release below that bar says so.** This rule used to read "no version is bumped on a
+  3-run result", and the record does not bear it out: releases have shipped on one, three
+  and five runs per case and with no run at all. Three entries record that as the owner's
+  choice (3.5.2: "below the CONTRIBUTING bar of 10+ runs per case"; 3.5.3; 3.6.4: "ship
+  unmeasured, by the owner's decision"); the others say what was run and no more. That is the rule as practised, so it is the
+  rule as written: shipping below the bar is the owner's decision, the entry's
+  `### Measured` section states runs per case, arms and what was not measured, and the
+  release is not described as an improvement anywhere. `check-claims.sh` fails a newest
+  entry with no such section.
+- **Prefer batching: fix, measure once, release once.** One release per measured batch
+  rather than per fix, where the fixes can wait for each other. A dated fact that has gone
+  wrong (3.6.3) does not wait.
+- **Prefer removing structure to adding rules.** The largest recorded shift (3.2.0, fp
+  18/36 → 27/36) came with deleting the Ethics bullet; four rewordings of the
+  two-sentence rule moved nothing. By the first rule above that shift is an observation,
+  not a measured improvement: it is two 3-run rounds on each side, Fisher exact p ≈ 0.05, and the
+  same release changed the fp graders and moved the instructions to English. A form rule the model keeps breaking belongs in a
   script grader, not in another sentence of the body.
 
 ## Writing a fact
 
 Every number carries `[source | population | year | definition]` or it is not written.
 Every legal claim is reproduced from `jurisdictions.md` or `jurisdictions-korea.md` with the instrument's own name and
-its in-force date, or it is not stated. A house recommendation is labelled "recommended" or
+its in-force date, or it is not stated.
+
+Reproducing a legal claim outside the law files is a copy, and One topic, one owner says to
+state a thing once. The two are reconciled this way: a module may restate what its reader
+needs in place, but only with the owner's instrument, date and number unchanged, and the
+owner stays the place a correction is made first (3.4.3 fixed three copies that had
+drifted to the wrong provision).
+
+Neither rule above has a script, and on 2026-12-22 the modules did not fully meet either:
+of the bracketed source tags in the reference modules about one in four carried all four
+fields (the rest name a source and year, with population or definition missing), and
+`ethics-tiers.md` names three instruments without a date. Both are review items in the
+payload, so fixing them is a skill change with a bump; until then this paragraph is the
+honest status of the rule. A house recommendation is labelled "recommended" or
 "baseline" in the output language — presenting one as a statute is the most expensive error available here, because
 the reader takes it to their legal team.
