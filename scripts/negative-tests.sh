@@ -175,6 +175,8 @@ e() { ed ins scripts/contracts.md '<!-- CARD -->' 'A sentence only the canonical
 t fail $C 'contracts.md edited alone' e
 e() { for s in $IRM $RSD $ADV; do ed ins $s/SKILL.md '<!-- ROUTING -->' 'The same new sentence in all three bodies.' || return 1; done; }
 t fail $C 'all three bodies edited, contracts.md left behind' e
+e() { ed sub $IRM/SKILL.md '\n(<!-- /CARD -->)' '\n\n\1'; }
+t fail $C 'one body: a blank line added before a closing marker' e
 e() { ed sub $RSD/SKILL.md '<!-- /LANGUAGE -->' ''; }
 t fail $C 'one body: a closing marker removed' e
 e() { ed ins $ADV/references/jurisdictions-korea.md '<!-- RULE-ZERO -->' 'A sentence only the Korean file carries.'; }

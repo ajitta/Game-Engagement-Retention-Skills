@@ -8,11 +8,15 @@ cd "$(dirname "$0")/.."
 CONTRACTS=scripts/contracts.md
 status=0
 
+# Prints the lines between a marker pair, then a closing sentinel line. $(…)
+# drops trailing newlines, so without the sentinel a blank line added just
+# before a closing marker compared equal and "byte-identical" was not quite true.
 extract() { # $1=file $2=block name
   awk -v b="$2" '
-    $0 ~ "<!-- " b " -->"        { on=1; next }
+    $0 ~ "<!-- " b " -->"        { on=1; found=1; next }
     $0 ~ "<!-- /" b " -->"       { on=0 }
     on                            { print }
+    END                           { if (found) print "<!-- end -->" }
   ' "$1"
 }
 

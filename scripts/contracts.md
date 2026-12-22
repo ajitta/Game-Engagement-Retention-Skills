@@ -2,7 +2,7 @@
 
 Read this only when editing a `SKILL.md` body or when `scripts/check-shared-blocks.sh` fails — it is never read at runtime and carries no design guidance of its own.
 
-Each block below is copied **byte-identically** into all three `SKILL.md` bodies (IRM, RSD, ADV). A skill file loads alone at invocation, so a rule missing from the file that fired does not exist for that run: duplication is unavoidable and is not the defect — divergence is. `scripts/check-shared-blocks.sh` extracts the text between each marker pair from each `SKILL.md`, `cmp`s it against this file, and fails CI on any difference. Copy everything **between and including** the `<!-- NAME -->` and `<!-- /NAME -->` markers — they are part of the copied text and are what the extractor keys on. Nothing inside a block is per-skill, so paste without edits.
+Each block below is copied **byte-identically** into all three `SKILL.md` bodies (IRM, RSD, ADV). A skill file loads alone at invocation, so a rule missing from the file that fired does not exist for that run: duplication is unavoidable and is not the defect — divergence is. `scripts/check-shared-blocks.sh` extracts the text between each marker pair from each `SKILL.md`, compares it with this file's, and fails CI on any difference, a blank line included. Copy everything **between and including** the `<!-- NAME -->` and `<!-- /NAME -->` markers — they are part of the copied text and are what the extractor keys on. Nothing inside a block is per-skill, so paste without edits.
 
 ````markdown
 <!-- ROUTING -->
