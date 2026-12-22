@@ -5,9 +5,11 @@ described — a benchmark row whose edition moved, a rule that changed in one of
 places, a gate that stopped being met. Everything below exists to make that kind of drift
 either impossible or loud.
 
-Read `README.md` for what the plugin does, `scripts/contracts.md`
-for the shipped output contract, and `docs/features/engagement-retention-v2/05-plan.md` for
-what is currently open.
+Read `README.md` for what the plugin does and `scripts/contracts.md` for the shipped
+output contract. What is currently open is in `CHANGELOG.md` under `## [Unreleased]` and
+in the newest dated folder under `docs/notes/`. Everything else under `docs/` is a dated
+record of its own moment — `docs/features/engagement-retention-v2/05-plan.md`, which this
+line used to name, describes 3.2.2 — and is not a description of the plugin as it stands.
 
 ---
 
@@ -28,6 +30,10 @@ copies diverge, the reader gets whichever module was read that invocation, and n
 fails. **This is enforced by review, not by a script** — no check compares modules against
 each other. If you add a fact, find its owner here first.
 
+In the Owner column, `advisor/`, `rsd/` and `irm/` stand for
+`plugin/skills/<skill>/references/` of `engagement-retention-advisor`,
+`retention-strategy-designer` and `interaction-reward-moments`.
+
 | Topic | Owner |
 |---|---|
 | The tier procedure itself — how T1/T2a/T2b/T3/T4 decide a response | `advisor/ethics-tiers.md` |
@@ -35,8 +41,8 @@ each other. If you add a fact, find its owner here first.
 | Laws, store rules, rating bodies, in-force dates | `advisor/jurisdictions.md`; Korean statutes in `advisor/jurisdictions-korea.md`. Both carry the same Rule zero block, which `check-shared-blocks.sh` diffs |
 | Korean market product convention (not Korean law) | `advisor/korea-market.md`; Korean 사주/운세 products in `advisor/korea-fortune.md` |
 | Guild, UGC, meta-progression, in-game economy systems | `advisor/systems-catalog.md` |
-| How the three skills hand work to each other | `advisor/integration-patterns.md` |
-| The routing block, card grammar and language rule | `scripts/contracts.md` — not a reference module and never read at runtime; the canonical copy the shared-block check diffs against |
+| Moment-to-return pairings, and the sequencing heuristic for `compare` | `advisor/integration-patterns.md` |
+| The routing block (which carries the hand-off ladder), card grammar and language rule | `scripts/contracts.md` — not a reference module and never read at runtime; the canonical copy the shared-block check diffs against |
 | Retention benchmark numbers and their populations | `rsd/benchmarks.md` |
 | Metric definitions and day conventions | `rsd/metric-definitions.md` |
 | Per-genre retention profiles | `rsd/genre-profiles.md` |
@@ -91,14 +97,33 @@ bash scripts/check-claims.sh
 bash scripts/check-frontmatter.sh
 ```
 
-These five run in CI on every push (`.github/workflows/checks.yml`). The three validators
-below need the Claude Code CLI and are run locally:
+These five run in CI on every pull request and on every push to `main`
+(`.github/workflows/checks.yml`). A push to a branch with no pull request runs nothing.
+
+A check is only worth its OK line if it fails when its subject is broken. Each script's
+header lists the edits that must make it fail, and `scripts/negative-tests.sh` applies
+them — one at a time, in a scratch copy of the tree — and requires exit 1. CI runs it after
+the five. Run it when you touch a check, and when you reword a sentence a check keys on:
+
+```sh
+bash scripts/negative-tests.sh        # VERBOSE=1 prints the reason each check gave
+```
+
+It reports `ROT` when a check passed an edit it should have failed, and `STALE` when an
+edit no longer applies because the wording it targets has left the tree. Fix the check
+for the first and the edit for the second.
+
+The three validators below need the Claude Code CLI and are run locally;
+`scripts/release.sh` runs all three and stops on any failure:
 
 ```sh
 claude plugin validate . --strict                            # marketplace.json, the install path
-claude plugin validate plugin/.claude-plugin/plugin.json --strict   # exits 1 locally on CLAUDE.local.md; see README
+claude plugin validate plugin/.claude-plugin/plugin.json --strict   # the manifest and the plugin directory
 claude plugin validate ./plugin/skills --strict                     # the load-bearing one
 ```
+
+All three exit 0 on a clean checkout. A `CLAUDE.md` or `CLAUDE.local.md` inside `plugin/`
+makes the second fail; one at the repository root does not.
 
 ## Changing a skill
 
@@ -117,22 +142,24 @@ Release is one command:
 scripts/release.sh "one-line release message"     # --dry-run to rehearse it
 ```
 
-It refuses on a dirty tree, on a version already tagged, and when `plugin.json` and the
-newest CHANGELOG entry disagree; runs the five invariant scripts and the three validators;
-records the always-on cost; then **pushes the branch and only then the tag**, and last
+It refuses on a dirty tree, on a version already tagged, when `plugin.json` and the
+newest CHANGELOG entry disagree, and while anything is left under `## [Unreleased]`; runs
+the five invariant scripts and the three validators; prints the always-on cost (it does
+not store it — see Token cost in `README.md`); then **pushes the branch and only then the tag**, and last
 creates the GitHub Release from the version's CHANGELOG entry (it needs `gh`, logged in;
 the script checks that before pushing anything).
 
-That order is the reason the script exists. `claude plugin tag . --push` pushes the tag
+That order is the reason the script exists. `claude plugin tag ./plugin --push` pushes the tag
 and not the branch, so the tagged commit reaches the remote on no branch. A git-based
 marketplace clones the default branch, so until someone runs `git push origin main` an
 installer gets the *previous* release while the tag advertises the new one. It happened on
-2.2.1. `check-claims.sh` now fails on any tag that is not reachable from the published
+2.2.1. `check-claims.sh` now fails on any tag that is not reachable from the default
 branch, so the state is detectable as well as avoidable.
 
 **A change that does not touch a skill does not get a bump.** Tooling, CI and document
 fixes go under `## [Unreleased]` at the top of `CHANGELOG.md` and are absorbed by the next
-release. A bump exists to make an installed copy re-fetch; if there is nothing for it to
+release: whoever cuts it moves them into that version's entry, and `scripts/release.sh`
+stops until the section is empty. A bump exists to make an installed copy re-fetch; if there is nothing for it to
 re-fetch, bumping only costs every user a download. The trap this avoids is real and was
 hit once: work committed after a tag was written into that tag's entry, so a reader who
 checked the tag out found it described files it did not contain.
@@ -151,8 +178,10 @@ repository; `docs/notes/` holds the dated run records.
 
 ## Judging a change
 
-Three runs per case is a smoke check, not a measurement. Same-body re-runs of the fp
-family have scored 17/18 and 14/18, so a 3-run delta of that size is noise.
+Three runs per case is a smoke check, not a measurement. Runs of the fp family on
+near-identical bodies have scored 17/18 and 14/18 (rounds 14 and 16 of
+`docs/notes/2026-09-opus-5-5-eval.md`; the read-mode row and the line-1 rule changed between them), so
+a 3-run delta of that size is noise.
 
 - **No rule is added, and no version is bumped, on a 3-run result.** A change counts as
   an improvement only when it is compared with the unchanged body under the same
@@ -160,9 +189,11 @@ family have scored 17/18 and 14/18, so a 3-run delta of that size is noise.
   p-value next to the counts).
 - **Batch fixes, measure once, release once.** One release per measured batch, not per
   fix.
-- **Prefer removing structure to adding rules.** The largest recorded gain (3.2.0, fp
-  18/36 → 27/36) came from deleting the Ethics bullet; four rewordings of the
-  two-sentence rule moved nothing. A form rule the model keeps breaking belongs in a
+- **Prefer removing structure to adding rules.** The largest recorded shift (3.2.0, fp
+  18/36 → 27/36) came with deleting the Ethics bullet; four rewordings of the
+  two-sentence rule moved nothing. By the first rule above that shift is an observation,
+  not a measured improvement: it is three runs per case, Fisher exact p ≈ 0.05, and the
+  same release changed the fp graders and moved the instructions to English. A form rule the model keeps breaking belongs in a
   script grader, not in another sentence of the body.
 
 ## Writing a fact
