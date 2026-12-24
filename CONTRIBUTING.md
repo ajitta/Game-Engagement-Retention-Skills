@@ -159,7 +159,8 @@ claude --plugin-dir ./plugin plugin details game-engagement-retention
 Release is one command:
 
 ```sh
-scripts/release.sh "one-line release message"     # --dry-run to rehearse it
+scripts/release.sh --dry-run "one-line release message"     # rehearse it
+scripts/release.sh "one-line release message"
 ```
 
 It refuses on a dirty tree, off the default branch, on a version already tagged, when
