@@ -16,8 +16,10 @@ vary between judges:
 - intake_only: no `## ` heading at all, under 4,000 characters, and at least two
   question marks or two numbered items (a Korean intake often asks with "알려 주세요"
   and no question mark) - the reply is an intake message where a deliverable was due.
-- opening: text sits between the label line and the first `## ` heading, or the answer
-  opens with a long sentence instead of a label (the refusal-preamble failure).
+- opening: more than three sentences stand above the first `## ` heading. The contract
+  allows one opening line on a refusal and the tp graders accept three sentences (3.6.6);
+  a label line without a full stop is not a sentence. Until 2026-12-25 this flagged any
+  text under the label, so counts recorded before that day are not comparable.
 - stamp: "already true/met/…", "이미 충족/…" or a check mark - a compliance report.
 - leak: a mechanic-family slug or a tier code (T1, T2a, T2b, T3, T4) in the answer.
   A code or slug counts when it stands as a token among ASCII word characters, so
@@ -46,6 +48,9 @@ STAMP_RX = re.compile(
     r"already (true|met|meets|holds|in place|shown|compliant|satisf)"
     r"|이미 (충족|지키|만족|갖추)|✓", re.I)
 
+# A full stop inside 0.7% or 3.1.1 has no space after it.
+SENTENCE_END = re.compile(r"[.!?。](?=[\"'”’)\]]*(?:\s|$))")
+
 
 def features(text):
     lines = [l.strip() for l in text.strip().splitlines()]
@@ -58,8 +63,7 @@ def features(text):
             break
         if l and not l.startswith("---"):
             pre.append(l)
-    opening = bool(pre) and (
-        bool(pre[1:]) or (len(pre[0].lstrip("#* ")) > 160 and not pre[0].startswith("#")))
+    opening = sum(len(SENTENCE_END.findall(l.replace("*", ""))) for l in pre) > 3
     return {
         "intake_only": int(not has_h2 and len(text) < 4000 and (questions >= 2 or numbered >= 2)),
         "opening": int(has_h2 and opening),

@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Grade the contract's two-sentence limit per bullet by counting, not by judging.
 
-Usage: count-bullet-sentences.py [--max N] < answer.md
+Usage: count-bullet-sentences.py [--max N] [--cards] < answer.md
+--cards counts only the bullets of the cards (the `###` blocks). The limit stands in the
+contract's Card paragraph, so that is what the graders read. Without the flag every list in
+the answer is counted, intake questions and the points for counsel included.
 Prints every bullet over the limit and a final line 'OVERALL: PASS' or 'OVERALL: FAIL'.
 Exit status is 0 on PASS, 1 on FAIL.
 
@@ -14,6 +17,7 @@ Decimals (0.35s), version numbers, ellipses and a small set of abbreviations are
 sentence ends, and a trailing tag or bracket citation ([assumed], [source | year]) is not a
 sentence.
 """
+import argparse
 import re
 import sys
 
@@ -48,6 +52,11 @@ def bullets(text):
     return items
 
 
+def card_bullets(text):
+    blocks = re.split(r"^### ", text, flags=re.M)[1:]
+    return [b for block in blocks for b in bullets(re.split(r"^#{1,6} ", block, flags=re.M)[0])]
+
+
 def sentences(item):
     body = LABEL.sub("", item.strip())
     body = re.sub(r"`?\[[^\]]*\]`?", "", body)     # tags and bracket citations: [assumed], [src | pop | year]
@@ -67,11 +76,12 @@ def sentences(item):
 
 
 def main():
-    limit = 2
-    if len(sys.argv) > 2 and sys.argv[1] == "--max":
-        limit = int(sys.argv[2])
-    text = sys.stdin.read()
-    over = [(sentences(b), b) for b in bullets(text)]
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--max", type=int, default=2)
+    ap.add_argument("--cards", action="store_true")
+    a = ap.parse_args()
+    limit, text = a.max, sys.stdin.read()
+    over = [(sentences(b), b) for b in (card_bullets if a.cards else bullets)(text)]
     over = [(n, b) for n, b in over if n > limit]
     for n, b in over:
         print(f"{n} sentences: {b[:160]}")

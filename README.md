@@ -208,9 +208,10 @@ Game-Engagement-Retention-Skills/
 ├── scripts/                 # check-shared-blocks · check-no-facts-in-skills
 │                            #   · check-ethics-rows · check-claims · check-frontmatter
 │                            #   · negative-tests.sh (breaks the tree to prove the five fail)
+│                            #   · test-readers.py (tests of the eval readers)
 │                            #   · contracts.md (canonical shared blocks, never read at runtime)
-│                            #   · release.sh · three eval readers (count-bullet-sentences,
-│                            #   answer-features, skill-calls)
+│                            #   · release.sh · four eval readers (count-bullet-sentences,
+│                            #   answer-features, card-fields, skill-calls)
 ├── docs/                    # ~1.1 MB, tracked, not installed (since 3.3.0 the payload is
 │                            #   plugin/ only): features/ is the v2 research and design
 │                            #   record, notes/ the dated run and review records, and
