@@ -423,6 +423,13 @@ e() { local prev; prev=$(git describe --tags --abbrev=0 --match "$name--v*" HEAD
       git checkout -q "$prev" -- plugin/ && bump && drop_unreleased && on_default; }
 t fail "$R" 'release: nothing under plugin/ changed since the last release' 'plugin/ is identical to .* apart from the version' e
 
+# --dry-run after the message was ignored, and the rehearsal of 3.6.6 published it.
+# A dirty tree stops the script right after the arguments, should they be accepted.
+e() { on_default && echo x > untracked-file; }
+t fail 'release.sh test-message --dry-run' 'release: --dry-run after the message' 'usage: ' e
+e() { on_default && echo x > untracked-file; }
+t fail 'release.sh --dryrun' 'release: an option it does not know' 'usage: ' e
+
 # And two releases it must not refuse. They run on into the checks and the
 # validators, which may or may not complete here (CI has no Claude Code CLI),
 # so each is required only to get past every guard above.

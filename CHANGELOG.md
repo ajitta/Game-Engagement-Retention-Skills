@@ -11,6 +11,10 @@ The version here is the `version` field of `plugin/.claude-plugin/plugin.json`. 
 
 ## [Unreleased]
 
+### Tooling
+
+- **`scripts/release.sh` refuses arguments it does not know.** It read `--dry-run` only in first place and ignored it after the message, so what was meant as a rehearsal of 3.6.6 published it. The published files are those of `main` at the tag. `CONTRIBUTING.md` shows the option where it works, and `negative-tests.sh` holds both cases.
+
 ## [3.6.6] — 2026-12-25
 
 ### Changed

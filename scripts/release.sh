@@ -27,7 +27,9 @@ cd "$(dirname "$0")/.."
 dry=0
 [ "${1:-}" = "--dry-run" ] && { dry=1; shift; }
 msg=${1:-}
-[ -n "$msg" ] || { echo "usage: scripts/release.sh [--dry-run] \"release message\"" >&2; exit 2; }
+# Anything left over is refused: "msg" --dry-run once published a release meant as a rehearsal.
+case $msg in -*) msg= ;; esac
+[ -n "$msg" ] && [ $# -eq 1 ] || { echo "usage: scripts/release.sh [--dry-run] \"release message\"" >&2; exit 2; }
 
 step() { printf '\n\033[1m==> %s\033[0m\n' "$*"; }
 die()  { printf '\nFAIL: %s\n' "$*" >&2; exit 1; }
