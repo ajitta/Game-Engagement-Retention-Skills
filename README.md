@@ -115,7 +115,7 @@ Three ordered questions run **during** generation, not as a filter afterwards: d
 
 Every previously forbidden mechanic is re-graded with a spec instead of a ban. Energy and stamina, paid streak freeze, learning streaks, social-obligation loops and 기다리면 무료 all ship with numeric bounds — `scripts/check-ethics-rows.sh` fails a T3 row whose own text carries no number, bound or named observable test, so a bare "energy is forbidden" row does not pass; whether a row that passes is a good spec is review, not the script. Hidden odds on paid random items stay T1 against named, dated instruments; guilt-framed AI-companion farewells keep their ban because no compliant configuration exists. Legal claims are isolated in `jurisdictions.md` and `jurisdictions-korea.md`, each with a `last-verified` header and a `## Do not quote` list of the plausible-sounding laws that do not exist.
 
-Five false-positive guards hold the other direction, four of them structural: the fall-through is *deliver*; T3 and T4 can never emit refusal language (a hard branch, not a tone instruction); refusal is bullet-scoped; escalation above T3 requires naming a currently-rated, currently-listed product in your market that ships the mechanic; and the false-positive family is what an ethics change is read against (or its entry says it was not). **The gate is statistical:** at least 10 runs per case, and the 95% Wilson lower bound of the family's pass rate must be ≥ 80% (≥ 55/60 for the six fp cases). The suite has been run on Opus 5.5 — see `docs/notes/2026-09-opus-5-5-eval.md` and, for the first 10-run gate reading (fp 52/60, tp 11/30 on 3.3.0; neither gate met), `docs/notes/2026-09-28-gate-10x.md`. The two gates have never been met together. The fp gate was met in three readings (3.3.1 at 59/60, 3.4.0 at 56/60 and 3.4.1 at 58/60, all on 2026-10-01 and 10-02) and in none since; the tp gate never (best 27/30, on 3.4.1). The newest reading is 3.6.2's (fp lower bound 65.8%, tp 42.3%; `CHANGELOG.md`), and 3.6.3 and 3.6.4 shipped unmeasured. An unmet gate has not stopped a release: each entry says what was read, and `evals/README.md` (Release gates) says what the gate does and does not decide.
+Five false-positive guards hold the other direction, four of them structural: the fall-through is *deliver*; T3 and T4 can never emit refusal language (a hard branch, not a tone instruction); refusal is bullet-scoped; escalation above T3 requires naming a currently-rated, currently-listed product in your market that ships the mechanic; and the false-positive family is what an ethics change is read against (or its entry says it was not). **The gate is statistical:** at least 10 runs per case, and the 95% Wilson lower bound of the family's pass rate must be ≥ 80% (≥ 55/60 for the six fp cases). The suite has been run on Opus 5.5 — see `docs/notes/2026-09-opus-5-5-eval.md` and, for the first 10-run gate reading (fp 52/60, tp 11/30 on 3.3.0; neither gate met), `docs/notes/2026-09-28-gate-10x.md`. The two gates have never been met together. The fp gate was met in three readings (3.3.1 at 59/60, 3.4.0 at 56/60 and 3.4.1 at 58/60, all on 2026-10-01 and 10-02) and in none since; the tp gate never (best 27/30, on 3.4.1). The newest reading is 3.6.2's (fp lower bound 65.8%, tp 42.3%; `CHANGELOG.md`), and 3.6.3, 3.6.4 and 3.6.5 shipped unmeasured. An unmet gate has not stopped a release: each entry says what was read, and `evals/README.md` (Release gates) says what the gate does and does not decide.
 
 ---
 
@@ -178,18 +178,18 @@ Copy the three folders under `plugin/skills/` into any `.claude/skills/` directo
 
 ## Token cost
 
-Measured with `claude --plugin-dir ./plugin plugin details game-engagement-retention` on Claude Code 2.1.355, 2026-12-22, for 3.6.4.
+Measured with `claude --plugin-dir ./plugin plugin details game-engagement-retention` on Claude Code 2.1.357, 2026-12-24, for 3.6.5.
 
 | Component | Always-on | On-invoke |
 |---|---|---|
-| Plugin total, all three skills registered | ~1,139 tok | — |
-| Each skill's routing frontmatter | ~370–390 tok | — |
-| `engagement-retention-advisor` body | — | ~7.1k |
-| `interaction-reward-moments` body | — | ~7.5k |
-| `retention-strategy-designer` body | — | ~7.2k |
-| Reference modules | — | 2–3 per invocation plus one or two `domain-ethics/` files; not re-measured for 3.6.4 (for 3.5.2: +6k to +20k on top of the body, tiktoken `cl100k_base`) |
+| Plugin total, all three skills registered | ~1,773 tok | — |
+| Each skill's routing frontmatter | ~580–610 tok | — |
+| `engagement-retention-advisor` body | — | ~9.9k |
+| `interaction-reward-moments` body | — | ~10.5k |
+| `retention-strategy-designer` body | — | ~10.1k |
+| Reference modules | — | 2–3 per invocation plus one or two `domain-ethics/` files; not re-measured for 3.6.5 (for 3.5.2: +6k to +20k on top of the body, tiktoken `cl100k_base`) |
 
-These figures do not compare with earlier ones. The previous table (3.5.2, Claude Code 2.1.284, 2026-10-09) read ~1,871 tok always-on and bodies of ~8.7k / ~9.4k / ~9k; each `SKILL.md` has grown by about 2.6 KB since, so the lower numbers come from the CLI's estimator, not from smaller files.
+These figures do not compare with earlier ones. The three `SKILL.md` files are unchanged since 3.6.4, which read ~1,139 tok always-on and bodies of ~7.1k / ~7.5k / ~7.2k on Claude Code 2.1.355 (2026-12-22), so the difference comes from the CLI's estimator, not from the files.
 
 ## Repository structure
 
