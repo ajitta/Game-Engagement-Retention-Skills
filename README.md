@@ -178,7 +178,7 @@ Copy the three folders under `plugin/skills/` into any `.claude/skills/` directo
 
 ## Token cost
 
-Measured with `claude --plugin-dir ./plugin plugin details game-engagement-retention` on Claude Code 2.1.357, 2026-12-24, for 3.6.5.
+Measured with `claude --plugin-dir ./plugin plugin details game-engagement-retention` on Claude Code 2.1.355, 2026-12-25, for 3.6.6.
 
 | Component | Always-on | On-invoke |
 |---|---|---|
@@ -187,9 +187,9 @@ Measured with `claude --plugin-dir ./plugin plugin details game-engagement-reten
 | `engagement-retention-advisor` body | — | ~9.9k |
 | `interaction-reward-moments` body | — | ~10.5k |
 | `retention-strategy-designer` body | — | ~10.1k |
-| Reference modules | — | 2–3 per invocation plus one or two `domain-ethics/` files; not re-measured for 3.6.5 (for 3.5.2: +6k to +20k on top of the body, tiktoken `cl100k_base`) |
+| Reference modules | — | 2–3 per invocation plus one or two `domain-ethics/` files; not re-measured for 3.6.6 (for 3.5.2: +6k to +20k on top of the body, tiktoken `cl100k_base`) |
 
-These figures do not compare with earlier ones. The three `SKILL.md` files are unchanged since 3.6.4, which read ~1,139 tok always-on and bodies of ~7.1k / ~7.5k / ~7.2k on Claude Code 2.1.355 (2026-12-22), so the difference comes from the CLI's estimator, not from the files.
+These figures do not compare with earlier ones. 3.6.4, whose three `SKILL.md` files differ from these by one sentence, read ~1,139 tok always-on and bodies of ~7.1k / ~7.5k / ~7.2k on 2026-12-22, on the same Claude Code 2.1.355. So neither the files nor the CLI version explains the difference; the cause is not known.
 
 ## Repository structure
 

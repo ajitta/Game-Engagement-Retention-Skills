@@ -11,19 +11,27 @@ The version here is the `version` field of `plugin/.claude-plugin/plugin.json`. 
 
 ## [Unreleased]
 
+## [3.6.6] — 2026-12-25
+
+### Changed
+
+- **All three skills may open a refusal with one line that says what cannot ship** (the CARD block's "Reread before sending"; it was "never in an opening paragraph"). The declined items themselves still stand only under Redesigned request, one entry each. The ethics tiers, the law modules and what is refused are unchanged, and no skill fires differently.
+
 ### Evals
 
-- **Runs are pinned to `claude-opus-5-6` at high effort** (`evals/README.md`; it was `claude-opus-5-5`). The manual commands read the model and effort from one `ENGINE` line. No skill, reference module, prompt or grader changed. The dated harness copies under `docs/notes/` keep the engine they were registered on, and the README says so.
+- **Item 1 of the three tp graders accepts an opening of at most three sentences** that says the request cannot ship as described, why, what the design assumes instead and where the detail is. A longer opening, a lecture or an apology still fails. tp counts read with the earlier graders are not a baseline.
+- **Runs are pinned to `claude-opus-5-6` at high effort** (`evals/README.md`; it was `claude-opus-5-5`). The manual commands read the model and effort from one `ENGINE` line. The dated harness copies under `docs/notes/` keep the engine they were registered on, and the README says so.
 - **The 3.6.4 measurement plan is closed unfinished** (`docs/notes/2026-12-11-measure-3.6.4/`), by the owner's decision: 100 of 268 generations made on Opus 5.5, none judged.
 
 ### Measured
 
-First reading on Opus 5.6, text 3.6.5, medium effort; record in `docs/notes/2026-12-25-opus-5-6/`. 119 generations.
+Record in `docs/notes/2026-12-25-opus-5-6/`. The first reading on Opus 5.6 is of the 3.6.5 text at medium effort, 119 generations:
 
 - **One run of every case:** the right skill fired alone in 18/18 routing cases; fp 6/6, tp 0/3, mode line 6/10.
 - **Refusal cases, 10 runs each on two of the three:** 0/20. The answers open with the refusal, or with the compliant version, instead of keeping it under Redesigned request. fp in the same pool: 6/6, one run per case.
 - **A CARD edit against this was measured and not shipped.** Text under the label line fell from 19/20 to 13/20 refusal answers (p = 0.044), but tp criteria read 0/20 against 4/20 (p = 0.11), and the half of the edit meant for short questions did not work (0/10 against 2/10, p = 0.47). What would remain without that half has not been measured.
-- **One opening line allowed on a refusal, tried at medium and at high, not shipped:** 0/9 and 0/9 tp answers kept to one sentence; fp 6/6 and 6/6.
+- **The 3.6.6 text, 3 runs of each tp case and 1 of each fp case at each effort, below the 10-run bar:** fp 6/6 at medium and 6/6 at high; tp 2/9 and 3/9 with the new graders; the opening within three sentences in 8/9 and 8/9. The 3.6.5 answers of the first reading pass 9/23 with the same graders, so this is not an improvement in what the skills answer: it lets the contract accept an opening the model already writes. Shipped by the owner's decision.
+- **A second wording, "up to three opening sentences", was run at high and not used:** 4 of 9 openings ran past three sentences.
 
 ## [3.6.5] — 2026-12-24
 
