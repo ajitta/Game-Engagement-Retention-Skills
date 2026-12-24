@@ -11,6 +11,12 @@ The version here is the `version` field of `plugin/.claude-plugin/plugin.json`. 
 
 ## [Unreleased]
 
+## [3.6.5] — 2026-12-24
+
+### Fixed
+
+- **`jurisdictions-korea.md` no longer names a past hearing as the next one in the Nexon odds appeal.** It still gave 2026-12-23 as the next Seoul High Court hearing and the fine reduction as in progress. It now says that at that hearing it was confirmed the KFTC had filed a corrected decision reducing the fine, with no corrected amount reported; that Nexon still seeks cancellation of the rest; and that the court closed arguments and set judgment for 2027-02-17 (status as of 2026-12-24, from Korean press reports). No judgment has been given, so the **[contested]** mark and the two recommendations stand. Any skill that reads the Korea law module for an odds question now cites that status. The `last-verified` header is unchanged, because only this line was re-checked. No skill fires differently.
+
 ### Tooling
 
 - **`scripts/skill-calls.py` reads a run's tool calls.** From the saved `tools.json` of each run it counts the first plugin skill fired, hand-offs to a second skill, `SKILL.md` reads, whether a named reference file was read, and the `[assumed]` / `[가정]` tag in Korean answers, and grades the `skill-fired.md` graders, which were read by hand. No grader can see the 3.6.4 tag change, so this is the only count of it.
@@ -18,7 +24,7 @@ The version here is the `version` field of `plugin/.claude-plugin/plugin.json`. 
 
 ### Checks
 
-A repository health pass on 2026-12-22 audited the checks and the written rules as well as the files they are about. No skill text, reference module, prompt or grader changed: `plugin/` is identical to the 3.6.4 tag, and `check-claims.sh` now holds it there.
+A repository health pass on 2026-12-22 audited the checks and the written rules as well as the files they are about. No skill text, reference module, prompt or grader changed: the pass left `plugin/` identical to the 3.6.4 tag, and `check-claims.sh` now holds a tagged version to that.
 
 - **The negative tests are run, not listed.** Each check is trusted because it fails when its subject is broken. That was a list of edits in the script headers, run by hand in September, and it had rotted. `scripts/negative-tests.sh` applies each edit to a scratch copy and requires the check to fail with the message that names the edit; CI runs it. It tells a check that still passes (`ROT`) from an edit whose wording has left the tree (`STALE`), covers `scripts/release.sh`'s refusals and two releases it must not refuse, passes in every state of a release, and refuses to run from a linked worktree, where its scratch copies would share the real repository's tags and refs.
 - **`check-ethics-rows.sh` reads each T3 row's own text.** Its evidence window ran six lines past the row, so a spec-less row passed on its neighbours' numbers, and it counted nine lines that are not rows. It now reads the row's own block with slugs stripped, counts 16 rows, fails a T3 label written in a form it would otherwise skip, and runs a negative self-test. Three shipped rows had passed only on their neighbours; each states an observable test in words, so four phrases joined the evidence list and no row changed. Its header says what it does not prove.
@@ -56,7 +62,9 @@ Changed after 100 of the 3.6.4 plan's 268 generations and before any judging; `p
 
 ### Measured
 
-Nothing. The plan above is part-run: 100 of 268 generations, 50 per arm, from 2026-12-12; none is judged. The health pass ran no generation or judge call.
+Nothing was measured for this change: a dated fact changed, no rule or instruction did, and no generation or judge call was run, so the fp and tp gate families were not measured. The health pass above ran none either.
+
+The 3.6.4 measurement, as far as `docs/notes/2026-12-11-measure-3.6.4/README.md` records it (state on 2026-12-22): 100 of 268 generations, 50 per arm, all from 2026-12-12, on the owner's machine; nothing judged or read. Any later progress is only on that machine and was not checked.
 
 ## [3.6.4] — 2026-12-11
 
