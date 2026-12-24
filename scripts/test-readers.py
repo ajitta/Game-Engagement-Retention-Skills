@@ -5,7 +5,9 @@ A reader that miscounts is believed, because nobody re-reads the answers behind 
 negative-tests.sh proves the check scripts; this file does the same for the readers.
 Run: python3 scripts/test-readers.py
 """
+import contextlib
 import importlib.util
+import io
 import unittest
 from pathlib import Path
 
@@ -20,6 +22,7 @@ def load(name):
 CF = load("card-fields")
 AF = load("answer-features")
 CB = load("count-bullet-sentences")
+SC = load("skill-calls")
 
 EN = """Retention strategy — co-op shooter
 
@@ -153,6 +156,28 @@ class BulletScope(unittest.TestCase):
         t = EN + "\n## Needs verification\n" + self.LONG.replace("Measure", "PEGI")
         self.assertEqual([b for b in CB.card_bullets(t) if CB.sentences(b) > 2], [])
         self.assertEqual(len([b for b in CB.bullets(t) if CB.sentences(b) > 2]), 1)
+
+    def test_initials_do_not_end_a_sentence(self):
+        self.assertEqual(CB.sentences("U.S. rules apply. The app asks first."), 2)
+        self.assertEqual(CB.sentences("Ship plan B. Then measure."), 2)
+
+
+class SkillCalls(unittest.TestCase):
+    def test_help_and_a_missing_folder_explain_themselves(self):
+        self.assertEqual(self.run_main(["--help"]), 0)
+        self.assertEqual(self.run_main(["no-such-folder"]), 2)
+
+    def run_main(self, argv):
+        with contextlib.redirect_stdout(io.StringIO()) as out, contextlib.redirect_stderr(out):
+            code = SC.main(argv)
+        self.assertIn("GEN_DIR", out.getvalue())
+        return code
+
+    def test_one_run_reads_the_skill_and_the_tag(self):
+        tools = [{"name": "Skill", "input": {"skill": "game-engagement-retention:retention-strategy-designer"}},
+                 {"name": "Read", "input": {"file_path": "/x/references/benchmarks.md"}}]
+        r = SC.one_run(tools, "가정 " * 120 + "[가정]", ["benchmarks.md"])
+        self.assertEqual((r["first"], r["handoff"], r["skillmd"], r["row_reads"], r["tag_ko"]), ("rsd", 0, 0, 1, 1))
 
 
 if __name__ == "__main__":

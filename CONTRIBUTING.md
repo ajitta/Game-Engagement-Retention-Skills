@@ -112,7 +112,7 @@ bash scripts/negative-tests.sh check-frontmatter   # only that script's edits
 ```
 
 `scripts/test-readers.py` tests the scripts that count things in saved answers
-(`answer-features`, `card-fields`, `count-bullet-sentences`); CI runs it last. Run it when you
+(`answer-features`, `card-fields`, `count-bullet-sentences`, `skill-calls`); CI runs it last. Run it when you
 touch a reader.
 
 The full negative run takes under a minute in CI and about ten minutes on Windows, where

@@ -22,6 +22,7 @@ import re
 import sys
 
 ABBREV = re.compile(r"\b(e\.g|i\.e|vs|etc|approx|cf|incl|min|max|sec|no|fig)\.$", re.I)
+INITIALS = re.compile(r"\b(?:[A-Z]\.){2,}$")
 BULLET = re.compile(r"^(\s*)([-*+]|\d+[.)])\s+(.*)$")
 LABEL = re.compile(r"^\*\*[^*]{1,60}\*\*\s*[:：—–-]?\s*")
 END = re.compile(r"[.!?。](?=[\"'”’)\]]*(\s|$))")
@@ -65,7 +66,7 @@ def sentences(item):
     n, start = 0, 0
     for m in END.finditer(body):
         piece = body[start:m.end()].strip()
-        if ABBREV.search(piece):
+        if ABBREV.search(piece) or INITIALS.search(piece):
             continue
         if re.search(r"\w", piece):
             n += 1

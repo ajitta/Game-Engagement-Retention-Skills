@@ -103,8 +103,12 @@ def main(argv):
             per_run = True
         else:
             dirs.append(a)
-    if not dirs:
+    if not dirs or set(dirs) & {"-h", "--help"}:
         print(__doc__)
+        return 0 if dirs else 2
+    missing = [d for d in dirs if not os.path.isdir(d)]
+    if missing:
+        print(f"no such GEN_DIR: {', '.join(missing)}", file=sys.stderr)
         return 2
     cols = ("n", "first", "fired_ok", "handoff", "skillmd", "row_reads", "ko", "tag_en", "tag_ko")
     for d in dirs:
