@@ -12,7 +12,7 @@ run. It is mechanical: a field is present when a bold label for it is in the car
 
 A card is a `###` block that carries a Measure, Effort or Kill if label; a Redesigned-request
 entry carries none of them. Labels are matched in English and Korean. The Korean spellings are
-those of 157 saved Korean cards (2026-12-25), so a new translation can be reported missing:
+those of the Korean cards saved up to 2026-12-25, so a new translation can be reported missing:
 read the card before acting on a count.
 """
 import argparse
@@ -21,19 +21,20 @@ import sys
 
 ALL = "irm rsd adv"
 RETURN = r"return|복귀|리턴|재방문|돌아오"
-GUARD = r"guardrail|가드레일|(안전|보호|경보|경계|주의) ?지표|안전장치"
+GUARD = r"guardrail|가드레일|(안전|보호|경보|경계|주의|부작용) ?지표|부작용|안전장치"
+NEXT = r"다음에 올"
 # field: (skills that emit it, label pattern, pattern that makes it another field's label)
 FIELDS = {
-    "fires": (ALL, r"fires|trigger|발동|시점|때$|조건", RETURN + r"|중단|선행|필요|when it stops"),
+    "fires": (ALL, r"fires|trigger|발동|시점|때$|조건|언제", RETURN + r"|중단|선행|필요|when it stops"),
     "does": (ALL, r"\bdoes\b|행동|동작|하는 일", RETURN),
-    "why": ("irm adv", r"why|이유|원리", None),
-    "feedback": ("irm adv", r"feedback|피드백|연출|스테이징", None),
-    "hook": ("irm adv", r"hook|궁금|훅|남는 질문|다음 고리", None),
+    "why": ("irm adv", r"why|이유|원리|^왜", NEXT),
+    "feedback": ("irm adv", r"feedback|피드백|연출|스테이징|화면 흐름", None),
+    "hook": ("irm adv", r"hook|궁금|훅|남는 질문|다음 고리|" + NEXT, None),
     "return": ("rsd adv", RETURN, None),
     "segment": ("rsd adv", r"segment|stage|대상|세그먼트|단계", None),
     "measure": (ALL, r"measure|측정|지표", GUARD),
     "guardrails": (ALL, GUARD, None),
-    "effort": (ALL, r"effort|공수|작업|규모", None),
+    "effort": (ALL, r"effort|공수|작업|규모|난이도", None),
     "depends": (ALL, r"depends|의존|선행|필요|전제", None),
     "kill": (ALL, r"kill|중단|폐기|철회|접는", None),
 }

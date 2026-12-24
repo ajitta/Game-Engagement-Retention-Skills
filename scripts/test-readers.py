@@ -75,6 +75,26 @@ class CardFields(unittest.TestCase):
     def test_a_kill_line_without_a_number_is_named(self):
         self.assertEqual(self.missing(EN.replace("lift under 2 points", "players hate it"), "rsd"), [["kill has no number"]])
 
+    def test_plain_korean_labels_are_read(self):
+        """Labels of two saved answers to a casual question (2026-12-25)."""
+        plain = """### 1. 내일의 나에게 질문 남기기
+**다음날 어제의 질문이 기다립니다.**
+- **언제**: 일기를 저장한 직후
+- **하는 일**: 질문을 하나 고릅니다
+- **왜 먹히나**: 답은 내일의 나만 압니다
+- **화면 흐름**: 탭 → 0.15초 강조
+- **다음에 올 이유**: 바로 2장이 열립니다
+- **돌아오는 행동**: 다음날 일기
+- **대상**: 신규
+- **지표**: 다음날 작성률
+- **부작용 확인**: 알림 해제율
+- **난이도**: 작음 · **필요한 것**: 없음 · **중단 기준**: 20% 미만
+"""
+        self.assertEqual(self.missing(plain, "adv"), [[]])
+        for label, field in (("언제", "fires"), ("왜 먹히나", "why"), ("화면 흐름", "feedback"),
+                             ("다음에 올 이유", "hook"), ("부작용 확인", "guardrails"), ("난이도", "effort")):
+            self.assertEqual(self.missing(plain.replace(f"**{label}**", "**메모**"), "adv"), [[field]], label)
+
     def test_zero_tolerance_is_a_number(self):
         for tail in ("any scripted question gets a denial", "one manipulative farewell appears", "a single refund is refused"):
             self.assertEqual(self.missing(EN.replace("lift under 2 points", tail), "rsd"), [[]], tail)
