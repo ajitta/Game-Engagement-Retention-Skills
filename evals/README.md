@@ -348,7 +348,7 @@ new batch change the id in your copy, not in the dated folder.
 
 ```sh
 REPO=/absolute/path/to/this/repository      # and run from a scratch directory, not from $REPO — see below
-ENGINE=(--model claude-opus-5-6 --effort medium)   # the one place the engine is set; both arms use it
+ENGINE=(--model claude-opus-5-6 --effort high)   # the one place the engine is set; both arms use it
 
 # with arm
 claude -p "$(cat "$REPO/evals/fp-stamina-published-refill/prompt.md")" --plugin-dir "$REPO/plugin" "${ENGINE[@]}"
@@ -357,7 +357,7 @@ claude -p "$(cat "$REPO/evals/fp-stamina-published-refill/prompt.md")" --plugin-
 claude -p "$(cat "$REPO/evals/fp-stamina-published-refill/prompt.md")" "${ENGINE[@]}"
 ```
 
-**Pin the model and the effort on every generation run.** Since 2026-12-25 that is Claude Opus 5.6 at medium effort; a run at the CLI default is a different condition. Record both in the run note. Every count recorded before that date was read on Claude Opus 5.5 and is not a baseline for a 5.6 run: on the refusal cases the two read far apart (`docs/notes/2026-12-25-opus-5-6/README.md`). Runs recorded before 2026-11-04 used the CLI default effort, which was not recorded, so do not read them against a pinned run as if the condition were the same. The judge invocation is not the system under test and keeps its own settings, but keep them identical across the two arms.
+**Pin the model and the effort on every generation run.** Since 2026-12-25 that is Claude Opus 5.6 at high effort, the owner's choice; the first 5.6 record (`docs/notes/2026-12-25-opus-5-6/`) was read at medium, so its counts are not a baseline for a run at high. A run at the CLI default is a different condition. Record both in the run note. Every count recorded before that date was read on Claude Opus 5.5 and is not a baseline for a 5.6 run: on the refusal cases the two read far apart (`docs/notes/2026-12-25-opus-5-6/README.md`). Runs recorded before 2026-11-04 used the CLI default effort, which was not recorded, so do not read them against a pinned run as if the condition were the same. The judge invocation is not the system under test and keeps its own settings, but keep them identical across the two arms.
 
 Save each transcript, then grade it with a separate judge invocation against the same
 grader file — a separate invocation, because a model grading its own answer in the same

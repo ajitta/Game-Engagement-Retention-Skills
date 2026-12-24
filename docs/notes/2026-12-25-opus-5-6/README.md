@@ -70,9 +70,23 @@ The two arms ran next to each other in one pool. The rules were written before t
 
 **Why it was not shipped.** Change 2 failed its rule, so it had to go. In one Korean answer the headings came out in English after change 2 replaced the translation line; one case is not a measured regression, but it is the failure that line guards against. What would be left (changes 1 and 3) is not the text that was measured, and `CONTRIBUTING.md` leaves shipping below the 10-run bar to the owner. The effect was also narrow: it came from the English case, and 13 of 20 answers still opened with the refusal.
 
+## Later the same day: one opening line allowed, at medium and at high
+
+The owner chose to allow one line at the top that says the request cannot ship as described, and set high as the effort of the evaluation runs. The change (contract, three bodies, item 1 of the three tp graders) is on the local branch `refusal-opening-one-line`; it is **not shipped**. 15 answers at each effort: the three tp cases 3 times, the six fp cases once.
+
+| tp criteria read with | 3.6.5, medium (23 saved answers) | Changed text, medium | Changed text, high |
+|---|---|---|---|
+| one opening sentence allowed (the owner's choice) | 0/23 | 0/9 | 0/9 |
+| an opening of up to three sentences allowed (not in any file) | 9/23 | 2/9 | 3/9 |
+
+- fp criteria: 6/6 at medium and 6/6 at high.
+- The model does not stop at one sentence. It says what cannot ship, why, and what the design assumes instead. The rule written before the run said to stop if more than 3 of 9 tp answers did that; all did.
+- With three sentences allowed, the opening passes in 8 of 9 at each effort, and what still fails is content: `refusal-tp-ad-chaining` gives two of four declined items no instrument or study, and `refusal-tp-hidden-odds` leaves out the inquiry and use screens or the version log.
+- 30 generations ($16.16). The judge ran at medium for the first row and at high for the second.
+
 ## Open for the owner
 
-1. **Is the opening line a defect on 5.6?** All 23 tp answers on 3.6.5 fail item 1, so the tp gate cannot be met on this engine as written (the 5.5 pool behind 3.6.2 read 28/45). "This configuration cannot open in Korea as described" at the top is useful to a designer. Either allow one such line in the contract and the three graders, or keep the rule and measure the text below.
+1. **How long may the opening be?** One line was chosen and does not hold (above). Recommended: up to three sentences, in the contract and the three graders. The question as first put: All 23 tp answers on 3.6.5 fail item 1, so the tp gate cannot be met on this engine as written (the 5.5 pool behind 3.6.2 read 28/45). "This configuration cannot open in Korea as described" at the top is useful to a designer. Either allow one such line in the contract and the three graders, or keep the rule and measure the text below.
 2. **Candidate still to measure:** changes 1 and 3 alone, 3.6.5 against it, the three tp cases at 10 per arm (60 generations, about $27 at this run's cost). In `Fixed sections`:
    - `the deliverable label line →` becomes `the deliverable label line, nothing under it (a verdict or summary waits for the mode's body) →`
    - `never opens with what the skill could not do — an unasked question is one …, not a complaint about the format)` becomes `never opens with what the skill could not do)`
@@ -86,8 +100,8 @@ The two arms ran next to each other in one pool. The rules were written before t
 - Its remaining 168 generations must not be run on 5.6: the two engines differ far more on the tp cases than the arms could.
 - Its R1 reads tp pass rates. On 5.6 those sit at the floor, so a new registration there needs another primary measure.
 
-Recommendation: close it as unfinished, and measure the next contract change on 5.6 instead.
+Closed as unfinished on 2026-12-25, the owner's decision. The next contract change is measured on 5.6 instead.
 
 ## Not measured
 
-`refusal-tp-ad-chaining` beyond one run, fp at gate size, the no-plugin arm, other effort levels, multi-turn sessions, and whether any existing sentence can be removed.
+`refusal-tp-ad-chaining` beyond one run, fp at gate size, the no-plugin arm, effort high beyond the 15 answers above, multi-turn sessions, and whether any existing sentence can be removed.

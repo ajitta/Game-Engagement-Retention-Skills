@@ -1,4 +1,6 @@
-# Measuring 3.6.4 — plan, 2026-12-11 (generation started, not finished)
+# Measuring 3.6.4 — plan, 2026-12-11 (closed unfinished, 2026-12-25)
+
+**Closed on 2026-12-25 by the owner, with 100 of 268 generations made and none judged.** The evaluation runs moved to Claude Opus 5.6, and the rest of this plan is valid only on Opus 5.5 (`docs/notes/2026-12-25-opus-5-6/README.md`). Nothing below is to be resumed; it stands as written.
 
 3.6.4 changed the ROUTING, CARD and LANGUAGE blocks of all three skills (PR #18) and shipped unmeasured, by the owner's decision. This folder is the plan to measure it: the arms, the cases and run counts, the judging, the rules fixed before any run (`prereg.md`), the cost, and the harness the owner runs on their own machine. State on 2026-12-22: 100 of the 268 generations exist (50 per arm, all from 2026-12-12) on the owner's machine; nothing has been judged or read. To finish the run, see "Resuming" below.
 
