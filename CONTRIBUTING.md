@@ -84,8 +84,8 @@ The routing table's Reads column and the line of mode bodies under it restate ea
 Modes table, so a skill that fires on a sibling's deliverable can answer it in place (3.6.4).
 No script compares the two: when a mode's reads or body change, change the Modes table and the
 ROUTING block together. The bodies sit close to the 32,000-byte cap
-(`check-no-facts-in-skills.sh`); `interaction-reward-moments/SKILL.md` had 8 bytes to
-spare after 3.6.6.
+(`check-no-facts-in-skills.sh`); `interaction-reward-moments/SKILL.md` has 545 bytes to
+spare after 3.6.7, the least of the three.
 
 ## Before you open a PR
 
@@ -111,7 +111,11 @@ bash scripts/negative-tests.sh                     # VERBOSE=1 prints the reason
 bash scripts/negative-tests.sh check-frontmatter   # only that script's edits
 ```
 
-The full run takes under a minute in CI and about ten minutes on Windows, where
+`scripts/test-readers.py` tests the scripts that count things in saved answers
+(`answer-features`, `card-fields`, `count-bullet-sentences`, `skill-calls`); CI runs it last. Run it when you
+touch a reader.
+
+The full negative run takes under a minute in CI and about ten minutes on Windows, where
 starting a process is slow. It prints problems at the end, so a quiet run is not a stuck one.
 
 It reports `ROT` when a check passed an edit it should have failed (or failed it for

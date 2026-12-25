@@ -256,6 +256,15 @@ e() { need_tagged || return 77; fill_unreleased && git tag -d "$name--v$version"
 t fail $C 'git: the newest release lost its tag while work sits under [Unreleased]' "documents ${version//./\\.} but there is no tag" e
 e() { drop_unreleased && git tag -d "$name--v$version" >/dev/null 2>&1; true; }
 t pass $C 'git: a release in flight (nothing under [Unreleased], newest version not tagged yet)' '' e
+e() { python3 - <<'PY'
+import re
+s = open('CHANGELOG.md', encoding='utf-8').read()
+s = re.sub(r'^## \[Unreleased\].*?(?=^## \[)', '', s, count=1, flags=re.M | re.S)
+s = re.sub(r'^(## \[\d[^\n]*\n)', '## [Unreleased]\n\n\\1\nThe twelve routed skills are listed here.\n', s, count=1, flags=re.M)
+open('CHANGELOG.md', 'w', encoding='utf-8', newline='').write(s)
+PY
+git tag -d "$name--v$version" >/dev/null 2>&1; true; }
+t fail $C 'CHANGELOG.md: a wrong count in an untagged newest entry, below an empty [Unreleased]' 'claims 12 skills' e
 e() { ed add README.md 'The suite has never been executed.'; }
 t fail $C 'README.md: "never been executed" is back' 'says the suite has never been executed' e
 e() { ed add README.md 'Skill wins 2/2 in the blind comparison.'; }

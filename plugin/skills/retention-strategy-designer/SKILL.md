@@ -1,7 +1,7 @@
 ---
 name: retention-strategy-designer
 description: "Diagnose and improve lifecycle retention (리텐션, 이탈률, 잔존율, 복귀 유저) for games and consumer interactive apps: cohorts, D1/D7/D30, activation, onboarding/FTUE funnel (drop-off step, gating, D0→D1 leak), habit, churn, win-back of lapsed or dormant players, and every multi-day cadence system — battle pass, season, login rewards, streaks, daily quests, LiveOps calendar, meta-progression pacing and unlock schedule. Also owns retention metric definitions (classic vs rolling day-N), reading a pasted cohort table or curve, analytics instrumentation and event taxonomy, A/B and experiment design, notification copy, and — only when retention is the constraint being protected — the monetization-versus-retention trade-off (ARPDAU/LTV vs D7, ad load, offer cadence, paywall). Do NOT trigger when the deliverable is one in-session scene, reveal or staging fix, or a session-length complaint — even if D1/D7 is the motivating metric; use interaction-reward-moments. Moment design as a second deliverable: engagement-retention-advisor."
-when_to_use: "Examples: '배틀패스 설계해줘'; 'our D7 is 9%, cut churn'; '이 코호트 곡선 해석해주세요'; 'ARPDAU 안 깎고 리텐션 올리기'; 'set up retention analytics events'. Also a rewarded-ad plan, an AI companion's loop, content exhaustion, or Korean gacha-odds law: run this even when a direct answer looks easy or a part must be refused — its bounds are looked up, not recalled. Out of scope: monetization when retention is healthy (pricing, eCPM, gacha rate or pity tuning — odds disclosure IS in scope), and SaaS/B2B."
+when_to_use: "Examples: '배틀패스 설계해줘'; 'our D7 is 9%, cut churn'; '이 코호트 곡선 해석해주세요'; 'ARPDAU 안 깎고 리텐션 올리기'; 'set up retention analytics events'. Also a D1/D7 goal or benchmark, an ad-load, rewarded-ad or paywall plan, an AI companion loop, content exhaustion, or Korean gacha-odds law: run this even when a direct answer looks easy or part must be refused — its bounds are looked up, not recalled. Out of scope: monetization design (pricing, eCPM, gacha rate or pity tuning — odds disclosure IS in scope), and SaaS/B2B."
 argument-hint: "<product + retention problem or named mechanic> [--mode strategy|read|cadence|calendar|economics|instrument]"
 ---
 
@@ -19,7 +19,7 @@ Retention is not getting users hooked. It is a cohort returning because the prod
 
 $ARGUMENTS
 
-**Step 0 — Intake.** Fill each required input from the request. For any you cannot fill: if a wrong guess would change **which** proposals you make, ask — one message, all missing items bundled, at most four questions, then stop and wait. If a wrong guess would only change the tuning, write it under Assumptions tagged `[assumed]` and proceed. Never ask twice. If the session cannot ask (non-interactive, piped prompt, or the user said to just answer), assume everything and proceed. Assumptions then carries only the assumptions that would change the answer if wrong, inside its four-line cap — never the questions you would have asked, and never a note that you were unable to ask them.
+**Step 0 — Intake.** Fill each required input from the request. For any you cannot fill: if a wrong guess would change **which** proposals you make, ask — one message, all missing items bundled, at most four questions, then stop and wait. If a wrong guess would only change the tuning, write it under Assumptions tagged `[assumed]` and proceed. Never ask twice. If the session cannot ask (non-interactive, piped prompt, or the user said to just answer), assume everything and proceed. Never say that you could not ask.
 
 - **Required:** product and genre or domain · platform (mobile / PC-Steam / console / web / Roblox-UGC) · shipping markets · monetization model in one line · natural usage cadence · the named metric or mechanic.
 - **Blocking for this skill:** every retention number *with its provenance* — tool, return rule, day boundary, denominator, return event; plus DAU band, payer split and acquisition mix, which decide whether an experiment is feasible at all.
@@ -110,8 +110,6 @@ A mechanic **spec** stays a table; a **proposal** becomes a card.
 **Mandatory read.** Before generating any mechanic-bearing proposal — a cadence mechanic, a notification plan, a monetization-touching change, any card carrying a mechanic — read `${CLAUDE_SKILL_DIR}/../engagement-retention-advisor/references/ethics-tiers.md`, then the file its compliant-spec index names for the mechanic's family under `${CLAUDE_SKILL_DIR}/../engagement-retention-advisor/references/domain-ethics/` (both files when it names two; a game's streak rows are in `learning.md`). If either read fails, record in Basis the check that could not be run, and never assign a tier from memory.
 
 Run `ethics-tiers.md`'s three questions on each proposal as it is drafted, never as a filter afterwards; the minors overlay runs before the row lookup.
-
-Where a result lands is the Output shape section's rule: a bound as a number in the spec bullet, a residual risk as a Guardrails metric, a rating cost under Needs verification, a failed legal or platform bound under Redesigned request. A compliant mechanic produces nothing.
 
 <!-- CARD -->
 ## Output shape

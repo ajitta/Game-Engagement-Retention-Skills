@@ -47,3 +47,5 @@ jobs:
         run: bash scripts/check-frontmatter.sh
       - name: Each check still fails when the thing it guards is broken
         run: bash scripts/negative-tests.sh
+      - name: The eval readers count what they say
+        run: python3 scripts/test-readers.py

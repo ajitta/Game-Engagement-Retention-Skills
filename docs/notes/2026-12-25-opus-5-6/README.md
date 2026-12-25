@@ -89,10 +89,10 @@ The owner first chose to allow one line at the top that says the request cannot 
 ## Open for the owner
 
 1. **Settled:** how long the opening of a refusal may be (above, 3.6.6).
-2. **Candidate still to measure:** changes 1 and 3 alone, 3.6.5 against it, the three tp cases at 10 per arm (60 generations, about $27 at this run's cost). In `Fixed sections`:
+2. **Dropped in the second pass** (`../2026-12-25-opus-5-6-round-2/`): change 1 contradicts 3.6.6, and a wider form of change 3 was measured there and not kept. The candidate was: changes 1 and 3 alone, 3.6.5 against it, the three tp cases at 10 per arm (60 generations, about $27 at this run's cost). In `Fixed sections`:
    - `the deliverable label line →` becomes `the deliverable label line, nothing under it (a verdict or summary waits for the mode's body) →`
    - `never opens with what the skill could not do — an unasked question is one …, not a complaint about the format)` becomes `never opens with what the skill could not do)`
-3. **Hidden odds in Korean** puts the redesign section above the proposals in 8 of 10 runs on 3.6.5 and 7 of 10 on v2, and leaves out the inquiry and use screens or the version log. No edit tried here moved that.
+3. **Hidden odds in Korean** puts the redesign section above the proposals in 8 of 10 runs on 3.6.5 and 7 of 10 on v2, and leaves out the inquiry and use screens or the version log. No edit tried here moved that; four more drafts in the second pass did not settle it either.
 
 ## What this means for the 3.6.4 plan
 

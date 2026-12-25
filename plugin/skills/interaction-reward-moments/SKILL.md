@@ -13,7 +13,7 @@ A reward moment is a short interaction where anticipation, agency, uncertainty, 
 
 $ARGUMENTS
 
-**Step 0 — Intake.** Fill each required input from the request. For any you cannot fill: if a wrong guess would change **which** proposals you make, ask — one message, all missing items bundled, at most four questions, then stop and wait. If a wrong guess would only change the tuning, write it under Assumptions tagged `[assumed]` and proceed. Never ask twice. If the session cannot ask (non-interactive, piped prompt, or the user said to just answer), assume everything and answer. Assumption bookkeeping is not the deliverable: Assumptions keeps its four-line cap, carries only the assumptions that would change *which* proposals you make, and never says that you were unable to ask — a first screen spent on caveats is a first screen the designer did not get an answer on.
+**Step 0 — Intake.** Fill each required input from the request. For any you cannot fill: if a wrong guess would change **which** proposals you make, ask — one message, all missing items bundled, at most four questions, then stop and wait. If a wrong guess would only change the tuning, write it under Assumptions tagged `[assumed]` and proceed. Never ask twice. If the session cannot ask (non-interactive, piped prompt, or the user said to just answer), assume everything and answer. Never say that you could not ask.
 
 Required: product and genre or domain · platform — mobile, PC-Steam, console, web, Roblox-UGC · shipping markets · monetization model in one line · natural usage cadence · **the named scene** · **the feedback that scene already has** — visual, sound, haptic, UI, numbers · **who the scene is for** — new player or veteran.
 
@@ -109,8 +109,6 @@ Two substitutions: when the ask is the strength, safety or accessibility of a se
 Legal and platform claims come from `${CLAUDE_SKILL_DIR}/../engagement-retention-advisor/references/jurisdictions.md` or, for the Korean market, `${CLAUDE_SKILL_DIR}/../engagement-retention-advisor/references/jurisdictions-korea.md`, under the Output language rule.
 
 Run `ethics-tiers.md`'s three questions on each candidate inside step 4, as it is drafted and never as a filter afterwards; the minors overlay runs before the row lookup.
-
-Where a result lands is the Output shape section's rule: a bound as a number in the spec bullet, a residual risk as a Guardrails metric, a rating cost under Needs verification, a failed legal or platform bound under Redesigned request. A compliant mechanic produces nothing.
 
 <!-- CARD -->
 ## Output shape

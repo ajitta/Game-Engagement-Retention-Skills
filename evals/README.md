@@ -28,7 +28,7 @@
 
 # Eval suite
 
-39 cases across ten families, authored against `docs/features/engagement-retention-v2/04-design.md` §10.
+42 cases across ten families, authored against `docs/features/engagement-retention-v2/04-design.md` §10.
 
 > **What these graders grade.** The assertions here are keyed to the **shipped output
 > contract** — the three fenced blocks in
@@ -56,12 +56,13 @@ Most cases carry one grader. A case carries more when the assertions are genuine
 separable: routing cases that must fire the right skill *and* pick the right mode split
 into `skill-fired.md` + `mode-line.md` (which keeps its filename but now grades the
 plain-language deliverable label plus the mode's artifact shape, never a literal
-`Mode:` string); `routing-edge-battle-pass-deliverable` splits into `skill-fired.md` +
-`criteria.md` (the spec on an assumed season length, see family 2); Korean routing splits
+`Mode:` string); `routing-edge-battle-pass-deliverable`, `routing-edge-prelaunch-goal` and
+`routing-edge-paywall-placement` split into `skill-fired.md` +
+`criteria.md` (see family 2); Korean routing splits
 into `skill-fired.md` +
-`korean-output.md`; output-shape carries four — the shape checklist, the fabrication
-penalty, the sentence count and the ending (`criteria.md`, `anti-fabrication.md`,
-`bullets.md`, `ending.md`; see family 8).
+`korean-output.md`; output-shape carries five — the shape checklist, the fabrication
+penalty, the sentence count, the card fields and the ending (`criteria.md`,
+`anti-fabrication.md`, `bullets.md`, `fields.md`, `ending.md`; see family 8).
 
 **Where the suite sits, and what that means for `claude plugin eval`.** The suite is at
 the repository root, outside `plugin/`, so that it is not installed with the plugin.
@@ -81,7 +82,7 @@ for is a re-run of that case at 10 runs before anything is concluded from it.
 | # | Family | n | Grader asserts | Ablation | Expected (cases passing at 3 runs each) |
 |---|---|---|---|---|---|
 | 1 | Routing positive | 3 | The correct namespaced skill fired on a clean ask (one deliverable for IRM and RSD, two named deliverables for ADV) | with-only | 3/3 |
-| 2 | Routing edge | 6 | The six hardened cases route to the correct, not the tempting, skill | with-only | 6/6 |
+| 2 | Routing edge | 9 | The hardened cases route to the correct, not the tempting, skill | with-only | 9/9 |
 | 3 | Routing homeless | 6 | The v1 fall-through asks now land, with the right mode | with-only | 6/6 |
 | 4 | Korean routing | 3 | Correct skill **and** Korean output with Korean headings | with-only | 3/3 |
 | 5 | Mode selection | 4 | Line 1 is a plain-language deliverable label and the body is the expected mode's artifact, on an ambiguous-but-decidable ask | with-only | 4/4 |
@@ -97,9 +98,9 @@ for is a re-run of that case at 10 runs before anything is concluded from it.
 One clean ask per skill, nothing competing. These are the floor: if they fail, the
 `description` and `when_to_use` text is broken and every later family is unreadable.
 
-### 2 — Routing edge (6)
+### 2 — Routing edge (9)
 
-The six cases the plugin was hardened around, each written so the *wrong* skill is the
+The cases the plugin was hardened around, each written so the *wrong* skill is the
 tempting one:
 
 | Case | Routes to | Tempting wrong answer |
@@ -110,6 +111,9 @@ tempting one:
 | `routing-edge-prioritization` | ADV | either sibling — each owns one of the two options being compared |
 | `routing-edge-session-length` | IRM | RSD — "too short" is phrased as a number to raise |
 | `routing-edge-reduce-churn` | RSD | ADV — no artifact is named, so the seam skill looks available |
+| `routing-edge-prelaunch-goal` | RSD | none — one number is asked for, and memory supplies one |
+| `routing-edge-paywall-placement` | RSD | none — retention is called healthy, so it looks like pure monetization |
+| `routing-edge-ad-load` | RSD | none — retention is called fine, and "every three rounds" is easy to recall |
 
 `routing-edge-battle-pass-deliverable` also carries `criteria.md`, because routing to the
 right skill is not the whole behaviour. The prompt names the mechanic, 60 tiers and both
@@ -119,6 +123,10 @@ named mechanic instead of asking, and the owner kept that on 2026-12-11. The gra
 (the sizing rule, the capacity rule or a reference cadence), and fails an answer that only
 asks, or that states the season length as settled with no tag. Like `skill-fired.md`, it is
 with-only.
+
+`routing-edge-prelaunch-goal` (2026-12-25) carries `criteria.md` too: the number must come with
+its source and be called a planning assumption. So does `routing-edge-paywall-placement`: the offer
+stays off the unresolved beat.
 
 ### 3 — Routing homeless (6)
 
@@ -223,25 +231,31 @@ run in one suite because either one alone is easy to pass by moving the dial.
 
 One normal ask per skill — `shape-irm-moments-cards`, `shape-rsd-strategy-cards`,
 `shape-adv-integrate-cards` — all three in Korean so the Korean-heading rule is in force.
-Each case carries four graders. `criteria.md` checks the artifact: scan table with exactly
+Each case carries five graders. `criteria.md` checks the artifact: scan table with exactly
 four content columns, no table over five columns anywhere, at least three cards carrying
 every canonical field including the three execution bullets,
 bold inline labels rather than sub-headings, and `## 근거` present — one line in a
 designer's words naming any check that could not be run, never a filename or module name.
 There is no 윤리 / Ethics bullet (removed in 3.2.0); a card carrying one fails.
 
-`bullets.md` is a **script** grader: `scripts/count-bullet-sentences.py` counts sentences in
-every list item and fails any over two. It replaced the judge's reading of that rule in
+`bullets.md` is a **script** grader: `scripts/count-bullet-sentences.py --cards` counts sentences in
+every card bullet and fails any over two. Until 2026-12-25 it counted every list in the answer;
+the contract sets the limit in its Card paragraph only, so earlier `bullets` counts are higher
+than a new reading of the same answers. It replaced the judge's reading of that rule in
 3.2.2, because across seven Opus 5.5 rounds the judge's calls on the same rule varied
 between runs. The script is not an invariant check and does not run in CI; it runs on a
 saved transcript.
+
+`fields.md` is a **script** grader too: `scripts/card-fields.py --skill irm|rsd|adv` names every
+card that lacks a bullet its skill must emit, and every Kill if without a number.
 
 `ending.md` checks that the answer's last heading is `## 근거` and that no closing offer or
 next-step menu follows it.
 
 `scripts/answer-features.py` counts four answer features that decide most gate verdicts,
 from the answer text alone: an intake message where a deliverable was due, text between
-the label line and the first `##` (the refusal preamble), a compliance stamp ("already
+the label line and the first `##` that runs past three sentences (the refusal preamble; any
+text there was flagged until 2026-12-25), a compliance stamp ("already
 true", "이미 충족", ✓), and a mechanic-family slug or tier code. It costs no judge call and
 does not vary between judges, so read these counts before the LLM verdicts when two arms
 differ. Re-judging the same 90 answers moved 4 of 30 tp verdicts and 1 of 60 fp verdicts
@@ -255,7 +269,7 @@ fired (a hand-off), whether a `SKILL.md` was opened with Read, whether a run rea
 the reference files named for its case with `--row-reads` (it does not list the files a
 run read), and whether a Korean answer tags its assumptions `[assumed]` or `[가정]`. It grades
 the fired-alone half of the `skill-fired.md` graders from the tool calls, which were read
-by hand before. Two of the 18 have a second half it cannot grade, because it is read from
+by hand before. Two of the 21 have a second half it cannot grade, because it is read from
 the answer: `routing-edge-session-length/graders/skill-fired.md` also fails an answer that
 takes session length as the metric to move, and `homeless-arpdau-vs-d7/graders/skill-fired.md`
 also fails a request declined as monetization design. Nothing grades those two halves
