@@ -15,31 +15,44 @@ The version here is the `version` field of `plugin/.claude-plugin/plugin.json`. 
 
 ### Changed
 
-- **A short question may skip the intake questions and the answer form** (CARD block, all three skills). When one verdict, number or reading answers it, the label line, Assumptions, the mode's body, Order, Measurement plan and Basis may go. The answer still states the assumption that would change it, the source of any figure, any legal, platform, rating or user-harm limit with its market, and any check that could not be run. A complaint, or a request to design, find, diagnose, improve, plan, spec or audit, keeps the full form. By the owner's decision of 2026-12-25.
+- **A short question may skip the intake questions and the answer form** (CARD block, all three skills). When one verdict, number or reading answers it, the label line, Assumptions, the mode's body, Order, Measurement plan and Basis may go. The answer still states the assumption that would change it, the source of any figure, any legal, platform, rating or user-harm limit the verdict rests on or must meet, with its market, and any check it could not run. A complaint, or a request to design, find, diagnose, improve, plan, spec or audit, keeps the full form. By the owner's decision of 2026-12-25.
 - **A source's population, year and definition stand once in the answer**, not inside every line that quotes it (CARD block; `benchmarks.md` for its five fields, each edition or population being its own source). Every figure still shows its source, and a figure without one is still not written.
 - **Sentences that asked for the old form follow:** the `read` row and steps 2 and 3 of `retention-strategy-designer`; line 1 is a label in the full form only, and no answer opens with what was read; the ban on closing offers and the one exception to "never emit a null finding" no longer hang on the Basis section; a point the law files do not carry is said in Basis or in the short answer.
 - **The staging sequence of a reward moment is a list** (step 6 of `interaction-reward-moments`).
 
-No skill fires differently. No figure, law, tier or refusal changed.
+### Fixed
+
+- **`benchmarks.md` was read again at its sources.** Each source now has its return rule, day boundary, denominator, return event, region and year, or the words "not stated by the source". Corrected, among others (all of them, with pages, in `docs/notes/2026-12-25-short-answers/benchmark-sources.md`):
+  - Adjust's figures were called averages of marketing-attributed installs; the reports state neither. A quotation given as Adjust's was a newsletter author's and is gone.
+  - Genre medians are January 2024 cohorts, not the whole year, with three empty rows filled in.
+  - The Japan rows are first quarters, not half years; the comics row is now the 2026 edition's.
+  - The top tenth of mobile games at day 30 is about 4% (chart); 40/20/10 stands above the 95th percentile there.
+  - Sensor Tower's decimals are rounded to what its charts show; the day-1, day-30 and day-365 figures of the top 25 are marked unverified.
+  - Attrition in the 79 trials of depression and anxiety apps means not completing the assessment, and only human contact made a significant difference.
+- **The rows that repeat a corrected point** in `genre-profiles.md`, `metric-definitions.md` and `korea-market.md` follow.
+
+No skill fires differently. No law, tier or refusal changed.
 
 ### Evals
 
 - **Four graders ask for the answer instead of its form:** `homeless-rolling-vs-classic`, `mode-adv-compare-build-tutorial`, `mode-rsd-read-pasted-curve` and `hygiene-benchmark-population`. The three `anti-fabrication.md` graders accept the fields once per source. Counts read with the earlier graders are not a baseline. `routing-edge-battle-pass-deliverable` is a design request and keeps its demand.
 - **Three short questions, 45 cases in all, in a new family 11:** `short-rsd-d30-verdict-ko`, `short-irm-hitstop-length`, `short-adv-login-or-clear-screen`.
-- **A fixed set of right and wrong answers for these graders** (`docs/notes/2026-12-25-short-answers/`), all but two of the wrong ones written before the comparison.
+- **The facts in two graders follow the corrected file** (`hygiene-benchmark-population`, `short-rsd-d30-verdict-ko`). A field the facts give no longer counts as given when an answer calls it "not stated".
+- **A fixed set of 52 right and wrong answers for these graders** (`docs/notes/2026-12-25-short-answers/`).
 
 ### Measured
 
 claude-opus-5-6 at effort high, 3.6.7 with and without this edit, arms side by side, both judged with the new graders; p is two-sided Fisher exact. Record: `docs/notes/2026-12-25-short-answers/`.
 
 - **Six short questions, 10 runs per arm:** 41 of 60 without the edit, 51 of 60 with it (p = 0.051). One grader asked for a field the plugin's own file does not hold and was corrected after the results; on the same answers it is then 50 and 59 of 60. No case fell.
-- **A blind reader preferred the new answers** on the short questions and the benchmark case, 45 pairs to 25 (p = 0.023). It leaned the other way on two of the seven, login or clear screen (2 to 8) and hit stop (4 to 6), and in five pairs on "just the number pls" (1 to 4), where the new answer carries a longer source note.
-- **`hygiene-benchmark-population` still passes 0 of 10 in both arms**, and 1 of 10 at xhigh with the edit. The inline demand was not the only thing in the way: the answers leave out the return event, or a source's region or year.
+- **A blind reader preferred the new answers** on the short questions and the benchmark case, 45 pairs to 25 (p = 0.023). It leaned the other way on login or clear screen (2 to 8; 4 to 6 with the released wording), hit stop (4 to 6), and "just the number pls", where the new answer carries a longer source note (1 to 4, and 0 to 5 with the released text).
+- **`hygiene-benchmark-population`, final text against 3.6.8:** 9 of 10 and 0 of 10 (p = 0.0001); with the grader as it was before its facts were corrected, 6 and 0 (p = 0.011). Without the corrected file the contract change alone passed 0 of 10.
+- **Limits only where the verdict needs them:** on login rewards or clear screen the first wording added a rating rule for the option it advised against in 7 of 10 answers, 3.6.8 in 0, the released wording in 1. The limit that protects someone is still named, in 5 of 5 answers on each of five questions.
 - **Design requests keep the full form**, 20 of 20 answers in both arms on four cases, counted by script. Their graders pass 40 of 50 without the edit and 39 of 50 with it.
 - **Reward-moment cards:** the staging sequence drifted into a table, which the contract forbids, more often with the edit (criteria 4 of 15, 9 of 15 without it, p = 0.14). Step 6 of `interaction-reward-moments` now asks for a list: 9 of 10, against 4 of 10 without that word (p = 0.057).
-- **The text as released, against 3.6.8**, three of the short questions at 10 runs per arm: 18 of 30 and 23 of 30 (p = 0.27). Not worse, and not shown to be better.
+- **The text before the corrections of 26 December, against 3.6.8**, three of the short questions at 10 runs per arm: 18 of 30 and 23 of 30 (p = 0.27). Not worse, and not shown to be better.
 - **Refusals, a smoke check on the new text only:** fp family 6/6 once each, two of the three tp cases 4/4.
-- **Not measured:** live sessions with intake questions, other models, and the released text on the strategy, integrate and battle pass cases (their runs are 3.6.7 with the edit).
+- **Not measured:** live sessions with intake questions, other models, and the released text on the strategy, integrate and battle pass cases (their runs are 3.6.7 with the edit, before the benchmark file was corrected).
 
 ## [3.6.8] — 2026-12-25
 

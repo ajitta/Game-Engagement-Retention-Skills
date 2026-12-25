@@ -37,7 +37,7 @@ Every profile carries the same five fields: **return event** (what actually brin
 | Report on | D1 / D7 / D30 | DAU/MAU, playtime, session length | Session band, algo placement |
 | Effective D0 gate | store rating, first session | 14 days / 2 hours (refund) | discovery placement |
 
-Populations: mobile and PC rows are GameAnalytics 2026 (mobile 16,262 live games, ≥1,000 MAU floor, iOS+Android, 2025 calendar data; PC 3,582 games, ≥100 MAU, live 4+ months); UGC row is the GameAnalytics 2025 Roblox report. PC D7 is **[contested]** between the HTML page (1.1–1.3%) and the PDF text (1.7–1.8%), and PC medians were revised down between the January PDF and the August 2026 page — date any PC figure to the version you read.
+Populations: mobile and PC rows are GameAnalytics 2026 (mobile 16,262 live games, ≥1,000 MAU floor, iOS+Android, 2025 calendar data; PC 3,582 games, ≥100 MAU, ≥4 months of 2025 data); UGC row is the GameAnalytics 2025 Roblox report. PC D7 is **[contested]** between the HTML page (1.1–1.3%) and the PDF text (1.7–1.8%), and PC medians were revised down between the January PDF and the August 2026 page — date any PC figure to the version you read.
 
 Three things follow, and they are hard branches, not preferences.
 
@@ -45,7 +45,7 @@ Three things follow, and they are hard branches, not preferences.
 2. **Steam's refund window is the effective D0 gate.** A purchase is refundable within 14 days if played under 2 hours, and Early Access playtime counts (store.steampowered.com/steam_refunds). The first two hours are a commercial deadline, not only a design opportunity — but the fix is a first two hours worth keeping, never a rush mechanic that runs out the clock.
 3. **There is no push channel.** PC and console re-engagement runs through store wishlists, email, patch notes and community channels — all opt-in and slow. Every win-back and lapse-window spec written against push notification timing is inapplicable; use content-drop announcements and the season calendar as the return trigger instead.
 
-Different denominators of intent explain all three: a mobile install is often a browse, a PC purchase is a decision with money and a refund clock attached, and a Roblox "install" is a click inside a session the platform already owns. Clocks differ too — GameAnalytics uses UTC calendar days with strict return-on-day-N, Adjust rolling 24 hours from install; Adjust's gaming figures (D1 27% / D7 13% / D30 5%) are roughly 7× the GameAnalytics D30 median on a completely different population. Never average across families.
+Different denominators of intent explain all three: a mobile install is often a browse, a PC purchase is a decision with money and a refund clock attached, and a Roblox "install" is a click inside a session the platform already owns. Clocks differ too — GameAnalytics uses UTC calendar days with strict return-on-day-N, Adjust rolling 24 hours from install; Adjust's gaming figures (D1 27% / D7 13% / D30 5%) are roughly 7× the GameAnalytics D30 median, across different samples and conventions. Never average across families.
 
 ## The content cliff
 

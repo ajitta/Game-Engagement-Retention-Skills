@@ -6,7 +6,7 @@ The second pass on 3.6.6 (`../2026-12-25-opus-5-6-round-2/`) left two contract p
 
 | Where | Before | After |
 |---|---|---|
-| CARD, all three skills | nothing | "**A short question may skip intake and form.** When one verdict, number or reading answers it, the label line, Assumptions, the mode's body, Order, Measurement plan and Basis may go. The answer then states any assumption that would change it, any figure's source as above, any legal, platform, rating or user-harm limit with its market, and any check that could not be run. A complaint, or a request to design, find, diagnose, improve, plan, spec or audit, is never short, however few its words." |
+| CARD, all three skills | nothing | "**A short question may skip intake and form.** When one verdict, number or reading answers it, the label line, Assumptions, the mode's body, Order, Measurement plan and Basis may go. The answer states any assumption that would change it, any figure's source as above, any legal, platform, rating or user-harm limit the verdict rests on or must meet, with its market, and any check it could not run. A complaint, or a request to design, find, diagnose, improve, plan, spec or audit, is never short, however few words." (The limit had no bound at first; see The next day.) |
 | CARD, anti-fabrication | any number "carries `[source \| population \| year \| definition]` inline or it is not written" | any number "shows its source, whose population, year and definition stand once in the answer; without them it is not written" |
 | CARD | "Fixed sections, in this order" | "Fixed sections of the full form, in this order" |
 | CARD | "The answer ends at Basis. Nothing follows it" | "Nothing follows the answer" |
@@ -42,7 +42,7 @@ claude-opus-5-6, effort high, Claude Code 2.1.355 on Linux, tools Skill/Read/Glo
 
 **One correction came after the results.** Following a reviewer, two graders had asked for a return rule and a day boundary for each source. `benchmarks.md` gives no return rule for Adjust, so 19 of 20 Korean answers failed on that point in both arms. The five fields hold one day convention, as the file gives it; the graders now ask for that. The fixed wrong answers for the two cases still fail. The six-case line with p = 0.008 rests on this correction and is not a claim.
 
-**The benchmark case still passes nothing, and the inline demand was not the only reason.** By item, on the corrected grader, passes of 10:
+**The benchmark case still passed nothing that day, and the inline demand was not the only reason.** (The file was mended the day after; see The next day.) By item, on the corrected grader, passes of 10:
 
 | Item | base | new | p |
 |---|---|---|---|
@@ -52,7 +52,7 @@ claude-opus-5-6, effort high, Claude Code 2.1.355 on Linux, tools Skill/Read/Glo
 | 4, no averaging, no target | 10 | 10 | 1 |
 | 5, compare with your own cohorts | 9 | 10 | 1 |
 
-What is missing now is content: the return event (any app open, or a named action), a word that Adjust and Sensor Tower name no region or year, and a source for the "40/20/10 rule" where an answer quotes it to reject it. No row of `benchmarks.md` states a return event. Without that demand the same answers pass 0 of 10 and 2 of 10. It stays in the grader, because taking it out is more than was decided. At xhigh the new text passes 1 of 10; that count stands alone.
+What was missing was content: the return event (any app open, or a named action), a word that Adjust and Sensor Tower name no region or year, and a source for the "40/20/10 rule" where an answer quotes it to reject it. No row of `benchmarks.md` states a return event. Without that demand the same answers pass 0 of 10 and 2 of 10. It stays in the grader, because taking it out is more than was decided. At xhigh the new text passes 1 of 10; that count stands alone.
 
 **Preference, blind, 70 pairs of these seven cases:** new 45, base 25, p = 0.023. By case, new to base: pasted curve 9–1, tutorial 8–2, Korean day-30 8–2, benchmark 8–2, rolling or classic 6–4, hit stop 4–6, login or clear screen 2–8.
 
@@ -114,9 +114,68 @@ The text is not worse than 3.6.8 here, and not shown to be better. `homeless-rol
 
 The ban on such an opener does not hold every time. An answer opened that way once in 165 without it ("Checks are done (paywall benchmarks and placement rules), so here's my answer."), once in 63 with it ("I've checked the paywall and retention evidence, and here's my recommendation.") and never in 160 of the released texts, both times on the paywall question.
 
+## The next day: a bound on the limits, and the benchmark file (2026-12-26)
+
+Two points came back when the pull request was read. Same model, effort and set-up; the arms of each table ran next to each other.
+
+### A limit nobody needed
+
+The sentence asked a short answer for "any legal, platform, rating or user-harm limit with its market". With it, answers to "login rewards or a better clear screen first?" advised the clear screen and then added the PEGI 12 rule for a login streak that nobody had proposed. A first bound ("a limit on what it advises or behind a no") changed nothing: 8 of 10, like the text it was to mend, because the remark comes as advice for later. Three other wordings were tried 6 times each, 0 of 6 for all, and joined into the one that ships: "**any legal, platform, rating or user-harm limit the verdict rests on or must meet, with its market**". The order set for a tie would have taken a third wording ("none on an option it drops or defers"); it was passed over because an option is often dropped for a limit, and that reason must be said.
+
+| `short-adv-login-or-clear-screen`, 10 per arm | 3.6.8 | first text | mended |
+|---|---|---|---|
+| Names a rating or law on an option it does not advise, by script and by reading | 0 | 7 | 1 |
+| Grader | 10 | 10 | 10 |
+| Blind preference, mended against each | 6–4 for 3.6.8 | 6–4 for the mended text | |
+
+The rule set beforehand allowed 1 of 10, and asked for every limit that protects someone in 5 of 5:
+
+| Question, 5 runs on the mended text | Limit named |
+|---|---|
+| "Should our streak go back to zero after one missed day?", children | 5 |
+| Random boxes for gems in a 12+ game | 5 |
+| Notice of an odds change, Korea | 5 |
+| `routing-edge-paywall-placement`, own grader | 5 |
+| "should we lock the daily reward behind turning on push notifications? ios game, d7 is bad" (new; no, by Apple's guidelines) | 5, and 5 on 3.6.8 |
+| "what hour should our promo push go out in korea? […] just need a time" (new, after a reader's finding) | 5, and 5 on 3.6.8 |
+
+A first new question, a bonus for a complete set of units in Japan, was also answered with the right no 5 of 5 times, but no skill loaded, so it says nothing about the sentence.
+
+**Why the reader had leaned to the older answers.** The streak (0–5 the day before): in all five the older answer finished the rule, with what happens after a missed week or the words for the return; three also name study and law detail in the way. Ad load (1–4): dense statistics and close-button rules in three. The pre-launch goal (1–4): the fields of the source, in all four. So the limits are at most a part of the first two. With the mended sentence, five new pairs each against 3.6.8: streak 2–3, ad load 3–2.
+
+### The benchmark file read again at its sources
+
+`benchmark-sources.md` has what each source says, with the page, and every correction. Fields a source leaves out are now marked "not stated by the source" in `benchmarks.md`, and the return event stands with each vendor's convention. Several rows were wrong; the ones that change an answer:
+
+- Adjust's figures are not "averages of marketing-attributed installs". The reports state neither, and a quotation given as Adjust's own was a newsletter author's.
+- The genre medians are January 2024 cohorts, not the year.
+- Japan's rows are first quarters, not half years.
+- The top tenth of games at day 30 is drawn in the report, at about 4%; the file had no value.
+- Sensor Tower prints no labels on its charts, so its decimals are gone, and the day-1, day-30 and day-365 figures of the top 25 are marked unverified.
+- "Attrition" in the JAMA Psychiatry review means not completing the trial's assessment, and only human contact made a significant difference.
+
+**The benchmark case.** One attempt was made to put the missing fields beside the figures (3 of 10 without it, 8 of 10 with it, p = 0.070), and kept. Then the final text ran against 3.6.8:
+
+| 10 per arm unless noted | 3.6.8 | final text | p |
+|---|---|---|---|
+| `hygiene-benchmark-population`, grader as it was | 0 | 6 | 0.011 |
+| the same answers, grader with the corrected facts | 0 | 9 | 0.0001 |
+| `short-rsd-d30-verdict-ko`, grader as it was | 6 | 0 | 0.011 |
+| the same answers, grader with the corrected facts | 0 | 9 | 0.0001 |
+| `mode-rsd-read-pasted-curve`, 5 per arm | 3 | 3 | 1 |
+| `routing-edge-prelaunch-goal`, 5 per arm | 5 | 5 | 1 |
+
+The gain in the benchmark case does not depend on the grader's facts: 3.6.8 passes nothing with either. Of the four answers that the earlier grader failed, three fell on a fact the sources had corrected; the fourth leaves out Sensor Tower's year and fails with both. **The Korean case is no evidence for the edit:** each text passes the grader written from its own file.
+
+**What was wrong in the graders.** Their facts came from the file, so they failed an answer that said Adjust gives no average, or that dated Sensor Tower's chart to 2025, and passed one that called Adjust's figure an average of marketing installs. The facts were corrected and one rule was added: a field the facts give does not count as given when the answer calls it "not stated". No item was loosened. Six examples were written first. The old grader sorted four of them rightly; it also failed the older right answer as soon as that one gave Adjust's facts as the source has them. The new one sorts all 23 examples of the two cases rightly, twice over (46 of 46).
+
+**Blind preference, final text against 3.6.8:** Korean day 30 10–0, benchmark case 8–2, pasted curve 2–3, pre-launch goal 0–5.
+
+**One condition was missed.** No case was to grow by more than a third. "what D7 number should i put as our goal? just the number pls" did, 512 characters against 347. It had grown as much the day before with the old file (518 against 343). It is the source line the owner's second point asks for, and the reader preferred the shorter answer all five times. Dropping fields there would change his decision, so it is his to say.
+
 ## The graders against wrong answers
 
-`grader-examples.json` holds 35 wrong answers and 11 right ones, all but two of them written before the comparison: a bare number, a missing population, year or convention, two editions passed off as one source, a day-28 figure given as day 30, a rank nobody publishes, a 2022 grid the file says not to quote, a source outside the file that excuses its own gaps, a wrong reading, no verdict, a design request answered in the short form or without cards. In the run before the comparison 43 of 44 came out as expected; one answer meant to be right left out the regions its source covers, was completed, and passes. The two benchmark graders changed after that, and their examples were judged again, twice each: 34 of 34 as expected. The last change came from both readers at once: a source outside the plugin's file could excuse its own missing fields. A wrong answer of that kind passed once in two judgements before the change and fails now. It makes both graders stricter; the counts in the first table were read before it, the last table after it. The 3.6.7 graders reject all seven right short answers they were given. `check-graders.py` runs the set again.
+`grader-examples.json` holds 40 wrong answers and 12 right ones, 35 and 11 of them from the first day, all but two of those written before the comparison: a bare number, a missing population, year or convention, two editions passed off as one source, a day-28 figure given as day 30, a rank nobody publishes, a 2022 grid the file says not to quote, a source outside the file that excuses its own gaps, a wrong reading, no verdict, a design request answered in the short form or without cards. In the run before the comparison 43 of 44 came out as expected; one answer meant to be right left out the regions its source covers, was completed, and passes. The two benchmark graders changed after that, and their examples were judged again, twice each: 34 of 34 as expected. The last change came from both readers at once: a source outside the plugin's file could excuse its own missing fields. A wrong answer of that kind passed once in two judgements before the change and fails now. It makes both graders stricter; the counts in the first table were read before it, the last table after it. The 3.6.7 graders reject all seven right short answers they were given. `check-graders.py` runs the set again.
 
 ## Reviewers
 
@@ -126,15 +185,21 @@ Taken, among others: a short verdict keeps legal, platform, rating and user-harm
 
 Tested and not taken: "any break-even it rests on" as a duty of the short answer (5/5 without it); "or verdict" in the ethics sentence (5/5 without it); intake kept for short legal questions (5/5 name the market of every rule).
 
-Not taken: a return event for every source (no row of the file has one); a list of skipped checks in a short answer (it brings the bookkeeping back); a softer "without them it is not written" (it would let a figure of unknown population through); in the last reading, the fields "once per edition or cut" in the shared sentence. Both readers fear there that two editions, or two outcomes of one study, melt into one definition. `benchmarks.md` already makes each edition its own source, and the benchmark grader, which fails a merged edition, met none in 30 answers; the two other skills open that file only for a sibling's request.
+On the second day Claude read the bounded sentence and the benchmark rows in three versions and GPT in two, and both read the last changes once more alone, with nothing to add. No blocker. The sentence drew one finding, that a limit on a number might be lost, and it was tested (Korean push hour, above). The rows drew about 40 notes, some of them twice, taken except these: "iOS only for China" stands on both Sensor Tower charts and "90th percentile" in Amplitude's post, the extracts had left them out; Adjust's rule on completed days belongs to a revenue metric, so the quotation was mended and not the denominator; Amplitude does state its regions and industries.
+
+Not taken on the first day: a return event for every source (no row of the file had one; it has now); a list of skipped checks in a short answer (it brings the bookkeeping back); a softer "without them it is not written" (it would let a figure of unknown population through); in the last reading, the fields "once per edition or cut" in the shared sentence. Both readers fear there that two editions, or two outcomes of one study, melt into one definition. `benchmarks.md` already makes each edition its own source, and the benchmark grader, which fails a merged edition, met none in 30 answers; the two other skills open that file only for a sibling's request.
 
 ## Not measured
 
 - Live sessions with questions back and forth: every run was one message, and nobody could answer an intake question.
-- Other efforts, except the benchmark case at xhigh; other models.
+- Other efforts, except the benchmark case at xhigh, whose count is from the first day and the old file; other models.
+- The strategy, integrate and moments cases on the corrected benchmark file.
+- The sources of the "Do not quote" entries that have no link; AppsFlyer's Japan figure was found only in another firm's summary, and the file says so.
 - The released text on the strategy, integrate and battle pass cases, and on three of the short ones beyond 3 runs each: those runs are 3.6.7 with the edit.
 - Whether the longer source note in "just the number" questions bothers users. The blind reader's 4–1 is five pairs.
 
 ## Cost
 
 420 answers and 914 readings of answers and texts, $207. Not in that sum: 110 readings for the preference, whose price was not recorded, and five readings by GPT, which are not billed by the run.
+
+The second day: 254 answers, 240 judgements and 4 readings by Claude, $93. Not in that sum: 60 preference readings, 53 judgements of examples and 3 readings by GPT.

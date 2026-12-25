@@ -11,7 +11,7 @@ Every source of a table in `rsd/references/benchmarks.md` was opened again for r
 - D1: P50 "around 22%"; P25 "declining from 13.42% to 12.45%"; P75 "just above 30%"; P90 "around 40%"; P99 "64-68%". D7: "just under 4%", "between 1.67% and 1.94%", "6-7%", "around 11-12%", P99 "regularly exceeded 25%, peaking above 28%". D30: "0.68-0.79%", "below 0.5%", "between 1.6% and 1.8%", "13-15%".
 - PDF p. 10, chart: D30 P90 near 4%, P95 near 6%. PDF p. 9, chart: D7 P95 near 15.5%.
 - PDF p. 15: "Day 1 retention shows clear regional differences under the refined methodology". Regional medians, D1 (p. 15): Africa 18.52, Asia 17.50, Europe 22.20, Middle East 21.90, North America 23.28, Central America 21.37, South America 20.09, Oceania 25.63; P99 for Africa 43.30, under the "exceed 45% in every region" of the text beside it. Asia D7 2.68 (p. 16), D30 0.53 against Oceania 1.39 (p. 17). The report does not say that the method explains the change of the median between editions; it says D1 "continued its downward trend from 2024".
-- PC: "presented at a global level". The page has D1 ~7%, D7 1.1–1.3%, D30 ~0.2–0.25%; the PDF (pp. 25–27) 9%, 1.7–1.8%, ~0.3%.
+- PC: 3,582 games, "at least four months of data in 2025", "a minimum of 100 Monthly Active Users", "presented at a global level"; median DAU/MAU 4–5%, playtime 32–33 minutes a day, sessions of ~18 minutes. The page has D1 ~7%, D7 1.1–1.3%, D30 ~0.2–0.25%; the PDF (pp. 25–27) 9%, 1.7–1.8%, ~0.3%.
 
 **GameAnalytics metric documentation** (https://docs.gameanalytics.com/events-metrics-and-filtering/metrics): "percent of users who installed on a specific day and then returned N days later"; "strict retention > a user is considered returning if they revisit on the exact specified day N"; "UTC definition of days".
 
@@ -27,12 +27,12 @@ Every source of a table in `rsd/references/benchmarks.md` was opened again for r
 - *Mobile app trends: 2025 edition* p. 30, "Gaming app retention rates 2023 - 2024 (Global)": "Day 1 retention for all games decreased from 28% to 27%, while day 7 held steady at 13%. Day 14 saw a minor dip from 9% to 8%, and day 30 remained unchanged at 5%. Hyper casual games remained consistent with day 1 at 27%, day 7 at 8%, day 14 at 5%, and day 30 at 2%". p. 10: "A mix of Adjust's top 5,000 apps and the total dataset of all apps tracked by Adjust".
 - *2026 edition* p. 21, "Gaming app retention rates 2024 - 2025 (Global)": "For all games, day 1 retention remained at 27%, day 7 at 13%, day 14 at 8%, and day 30 at 5%"; hyper casual 27%, 8%, 6%, 2%. p. 13: same dataset, January 2024 to January 2026.
 - Neither edition says average or median for retention, or whether organic installs are in it. Both report paid and organic installs elsewhere.
-- Help centre (https://help.adjust.com/en/article/how-cohorts-work): "D0 = 24 hours after install", "D1 = 48 hours after install", "A month is calculated as 30 days". Glossary (https://www.adjust.com/glossary/retention-rate/): "counting unique users that trigger at least one session in one day, then dividing this by total installs within a given cohort".
+- Help centre (https://help.adjust.com/en/article/how-cohorts-work): "D0 = 24 hours after install", "D1 = 48 hours after install", "A month is calculated as 30 days". The page's "ONLY users who have completed the entire 24 hours of day 2 are included" describes the metric "N days Ad Revenue Total in Cohort", not retention. Glossary (https://www.adjust.com/glossary/retention-rate/): "counting unique users that trigger at least one session in one day, then dividing this by total installs within a given cohort".
 
 **Sensor Tower**
 
 - *State of Mobile 2026* p. 34: "Top 25 Games by 2025 IAP Revenue per Product Model (by Downloads for Hypercasual)"; "iOS and Google Play combined. iOS only for China"; "The top casual games saw day 7 (D7) retention steadily decline from early 2022 through late 2025". D7 chart: casual just under 15%, mid-core just under 21% at the end of 2025. D1, D30 and D365 are tabs that the PDF does not draw. p. 6 calls downloads and revenue estimates; nothing on how retention is measured.
-- *H1 2026 Digital Gaming Market Index* p. 24: "Worldwide, iOS and Google Play, Jan 2026 Cohort". Chart: Royal Match about 61, 31.5, 18 and 7% (D1, D7, D30, D180); Whiteout Survival about 43 and 14%; MONOPOLY GO! about 22.5% and under 2%. Text: "Across models, Block Blast! posts the best D180 in the set, ahead of even Royal Match, and it also leads on D7"; p. 30 counts Block Blast! under hypercasual.
+- *H1 2026 Digital Gaming Market Index* p. 24: "Worldwide, iOS and Google Play, Jan 2026 Cohort"; "iOS and Google Play combined. iOS only for China. Top games by IAP revenue for every product model except for hypercasual, which includes top games by downloads". Chart: Royal Match about 61, 31.5, 18 and 7% (D1, D7, D30, D180); Whiteout Survival about 43 and 14%; MONOPOLY GO! about 22.5% and under 2%. Text: "Across models, Block Blast! posts the best D180 in the set, ahead of even Royal Match, and it also leads on D7"; p. 30 counts Block Blast! under hypercasual.
 
 **Adjust and Sensor Tower, Japan 2026** (Chinese edition, https://pdf.dfcfw.com/pdf/H3_AP202609261829930005_1.pdf)
 
@@ -64,17 +64,27 @@ Every source of a table in `rsd/references/benchmarks.md` was opened again for r
 |---|---|---|---|
 | Genre medians | "Jan–Dec 2024" | January 2024 cohorts | First column of a monthly table |
 | Genre medians | "Multiplayer worst" to D28 | RPG lowest at D28, Multiplayer at D1 and D7 | Same table |
+| Genre medians | "no public 2025-data genre medians exist" | GameAnalytics has none | The report speaks for itself only; Adjust's 2026 edition prints 2025 day-1 figures for some genres |
+| GameAnalytics 2026, PC | "4+ months live" | ≥4 months of 2025 data | Methodology; the summary on the page says "live" |
+| Health apps | "partly the domain, not the design" | common in the domain; design not isolated | No study tests it |
+| QuestMobile | 23 sessions | 23 uses (使用次数) | Same source |
 | Genre medians, Arcade, Casual, Multiplayer | empty cells | filled | Printed in the source |
 | GameAnalytics 2026, P90 at D30 | empty | ~4%, chart | Drawn on p. 10 |
+| GameAnalytics 2026, P99 at D7 | 25–28% | regularly >25%, peak >28% | "regularly exceeded 25%, peaking above 28%" |
 | GameAnalytics 2026, P25 at D1 | 12.45% | 13.42% falling to 12.45% | The start of the year was left out |
 | GameAnalytics 2025, D1 median | "near 17%" | ~18.6% to ~17.5%, chart | p. 6 |
 | Move between the editions | "The report attributes [it] to the refined methodology" | It does not | p. 15 |
 | Adjust, all rows | "marketing-attributed installs" | apps tracked by Adjust; organic share not stated | Not in the source |
 | Adjust, all rows | "averages, not medians" | not stated | Not in the source |
-| Adjust, all verticals | "2024 data" | year not stated | Not in the source |
+| Adjust, all verticals | "2024 data" | year and choice of apps not stated | Not in the source |
+| Gaps of ~7× and ~25× between sources | "from population alone" | "across different samples and conventions" | No source isolates the cause |
+| "Do not quote", Appcues and BusinessOfApps | replaced by a month-3 median and by rows without a D1 | D30 from Pushwoosh, D1 by platform from Adjust | The stand-in was another metric |
 | Adjust, quotation "Benchmarking against averages is somewhat misleading" | "Adjust's own framing" | removed | It is a remark by the author of the newsletter GameDev Reports, 2026-04-15 |
 | Adjust 2026 edition | "no retention triple" | prints 27 / 13 / 8 / 5 for 2025 | p. 21 |
 | Sensor Tower, top 25 casual | 14.9% and the decline "come from two different reports and must not be merged" | same chart | p. 34 |
+| Sensor Tower, chart values | 14.9 and 20.9%; Royal Match 60.9 / 31.5 / 17.8 / 6.8, Whiteout Survival 42.7 / 14.1, MONOPOLY GO! 22.6 / 1.76 | rounded to what the drawing shows | No labels are printed; the decimals could not be read there |
+| Sensor Tower, 14.9% as "roughly the 95th percentile" | stated | no percentile | The source gives no convention |
+| Sensor Tower, single titles | "install cohort" | cohort | The denominator is not stated |
 | Sensor Tower, D1, D30, D365 of the top 25 | stated | kept, marked [unverified] | Not drawn in the PDF |
 | Japan games | "H1 2026 (Jan–May)", "H1 2025" | Q1 2026, Q1 2025 | p. 18 |
 | Japan comics | 23% / — / 7%, "2025" | 19% / 11% / 6%, Q1 2026 | 2025 edition replaced by the 2026 one |
@@ -83,6 +93,8 @@ Every source of a table in `rsd/references/benchmarks.md` was opened again for r
 | Amplitude | "17 industries", travel "highest" median | removed | Found only in summaries by others |
 | JAMA Psychiatry | attrition set against app abandonment; "lower with reminders, human contact and no gamification" | attrition is not completing the assessment; only human contact significant | Table 3 |
 | Onboarding effects | "single-digit to low-teens relative" | removed | No source, and against the 29% beside it |
+| `metric-definitions.md`, Adjust's "ONLY users who have completed the entire 24 hours" | stood for retention | named as a rule of its "in cohort" revenue metrics | Help centre |
+| `korea-market.md`, 50/30/10 | "~2× higher for that reason alone" | not comparable | No source isolates the cause |
 | 40/20/10, D30 | "between P75 and P99" | between P95 and P99 | p. 10 |
 
 Not opened again: the entries under "Do not quote" without a link (AppsFlyer 2022, Mixpanel, Sequoia, BusinessOfApps, "7 friends"), and AppsFlyer's Japan figure, which was found only in a summary by Mistplay and says so now.
