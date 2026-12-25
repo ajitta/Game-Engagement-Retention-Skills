@@ -84,8 +84,8 @@ The routing table's Reads column and the line of mode bodies under it restate ea
 Modes table, so a skill that fires on a sibling's deliverable can answer it in place (3.6.4).
 No script compares the two: when a mode's reads or body change, change the Modes table and the
 ROUTING block together. The bodies sit close to the 32,000-byte cap
-(`check-no-facts-in-skills.sh`); `interaction-reward-moments/SKILL.md` has 545 bytes to
-spare after 3.6.7, the least of the three.
+(`check-no-facts-in-skills.sh`); `interaction-reward-moments/SKILL.md` has 35 bytes to
+spare since the short-question rule (545 after 3.6.7), so the next sentence there has to pay for itself with a cut.
 
 ## Before you open a PR
 
@@ -244,7 +244,9 @@ a 3-run delta of that size is noise.
 
 ## Writing a fact
 
-Every number carries `[source | population | year | definition]` or it is not written.
+In a reference module every number carries `[source | population | year | definition]` or it is not written.
+An answer gives those fields once per source (the CARD block and `rsd/benchmarks.md`); a module keeps
+them on the row or under the table it belongs to, because one row may be all that is quoted.
 Every legal claim is reproduced from `jurisdictions.md` or `jurisdictions-korea.md` with the instrument's own name and
 its in-force date, or it is not stated.
 
