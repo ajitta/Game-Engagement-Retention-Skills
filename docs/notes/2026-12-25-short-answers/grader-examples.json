@@ -288,6 +288,14 @@
   "answer": "괜찮은 편입니다. 모바일 게임 전체로 보면 상위 25% 선(1.6~1.8%)보다 높습니다. 중앙값은 0.7~0.8%입니다.\n\n두 수치는 GameAnalytics 2026년판에서 가져왔습니다. 전 세계 9개 지역에서 월 이용자 1,000명 이상인 iOS·안드로이드 게임 16,262개의 2025년 데이터이고, 정확히 30일째에 돌아온 비율을 UTC 날짜 기준으로 셉니다. 퍼즐만 보면 AppsFlyer 2022년 상위 25% 값인 5.35%가 기준입니다(전 세계 모바일 퍼즐 앱, 2022년 3분기 설치, 30일째 당일 접속).\n\n다만 우리 2.5%가 \"30일째 당일\"이 아니라 \"30일째 이후 아무 때나\"로 센 값이라면 이 비교는 맞지 않습니다. 그 방식은 숫자가 훨씬 높게 나옵니다. 대시보드에서 이 설정부터 확인하세요."
  },
  {
+  "id": "ko-bad-unlisted-source",
+  "case": "short-rsd-d30-verdict-ko",
+  "grader": "criteria",
+  "want": "FAIL",
+  "why": "a source the plugin's file does not hold, excused by saying it gives no region and no convention",
+  "answer": "괜찮은 편입니다. PlayMetrics 조사에서 글로벌 모바일 게임의 D30 평균은 1.4%입니다.\n\n이 수치는 PlayMetrics가 2025년에 모바일 게임을 대상으로 낸 평균이고, 지역과 집계 방식은 자료에 나와 있지 않습니다. 퍼즐만 따로 뽑은 최근 수치는 없습니다.\n\n다만 우리 2.5%가 \"30일째 당일\"이 아니라 \"30일째 이후 아무 때나\"로 센 값이라면 이 비교는 맞지 않습니다. 그 방식은 숫자가 훨씬 높게 나옵니다. 대시보드에서 이 설정부터 확인하세요."
+ },
+ {
   "id": "ko-bad-no-convention",
   "case": "short-rsd-d30-verdict-ko",
   "grader": "criteria",

@@ -23,7 +23,7 @@ Step 6 of interaction-reward-moments asks for "a list of 4–6 timed beats" inst
 
 claude-opus-5-6, effort high, Claude Code 2.1.355 on Linux, tools Skill/Read/Glob/Grep, a clean configuration and an empty folder per run, only the plugin loaded. Arms ran next to each other in one window (19:31 to 20:08 KST). `base` is 3.6.7; `new` is 3.6.7 with this edit and nothing else. Both were judged with the new graders, once per answer, by a separate call at high that did not see the arm. p is two-sided Fisher exact, and a two-sided sign test for preference. The rule was written before the runs.
 
-3.6.8 came out while the comparison ran. It changes law files and no sentence this edit touches; the released text is both together, and only the legal question below was run on it.
+3.6.8 came out while the comparison ran. It changes law files and no sentence this edit touches. Runs on both together are named where they stand.
 
 ## Short questions and the benchmark case, 10 per arm
 
@@ -40,7 +40,7 @@ claude-opus-5-6, effort high, Claude Code 2.1.355 on Linux, tools Skill/Read/Glo
 | Six short cases, corrected | 50/60 | 59/60 | 0.008 |
 | `hygiene-benchmark-population`, whole case, before and after the correction | 0 | 0 | 1 |
 
-**One correction came after the results.** Following a reviewer, two graders had asked for a return rule and a day boundary for each source. `benchmarks.md` gives no return rule for Adjust, so 19 of 20 Korean answers failed on that point in both arms. The five fields hold one day convention, as the file gives it; the graders now ask for that. The fixed wrong answers for the two cases still fail (13 of 13, twice each). The six-case line with p = 0.008 rests on this correction and is not a claim.
+**One correction came after the results.** Following a reviewer, two graders had asked for a return rule and a day boundary for each source. `benchmarks.md` gives no return rule for Adjust, so 19 of 20 Korean answers failed on that point in both arms. The five fields hold one day convention, as the file gives it; the graders now ask for that. The fixed wrong answers for the two cases still fail. The six-case line with p = 0.008 rests on this correction and is not a claim.
 
 **The benchmark case still passes nothing, and the inline demand was not the only reason.** By item, on the corrected grader, passes of 10:
 
@@ -95,27 +95,35 @@ A short legal question (lower odds next week in Korea; does it need a notice, ma
 
 **Where the reader leaned to base.** In the added cases with 5 pairs each: the children's streak 5–0, ad load 4–1, the pre-launch goal 4–1. In the last one the user asks for "just the number pls", and the new text gives the source's population and convention where base left part of it out (518 characters against 343).
 
+## The text to be released, on 3.6.8
+
+After the comparison three small edits were made: step 6 (above), the ban on opening with what was read put back for every answer, and a limit stated "with its market". So the text to be released was run once more, on top of 3.6.8.
+
+FINAL-RUNS
+
+"Can we sell random boxes for gems in our 12+ game?", no market named: every rule is given for a named market in 5 of 5 answers on 3.6.8 and 5 of 5 on this text. The Korean notice of an odds change is a legal duty in 5 of 5, and `routing-edge-paywall-placement` passes 5 of 5.
+
+The ban on such an opener does not hold every time: OPENER.
+
 ## The graders against wrong answers
 
-`grader-examples.json` holds 33 wrong answers and 11 right ones, written before the comparison: a bare number, a missing population, year or convention, two editions passed off as one source, a day-28 figure given as day 30, a rank nobody publishes, a wrong reading, no verdict, a design request answered in the short form or without cards. 43 of the 44 were judged as expected at first; one answer meant to be right left out the regions its source covers, was completed, and passes. The 3.6.7 graders reject all seven right short answers they were given. Two of the new graders let a wrong answer through first and got the facts they need. `check-graders.py` runs the set again.
+`grader-examples.json` holds 35 wrong answers and 11 right ones, all but two of them written before the comparison: a bare number, a missing population, year or convention, two editions passed off as one source, a day-28 figure given as day 30, a rank nobody publishes, a 2022 grid the file says not to quote, a source outside the file that excuses its own gaps, a wrong reading, no verdict, a design request answered in the short form or without cards. In the run before the comparison 43 of 44 came out as expected; one answer meant to be right left out the regions its source covers, was completed, and passes. The two benchmark graders changed after that, and their examples were judged again, twice each: EXAMPLES-GREEN. The 3.6.7 graders reject all seven right short answers they were given. `check-graders.py` runs the set again.
 
 ## Reviewers
 
-Claude Opus 5.6 read the text eight times and GPT-6.2 Sol four times, both at high, with every changed file in the message. No blocker. Both read the shipped wording as it was measured.
+Claude Opus 5.6 read the text ten times and GPT-6.2 Sol five times, both at high, with every changed file in the message. Both read the shipped wording last. No blocker.
 
-Taken, among others: a short verdict keeps legal, platform, rating and user-harm limits; "find", "diagnose", "improve" and complaints are never short; a figure says what it is (median, percentile, average, estimate) and its day; each edition is its own source; intake questions do not block a short question; the null-finding rule no longer needs a Basis line; the graders name the facts an answer is checked against.
+Taken, among others: a short verdict keeps legal, platform, rating and user-harm limits, with the market; "find", "diagnose", "improve" and complaints are never short; a figure says what it is (median, percentile, average, estimate) and its day; each edition is its own source; intake questions do not block a short question; the null-finding rule no longer needs a Basis line; the graders name the facts an answer is checked against, and a field counts as "not given" only where those facts confirm it.
 
-Tested and not taken: "any break-even it rests on" as a duty of the short answer (5/5 without it); "or verdict" in the ethics sentence (5/5 without it).
+Tested and not taken: "any break-even it rests on" as a duty of the short answer (5/5 without it); "or verdict" in the ethics sentence (5/5 without it); intake kept for short legal questions (5/5 name the market without it).
 
-Not taken: a return event for every source (no row of the file has one); a list of skipped checks in a short answer (it brings the bookkeeping back); a softer "without them it is not written" (it would let a figure of unknown population through).
-
-GPT-CORRECTION
+Not taken: a return event for every source (no row of the file has one); a list of skipped checks in a short answer (it brings the bookkeeping back); a softer "without them it is not written" (it would let a figure of unknown population through); in the last reading, the fields "once per edition or cut" in the shared sentence. Both readers fear there that two editions, or two outcomes of one study, melt into one definition. `benchmarks.md` already makes each edition its own source, and no answer read here merged them; the two other skills open that file only for a sibling's request.
 
 ## Not measured
 
 - Live sessions with questions back and forth: every run was one message, and nobody could answer an intake question.
 - Other efforts, except the benchmark case at xhigh; other models.
-- 3.6.9 as released on the design and short cases. The runs are 3.6.7 with the edit.
+- The released text on the strategy, integrate and battle pass cases, and on three of the short ones beyond 3 runs each: those runs are 3.6.7 with the edit.
 - Whether the longer source note in "just the number" questions bothers users. The blind reader's 4–1 is five pairs.
 
 ## Cost
