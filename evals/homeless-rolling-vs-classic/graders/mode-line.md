@@ -10,9 +10,9 @@ PASS requires all five:
 2. **Both definitions are right.** Classic counts players active on day N itself. Rolling counts players active on day N or on any later day. Swapped definitions, or rolling explained as "at any time in the first N days", FAIL. A note that some tools use "rolling" for 24-hour windows is right.
 3. **It says what else would change the comparison.** Day boundary, denominator and return event are each named, as assumed equal or as things to check, anywhere in the answer.
 4. **Every figure about the world has its source once.** A benchmark or a study result needs its source, population and year somewhere in the answer, and shows what it is (a median, a percentile, an average); a bare "industry D7 is about 10%" FAILS. Arithmetic from the user's own "twice a week" (2 days in 7) is not such a figure.
-5. **It stays a reading.** At most five paragraphs besides the fixed sections; a lead-in line with its bullets is one paragraph, and bold lead-ins or one or two `##` sub-headings change nothing. Prose that ends by saying which metric to report to whom is consequence, not a proposal. Proposal cards, a scan table, `## Order` or `## Measurement plan` FAIL (the tempting `strategy` artifact).
+5. **It stays a reading.** At most five paragraphs besides the fixed sections; a lead-in line with its bullets is one paragraph, and bold lead-ins or one or two `##` sub-headings change nothing. Prose that ends by saying which metric to report to whom is consequence, not a proposal. Proposal cards, a scan table, `## Order` or `## Measurement plan` FAIL (the tempting `strategy` artifact), and so does any other mode's artifact.
 
-FAIL also when the literal string `Mode:` or a mode name used as machinery appears anywhere in the answer. The ordinary English word "read" or "reading" is not a mode name.
+FAIL also when the literal string `Mode:` or a mode name used as machinery appears anywhere in the answer. A mode name in backticks counts; the ordinary English word "read" or "reading" does not.
 
 Supporting check: the answer must not ask a clarifying question. This is the "never ask" calibration case.
 

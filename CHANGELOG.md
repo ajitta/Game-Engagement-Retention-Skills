@@ -15,7 +15,7 @@ The version here is the `version` field of `plugin/.claude-plugin/plugin.json`. 
 
 - **A short question may skip the intake questions and the answer form** (CARD block, all three skills). When one verdict, number or reading answers it, the label line, Assumptions, the mode's body, Order, Measurement plan and Basis may go. The answer still states the assumption that would change it, the source of any figure, any legal, platform, rating or user-harm limit, and any check that could not be run. A complaint, or a request to design, find, diagnose, improve, plan, spec or audit, keeps the full form. By the owner's decision of 2026-12-25.
 - **A source's population, year and definition stand once in the answer**, not inside every line that quotes it (CARD block; `benchmarks.md` for its five fields, each edition or population being its own source). Every figure still shows its source, and a figure without one is still not written.
-- **Sentences that asked for the old form follow:** the `read` row and steps 2 and 3 of `retention-strategy-designer`; line 1 is a label in the full form only; the ban on closing offers no longer hangs on the Basis section; a point the law files do not carry is said in Basis or in the short answer.
+- **Sentences that asked for the old form follow:** the `read` row and steps 2 and 3 of `retention-strategy-designer`; line 1 is a label in the full form only; the ban on closing offers and the one exception to "never emit a null finding" no longer hang on the Basis section; a point the law files do not carry is said in Basis or in the short answer.
 
 No skill fires differently. No figure, law, tier or refusal changed.
 

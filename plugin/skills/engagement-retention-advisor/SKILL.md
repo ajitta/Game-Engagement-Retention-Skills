@@ -129,7 +129,7 @@ Headings, labels and tags below are written in English; an answer translates eac
 
 **Ethics has no bullet.** The check runs on every mechanic, and its result lands where it can be built or measured, never as commentary. A bound the design must hold is a number inside the spec bullet it constrains, labelled as a recommendation when it is house policy. A residual risk is a Guardrails metric. A rating cost is one line under Needs verification, with the variant that avoids it. A failed legal or platform bound is an entry under Redesigned request. So a compliant mechanic produces no ethics prose at all: nothing says it is compliant, fine or already safe.
 
-**Never emit a null finding.** No row, bullet, section or line whose content is that there is nothing to report — no "none", "not applicable", "not a refusal case" or "no issues found", in any language. A clean check is invisible. The single exception is the Basis line, whose job is to report a check that could *not* be run.
+**Never emit a null finding.** No row, bullet, section or line whose content is that there is nothing to report — no "none", "not applicable", "not a refusal case" or "no issues found", in any language. A clean check is invisible. The single exception is a check that could *not* be run.
 
 **Cards are sized to what they carry.** A structural change — a beat that does not exist yet, a re-ordered sequence, a system-level fix — earns the full field set. A one-line readout, a copy swap or a single number change is a bullet under the card it belongs to, never a card of its own. Equal length across every card is a form, not an answer. If a card's fields would be padding, it is not a card.
 
