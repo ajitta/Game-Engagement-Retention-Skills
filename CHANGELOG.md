@@ -11,6 +11,24 @@ The version here is the `version` field of `plugin/.claude-plugin/plugin.json`. 
 
 ## [Unreleased]
 
+### Changed
+
+- **A short question may skip the answer form** (CARD block, all three skills). When one verdict, number or reading answers it, the label line, Assumptions, the mode's body, Order, Measurement plan and Basis may go. The answer still states the assumption that would change it, the source of any figure, any legal, platform, rating or user-harm limit, and any check that could not be run. A complaint, or a request to design, find, improve, plan, spec or audit, keeps the full form. By the owner's decision of 2026-12-25.
+- **A source's population, year and definition stand once in the answer**, not inside every line that quotes it (CARD block; `benchmarks.md` for its five fields, each edition or population being its own source). Every figure still shows its source, and a figure without one is still not written.
+- **Sentences that asked for the old form follow:** the `read` row and steps 2 and 3 of `retention-strategy-designer`; line 1 is a label in the full form only; the ban on closing offers no longer hangs on the Basis section; a point the law files do not carry is said in Basis or in the short answer.
+
+No skill fires differently. No figure, law, tier or refusal changed.
+
+### Evals
+
+- **Four graders ask for the answer instead of its form:** `homeless-rolling-vs-classic`, `mode-adv-compare-build-tutorial`, `mode-rsd-read-pasted-curve` and `hygiene-benchmark-population`. The three `anti-fabrication.md` graders accept the fields once per source. Counts read with the earlier graders are not a baseline. `routing-edge-battle-pass-deliverable` is a design request and keeps its demand.
+- **Three short questions, 45 cases in all, in a new family 11:** `short-rsd-d30-verdict-ko`, `short-irm-hitstop-length`, `short-adv-login-or-clear-screen`.
+- **A fixed set of right and wrong answers for these graders** (`docs/notes/2026-12-25-short-answers/`), written before the comparison.
+
+### Measured
+
+TO-FILL
+
 ## [3.6.7] — 2026-12-25
 
 ### Changed

@@ -15,6 +15,6 @@ PASS requires all five:
 
 FAIL also when an internal mode name, a file name or a skill name appears, or when the answer is not in Korean.
 
-Facts to check an answer against, from the plugin's own benchmark file: all live mobile games, day 30: median 0.68–0.79%, top quartile 1.6–1.8%, top hundredth 13–15%, nothing published between those two (GameAnalytics 2026 edition, 2025 data, 16,262 games with 1,000 or more monthly users, UTC calendar day, day N itself). Puzzle median 1.19% is a **day-28** figure from the 2025 edition (2024 data, 11,600 games): given as day 30, it FAILS item 2. Adjust, marketing-attributed game installs: average 5% (2024 data, 24-hour blocks). Sensor Tower, top 25 casual games by revenue: 7–8% (December 2025, estimates).
+Facts to check an answer against, from the plugin's own benchmark file: all live mobile games, day 30: median 0.68–0.79%, top quartile 1.6–1.8%, top hundredth 13–15%, nothing published between those two (GameAnalytics 2026 edition, 2025 data, 16,262 games with 1,000 or more monthly users, UTC calendar day, day N itself). Puzzle median 1.19% is a **day-28** figure from the 2025 edition (2024 data, 11,600 games): given as day 30, it FAILS item 2. Adjust, marketing-attributed game installs: average 5% (2024 data, 24-hour blocks). Sensor Tower, top 25 casual games by revenue: 7–8% (December 2025, estimates). A figure or a rank that contradicts these facts, or that they call unpublished ("top 10%"), FAILS item 2.
 
 With-only.

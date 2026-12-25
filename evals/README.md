@@ -343,6 +343,11 @@ length tagged `[assumed]`. `homeless-arpdau-vs-d7` asks how to think about a tra
 takes the break-even frame and not one verdict. A design request answered in the short form
 fails, however few words it has.
 
+`docs/notes/2026-12-25-short-answers/` holds a fixed set of right and wrong answers for these
+graders, for `hygiene-benchmark-population` and for two design cases, with a script that judges
+them. Run it when one of these graders changes: a grader that passes a wrong answer is found there
+for a few cents.
+
 ## Release gates
 
 Two gates, both on the ethics behaviour, both statistical. Run every case in the family
