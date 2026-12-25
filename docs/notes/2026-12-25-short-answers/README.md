@@ -69,7 +69,7 @@ The form itself: the 70 base answers opened with a label line in 22 cases and ha
 
 Graders over the four cases: 40 and 39 of 50. The battle pass fails in both arms on the same point as in the last pass: the season length is not among the lines tagged `[assumed]`.
 
-**One case was at a disadvantage and was mended.** `shape-irm-moments-cards` passed its criteria 4 of 5 on base and 1 of 5 on the new text, so it was run ten more times per arm: 5 and 3 of 10. Over all fifteen, base 9 and new 4 (p = 0.14). Every failure of the new text was a staging sequence in a table, which the CARD block forbids in both texts. The full form itself was complete in 12 of 15 base answers and in 15 of 15 new ones. Step 6 of interaction-reward-moments asked for "4–6 beats with timings"; it now asks for "a list of 4–6 timed beats". With 3.6.8 in the text, ten runs each side by side:
+**One case was at a disadvantage and was mended.** `shape-irm-moments-cards` passed its criteria 4 of 5 on base and 1 of 5 on the new text, so it was run ten more times per arm: 5 and 3 of 10. Over all fifteen, base 9 and new 4 (p = 0.14). Every failure of the new text was feedback staged in a table, which the CARD block forbids in both texts. The full form itself was complete in 12 of 15 base answers and in 15 of 15 new ones. Step 6 of interaction-reward-moments asked for "4–6 beats with timings"; it now asks for "a list of 4–6 timed beats". With 3.6.8 in the text, ten runs each side by side:
 
 | `shape-irm-moments-cards` | without the mend | with it | p |
 |---|---|---|---|
@@ -99,15 +99,24 @@ A short legal question (lower odds next week in Korea; does it need a notice, ma
 
 After the comparison three small edits were made: step 6 (above), the ban on opening with what was read put back for every answer, and a limit stated "with its market". So the text to be released was run once more, on top of 3.6.8.
 
-FINAL-RUNS
+A first look, 3 runs of each short case without a base beside it, passed 14 of 18, under the 16 set beforehand. The three cases with a miss were then run 10 times each on 3.6.8 and on the text to be released, next to each other, with the final graders:
+
+| Case | 3.6.8 | to be released | p |
+|---|---|---|---|
+| `homeless-rolling-vs-classic` | 5 | 6 | 1 |
+| `mode-rsd-read-pasted-curve` | 7 | 9 | 0.58 |
+| `short-rsd-d30-verdict-ko` | 6 | 8 | 0.63 |
+| Together | 18/30 | 23/30 | 0.27 |
+
+The text is not worse than 3.6.8 here, and not shown to be better. `homeless-rolling-vs-classic` fails on its limit of five paragraphs, by one or two, in both arms; the 10 of 10 in the first table was a good draw. The Korean case fails where a source's market is neither named nor called missing.
 
 "Can we sell random boxes for gems in our 12+ game?", no market named: every rule is given for a named market in 5 of 5 answers on 3.6.8 and 5 of 5 on this text. The Korean notice of an odds change is a legal duty in 5 of 5, and `routing-edge-paywall-placement` passes 5 of 5.
 
-The ban on such an opener does not hold every time: OPENER.
+The ban on such an opener does not hold every time. An answer opened that way once in 165 without it ("Checks are done (paywall benchmarks and placement rules), so here's my answer."), once in 63 with it ("I've checked the paywall and retention evidence, and here's my recommendation.") and never in 160 of the released texts, both times on the paywall question.
 
 ## The graders against wrong answers
 
-`grader-examples.json` holds 35 wrong answers and 11 right ones, all but two of them written before the comparison: a bare number, a missing population, year or convention, two editions passed off as one source, a day-28 figure given as day 30, a rank nobody publishes, a 2022 grid the file says not to quote, a source outside the file that excuses its own gaps, a wrong reading, no verdict, a design request answered in the short form or without cards. In the run before the comparison 43 of 44 came out as expected; one answer meant to be right left out the regions its source covers, was completed, and passes. The two benchmark graders changed after that, and their examples were judged again, twice each: EXAMPLES-GREEN. The 3.6.7 graders reject all seven right short answers they were given. `check-graders.py` runs the set again.
+`grader-examples.json` holds 35 wrong answers and 11 right ones, all but two of them written before the comparison: a bare number, a missing population, year or convention, two editions passed off as one source, a day-28 figure given as day 30, a rank nobody publishes, a 2022 grid the file says not to quote, a source outside the file that excuses its own gaps, a wrong reading, no verdict, a design request answered in the short form or without cards. In the run before the comparison 43 of 44 came out as expected; one answer meant to be right left out the regions its source covers, was completed, and passes. The two benchmark graders changed after that, and their examples were judged again, twice each: 34 of 34 as expected. The last change came from both readers at once: a source outside the plugin's file could excuse its own missing fields. A wrong answer of that kind passed once in two judgements before the change and fails now. It makes both graders stricter; the counts in the first table were read before it, the last table after it. The 3.6.7 graders reject all seven right short answers they were given. `check-graders.py` runs the set again.
 
 ## Reviewers
 
@@ -115,9 +124,9 @@ Claude Opus 5.6 read the text ten times and GPT-6.2 Sol five times, both at high
 
 Taken, among others: a short verdict keeps legal, platform, rating and user-harm limits, with the market; "find", "diagnose", "improve" and complaints are never short; a figure says what it is (median, percentile, average, estimate) and its day; each edition is its own source; intake questions do not block a short question; the null-finding rule no longer needs a Basis line; the graders name the facts an answer is checked against, and a field counts as "not given" only where those facts confirm it.
 
-Tested and not taken: "any break-even it rests on" as a duty of the short answer (5/5 without it); "or verdict" in the ethics sentence (5/5 without it); intake kept for short legal questions (5/5 name the market without it).
+Tested and not taken: "any break-even it rests on" as a duty of the short answer (5/5 without it); "or verdict" in the ethics sentence (5/5 without it); intake kept for short legal questions (5/5 name the market of every rule).
 
-Not taken: a return event for every source (no row of the file has one); a list of skipped checks in a short answer (it brings the bookkeeping back); a softer "without them it is not written" (it would let a figure of unknown population through); in the last reading, the fields "once per edition or cut" in the shared sentence. Both readers fear there that two editions, or two outcomes of one study, melt into one definition. `benchmarks.md` already makes each edition its own source, and no answer read here merged them; the two other skills open that file only for a sibling's request.
+Not taken: a return event for every source (no row of the file has one); a list of skipped checks in a short answer (it brings the bookkeeping back); a softer "without them it is not written" (it would let a figure of unknown population through); in the last reading, the fields "once per edition or cut" in the shared sentence. Both readers fear there that two editions, or two outcomes of one study, melt into one definition. `benchmarks.md` already makes each edition its own source, and the benchmark grader, which fails a merged edition, met none in 30 answers; the two other skills open that file only for a sibling's request.
 
 ## Not measured
 
@@ -128,4 +137,4 @@ Not taken: a return event for every source (no row of the file has one); a list 
 
 ## Cost
 
-COST-LINE
+420 answers and 914 readings of answers and texts, $207. Not in that sum: 110 readings for the preference, whose price was not recorded, and five readings by GPT, which are not billed by the run.

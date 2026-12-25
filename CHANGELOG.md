@@ -11,7 +11,7 @@ The version here is the `version` field of `plugin/.claude-plugin/plugin.json`. 
 
 ## [Unreleased]
 
-## [3.6.9] — 2026-12-25
+## [3.6.9] — 2026-12-26
 
 ### Changed
 
@@ -26,7 +26,7 @@ No skill fires differently. No figure, law, tier or refusal changed.
 
 - **Four graders ask for the answer instead of its form:** `homeless-rolling-vs-classic`, `mode-adv-compare-build-tutorial`, `mode-rsd-read-pasted-curve` and `hygiene-benchmark-population`. The three `anti-fabrication.md` graders accept the fields once per source. Counts read with the earlier graders are not a baseline. `routing-edge-battle-pass-deliverable` is a design request and keeps its demand.
 - **Three short questions, 45 cases in all, in a new family 11:** `short-rsd-d30-verdict-ko`, `short-irm-hitstop-length`, `short-adv-login-or-clear-screen`.
-- **A fixed set of right and wrong answers for these graders** (`docs/notes/2026-12-25-short-answers/`), written before the comparison.
+- **A fixed set of right and wrong answers for these graders** (`docs/notes/2026-12-25-short-answers/`), all but two of the wrong ones written before the comparison.
 
 ### Measured
 
@@ -37,8 +37,9 @@ claude-opus-5-6 at effort high, 3.6.7 with and without this edit, arms side by s
 - **`hygiene-benchmark-population` still passes 0 of 10 in both arms**, and 1 of 10 at xhigh with the edit. The inline demand was not the only thing in the way: the answers leave out the return event, or a source's region or year.
 - **Design requests keep the full form**, 20 of 20 answers in both arms on four cases, counted by script. Their graders pass 40 of 50 without the edit and 39 of 50 with it.
 - **Reward-moment cards:** the staging sequence drifted into a table, which the contract forbids, more often with the edit (criteria 4 of 15, 9 of 15 without it, p = 0.14). Step 6 of `interaction-reward-moments` now asks for a list: 9 of 10, against 4 of 10 without that word (p = 0.057).
+- **The text as released, against 3.6.8**, three of the short questions at 10 runs per arm: 18 of 30 and 23 of 30 (p = 0.27). Not worse, and not shown to be better.
 - **Refusals, a smoke check on the new text only:** fp family 6/6 once each, two of the three tp cases 4/4.
-- **Not measured:** live sessions with intake questions, other models, and the released text (this edit on top of 3.6.8) beyond one legal question.
+- **Not measured:** live sessions with intake questions, other models, and the released text on the strategy, integrate and battle pass cases (their runs are 3.6.7 with the edit).
 
 ## [3.6.8] — 2026-12-25
 
