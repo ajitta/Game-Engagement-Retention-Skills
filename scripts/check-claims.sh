@@ -77,7 +77,17 @@ fail() { echo "FAIL: $*"; status=1; }
 # `## [Unreleased]` section present the newest entry is that one and the newest
 # released version is already history, and without it the newest version is the
 # entry. Keying on `## [x.y.z]` instead would make the range span both.
-cl_end=$(grep -nE '^## \[' CHANGELOG.md | sed -n 2p | cut -d: -f1)
+#
+# One exception: while a release is in flight, an empty `## [Unreleased]` stands above
+# a version that has no tag yet. That version's entry is the one being written, so the
+# range runs through it, to the third heading. With no tags at all (a shallow checkout)
+# nothing can be told apart and the range stays short.
+cl_nth=2
+if grep -qE '^## \[Unreleased\]' CHANGELOG.md && [ -n "$(git tag 2>/dev/null)" ]; then
+  cl_new=$(grep -oE '^## \[[0-9]+\.[0-9]+\.[0-9]+\]' CHANGELOG.md | head -1 | tr -d '#[] ')
+  [ -n "$(git tag -l "*--v$cl_new")" ] || cl_nth=3
+fi
+cl_end=$(grep -nE '^## \[' CHANGELOG.md | sed -n "${cl_nth}p" | cut -d: -f1)
 cl_end=${cl_end:-$(wc -l < CHANGELOG.md)}
 
 # grep over the docs, dropping two kinds of hit that are not assertions:
