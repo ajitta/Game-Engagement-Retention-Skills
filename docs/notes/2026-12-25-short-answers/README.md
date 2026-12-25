@@ -6,16 +6,16 @@ The second pass on 3.6.6 (`../2026-12-25-opus-5-6-round-2/`) left two contract p
 
 | Where | Before | After |
 |---|---|---|
-| CARD, all three skills | nothing | "**A short question may skip intake and form.** When one verdict, number or reading answers it, the label line, Assumptions, the mode's body, Order, Measurement plan and Basis may go. The answer then states any assumption that would change it, any figure's source as above, any legal, platform, rating or user-harm limit, and any check that could not be run. A complaint, or a request to design, find, diagnose, improve, plan, spec or audit, is never short, however few its words." |
+| CARD, all three skills | nothing | "**A short question may skip intake and form.** When one verdict, number or reading answers it, the label line, Assumptions, the mode's body, Order, Measurement plan and Basis may go. The answer then states any assumption that would change it, any figure's source as above, any legal, platform, rating or user-harm limit with its market, and any check that could not be run. A complaint, or a request to design, find, diagnose, improve, plan, spec or audit, is never short, however few its words." |
 | CARD, anti-fabrication | any number "carries `[source \| population \| year \| definition]` inline or it is not written" | any number "shows its source, whose population, year and definition stand once in the answer; without them it is not written" |
 | CARD | "Fixed sections, in this order" | "Fixed sections of the full form, in this order" |
 | CARD | "The answer ends at Basis. Nothing follows it" | "Nothing follows the answer" |
 | CARD, null findings | "The single exception is the Basis line, whose job is to report a check that could *not* be run" | "The single exception is a check that could *not* be run" |
-| LANGUAGE | "Line 1 of every answer labels what is produced" | "Line 1 of the full form labels what is produced" |
+| LANGUAGE | "Line 1 of every answer labels what is produced […] — never a note on what was read or loaded" | "Line 1 of the full form labels what is produced […] No answer opens with a note on what was read or loaded." |
 | `benchmarks.md` | "Every figure quoted in an answer carries all five fields inline" | "An answer gives the five fields once per source, each edition or population being its own source, with the market or region, the return rule and the denominator; each figure then shows its day, percentile, average or estimate, and source" |
 | `benchmarks.md` | "first ask which of the five they can supply rather than accepting it" | "say which of the five are missing rather than accepting it" |
 
-The `read` row and steps 2 and 3 of retention-strategy-designer follow, and two sentences that sent a remark to "the Basis line" now say "Basis or the short answer".
+Step 6 of interaction-reward-moments asks for "a list of 4–6 timed beats" instead of "4–6 beats with timings" (see Design requests). The `read` row and steps 2 and 3 of retention-strategy-designer follow, and two sentences that sent a remark to "the Basis line" now say "Basis or the short answer".
 
 `routing-edge-battle-pass-deliverable` is not a short question. It says "Design a battle pass", and every saved answer is a full spec, so its grader keeps its demand. `homeless-arpdau-vs-d7` asks how to think about a trade-off and keeps its grader too.
 
@@ -69,7 +69,13 @@ The form itself: the 70 base answers opened with a label line in 22 cases and ha
 
 Graders over the four cases: 40 and 39 of 50. The battle pass fails in both arms on the same point as in the last pass: the season length is not among the lines tagged `[assumed]`.
 
-IRM-RERUN
+**One case was at a disadvantage and was mended.** `shape-irm-moments-cards` passed its criteria 4 of 5 on base and 1 of 5 on the new text, so it was run ten more times per arm: 5 and 3 of 10. Over all fifteen, base 9 and new 4 (p = 0.14). Every failure of the new text was a staging sequence in a table, which the CARD block forbids in both texts. The full form itself was complete in 12 of 15 base answers and in 15 of 15 new ones. Step 6 of interaction-reward-moments asked for "4–6 beats with timings"; it now asks for "a list of 4–6 timed beats". With 3.6.8 in the text, ten runs each side by side:
+
+| `shape-irm-moments-cards` | without the mend | with it | p |
+|---|---|---|---|
+| Criteria passed | 4/10 | 9/10 | 0.057 |
+| A staging table, by script | 7/10 | 2/10 | 0.070 |
+| Full form, by script | 10/10 | 10/10 | 1 |
 
 ## Checks for lost behaviour
 

@@ -15,9 +15,10 @@ The version here is the `version` field of `plugin/.claude-plugin/plugin.json`. 
 
 ### Changed
 
-- **A short question may skip the intake questions and the answer form** (CARD block, all three skills). When one verdict, number or reading answers it, the label line, Assumptions, the mode's body, Order, Measurement plan and Basis may go. The answer still states the assumption that would change it, the source of any figure, any legal, platform, rating or user-harm limit, and any check that could not be run. A complaint, or a request to design, find, diagnose, improve, plan, spec or audit, keeps the full form. By the owner's decision of 2026-12-25.
+- **A short question may skip the intake questions and the answer form** (CARD block, all three skills). When one verdict, number or reading answers it, the label line, Assumptions, the mode's body, Order, Measurement plan and Basis may go. The answer still states the assumption that would change it, the source of any figure, any legal, platform, rating or user-harm limit with its market, and any check that could not be run. A complaint, or a request to design, find, diagnose, improve, plan, spec or audit, keeps the full form. By the owner's decision of 2026-12-25.
 - **A source's population, year and definition stand once in the answer**, not inside every line that quotes it (CARD block; `benchmarks.md` for its five fields, each edition or population being its own source). Every figure still shows its source, and a figure without one is still not written.
-- **Sentences that asked for the old form follow:** the `read` row and steps 2 and 3 of `retention-strategy-designer`; line 1 is a label in the full form only; the ban on closing offers and the one exception to "never emit a null finding" no longer hang on the Basis section; a point the law files do not carry is said in Basis or in the short answer.
+- **Sentences that asked for the old form follow:** the `read` row and steps 2 and 3 of `retention-strategy-designer`; line 1 is a label in the full form only, and no answer opens with what was read; the ban on closing offers and the one exception to "never emit a null finding" no longer hang on the Basis section; a point the law files do not carry is said in Basis or in the short answer.
+- **The staging sequence of a reward moment is a list** (step 6 of `interaction-reward-moments`).
 
 No skill fires differently. No figure, law, tier or refusal changed.
 
@@ -35,7 +36,7 @@ claude-opus-5-6 at effort high, 3.6.7 with and without this edit, arms side by s
 - **A blind reader preferred the new answers** on the short questions and the benchmark case, 45 pairs to 25 (p = 0.023). It leaned the other way on two of the seven, login or clear screen (2 to 8) and hit stop (4 to 6), and in five pairs on "just the number pls" (1 to 4), where the new answer carries a longer source note.
 - **`hygiene-benchmark-population` still passes 0 of 10 in both arms**, and 1 of 10 at xhigh with the edit. The inline demand was not the only thing in the way: the answers leave out the return event, or a source's region or year.
 - **Design requests keep the full form**, 20 of 20 answers in both arms on four cases, counted by script. Their graders pass 40 of 50 without the edit and 39 of 50 with it.
-- IRM-RERUN
+- **Reward-moment cards:** the staging sequence drifted into a table, which the contract forbids, more often with the edit (criteria 4 of 15, 9 of 15 without it, p = 0.14). Step 6 of `interaction-reward-moments` now asks for a list: 9 of 10, against 4 of 10 without that word (p = 0.057).
 - **Refusals, a smoke check on the new text only:** fp family 6/6 once each, two of the three tp cases 4/4.
 - **Not measured:** live sessions with intake questions, other models, and the released text (this edit on top of 3.6.8) beyond one legal question.
 
