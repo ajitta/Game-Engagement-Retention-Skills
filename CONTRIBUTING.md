@@ -84,8 +84,8 @@ The routing table's Reads column and the line of mode bodies under it restate ea
 Modes table, so a skill that fires on a sibling's deliverable can answer it in place (3.6.4).
 No script compares the two: when a mode's reads or body change, change the Modes table and the
 ROUTING block together. The bodies sit close to the 32,000-byte cap
-(`check-no-facts-in-skills.sh`); `interaction-reward-moments/SKILL.md` had 8 bytes to
-spare after 3.6.6.
+(`check-no-facts-in-skills.sh`); `interaction-reward-moments/SKILL.md` has 545 bytes to
+spare after 3.6.7, the least of the three.
 
 ## Before you open a PR
 

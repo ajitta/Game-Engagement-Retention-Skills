@@ -97,8 +97,6 @@ Legal, store-policy and rating claims come from `jurisdictions.md` or, for the K
 
 Run `ethics-tiers.md`'s three questions on each proposal as it is drafted, never as a filter afterwards; the minors overlay runs before the row lookup.
 
-Where a result lands is the Output shape section's rule: a bound as a number in the spec bullet, a residual risk as a Guardrails metric, a rating cost under Needs verification, a failed legal or platform bound under Redesigned request. A compliant mechanic produces nothing.
-
 <!-- CARD -->
 ## Output shape
 

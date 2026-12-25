@@ -178,18 +178,18 @@ Copy the three folders under `plugin/skills/` into any `.claude/skills/` directo
 
 ## Token cost
 
-Measured with `claude --plugin-dir ./plugin plugin details game-engagement-retention` on Claude Code 2.1.355, 2026-12-25, for 3.6.6.
+Measured with `claude --plugin-dir ./plugin plugin details game-engagement-retention` on Claude Code 2.1.355, 2026-12-25, for 3.6.7.
 
 | Component | Always-on | On-invoke |
 |---|---|---|
-| Plugin total, all three skills registered | ~1,773 tok | — |
+| Plugin total, all three skills registered | ~1,784 tok | — |
 | Each skill's routing frontmatter | ~580–610 tok | — |
-| `engagement-retention-advisor` body | — | ~9.9k |
-| `interaction-reward-moments` body | — | ~10.5k |
-| `retention-strategy-designer` body | — | ~10.1k |
-| Reference modules | — | 2–3 per invocation plus one or two `domain-ethics/` files; not re-measured for 3.6.6 (for 3.5.2: +6k to +20k on top of the body, tiktoken `cl100k_base`) |
+| `engagement-retention-advisor` body | — | ~9.8k |
+| `interaction-reward-moments` body | — | ~10.3k |
+| `retention-strategy-designer` body | — | ~10k |
+| Reference modules | — | 2–3 per invocation plus one or two `domain-ethics/` files; not re-measured for 3.6.7 (for 3.5.2: +6k to +20k on top of the body, tiktoken `cl100k_base`) |
 
-These figures do not compare with earlier ones. 3.6.4, whose three `SKILL.md` files differ from these by one sentence, read ~1,139 tok always-on and bodies of ~7.1k / ~7.5k / ~7.2k on 2026-12-22, on the same Claude Code 2.1.355. So neither the files nor the CLI version explains the difference; the cause is not known.
+These figures do not compare with earlier ones. 3.6.4, whose three `SKILL.md` files differ from these by a few sentences, read ~1,139 tok always-on and bodies of ~7.1k / ~7.5k / ~7.2k on 2026-12-22, on the same Claude Code 2.1.355. So neither the files nor the CLI version explains the difference; the cause is not known.
 
 ## Repository structure
 
@@ -204,7 +204,7 @@ Game-Engagement-Retention-Skills/
 │       ├── interaction-reward-moments/      # SKILL.md + 9 modules
 │       ├── retention-strategy-designer/     # SKILL.md + 8 modules
 │       └── engagement-retention-advisor/    # SKILL.md + 7 modules + domain-ethics/ (6 per-domain files)
-├── evals/                   # 40 cases, ten families, one prompt + graders each; README.md
+├── evals/                   # 41 cases, ten families, one prompt + graders each; README.md
 ├── scripts/                 # check-shared-blocks · check-no-facts-in-skills
 │                            #   · check-ethics-rows · check-claims · check-frontmatter
 │                            #   · negative-tests.sh (breaks the tree to prove the five fail)
