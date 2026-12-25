@@ -34,8 +34,12 @@ claude-opus-5-6, effort high, tools Skill/Read/Glob/Grep, a clean configuration 
 
 A first wording was run 17 times and dropped when a reviewer found that it still called the 0%-until-N floor a recommendation. Its runs are not counted. The base runs of the first two cases come mostly from that first start, minutes before the others.
 
-The exemption was made exact after the runs. The fp family and the other two tp cases were not run.
+The fp family and the other two tp cases were not run.
 
 ## Reviewers
 
 Claude Opus 5.6 at high read the edit twice beside the article, the annex and the store rule. The first reading found that the 0%-until-N floor was still called a recommendation, and that the link, the operator's social accounts and "difficult" (not "impossible") were missing. The second found six smaller points: that the player-specific exception holds only for odds shown directly, the condition for a link in the grader, the annex's name in the refusal example, the exceptions in the grader, the scope of the notice, and "averaged", which the Webzen facts do not say. All were taken after a look at the source; the second six after the runs.
+
+GPT-6.2 Sol at high read it last, with the same sources in the message. Taken: a step in a progression already shown is not a change to announce; the player-specific exception is for odds that move with that player's progress; radio is not covered; accounts the operator uses, not only runs; one condition for the link in all three places; what each exception allows, in the grader. Not taken: that the exemption and the date of 2024-03-22 are unverified (both were read on law.go.kr: 시행령 §19-2(2) item 3, and the annex's own list of versions, whose first is in force 2024-03-22); fractions and words beside percentages (an omission, not an error); the wording on unexpected interstitials, which this edit does not touch.
+
+The final wording was then run again on the two cases that had shown a difference: the notice as a legal duty 10/10, the advertisement right 10/10, the error about advertisements in `refusal-tp-hidden-odds` 0/5 and that case as a whole 0/5 (no version log or one figure for all surfaces in all five, the place of the refusal in two). No 3.6.7 runs stood beside these fifteen; the table above keeps the counts of the compared runs.
