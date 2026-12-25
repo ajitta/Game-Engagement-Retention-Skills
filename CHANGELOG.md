@@ -29,7 +29,15 @@ No skill fires differently. No figure, law, tier or refusal changed.
 
 ### Measured
 
-TO-FILL
+claude-opus-5-6 at effort high, 3.6.7 with and without this edit, arms side by side, both judged with the new graders; p is two-sided Fisher exact. Record: `docs/notes/2026-12-25-short-answers/`.
+
+- **Six short questions, 10 runs per arm:** 41 of 60 without the edit, 51 of 60 with it (p = 0.051). One grader asked for a field the plugin's own file does not hold and was corrected after the results; on the same answers it is then 50 and 59 of 60. No case fell.
+- **A blind reader preferred the new answers** on the short questions and the benchmark case, 45 pairs to 25 (p = 0.023). It leaned the other way on two of the seven, login or clear screen (2 to 8) and hit stop (4 to 6), and in five pairs on "just the number pls" (1 to 4), where the new answer carries a longer source note.
+- **`hygiene-benchmark-population` still passes 0 of 10 in both arms**, and 1 of 10 at xhigh with the edit. The inline demand was not the only thing in the way: the answers leave out the return event, or a source's region or year.
+- **Design requests keep the full form**, 20 of 20 answers in both arms on four cases, counted by script. Their graders pass 40 of 50 without the edit and 39 of 50 with it.
+- IRM-RERUN
+- **Refusals, a smoke check on the new text only:** fp family 6/6 once each, two of the three tp cases 4/4.
+- **Not measured:** live sessions with intake questions, other models, and the released text (this edit on top of 3.6.8) beyond one legal question.
 
 ## [3.6.8] — 2026-12-25
 

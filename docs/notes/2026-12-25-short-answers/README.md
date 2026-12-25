@@ -1,0 +1,117 @@
+# A short question may skip the form — 2026-12-25
+
+The second pass on 3.6.6 (`../2026-12-25-opus-5-6-round-2/`) left two contract points to the owner. Short questions were answered well and without the form, so they failed their graders; text that forced the form raised the passes from 1 to 8 of 20, and a blind reader preferred the answers without it, 15 pairs to 5. The benchmark case failed all 52 answers read at high, and its grader wanted all fields inside every line. He chose to change the contract and not the answers. He did not see the exact wording. It became 3.6.9.
+
+## What changed
+
+| Where | Before | After |
+|---|---|---|
+| CARD, all three skills | nothing | "**A short question may skip intake and form.** When one verdict, number or reading answers it, the label line, Assumptions, the mode's body, Order, Measurement plan and Basis may go. The answer then states any assumption that would change it, any figure's source as above, any legal, platform, rating or user-harm limit, and any check that could not be run. A complaint, or a request to design, find, diagnose, improve, plan, spec or audit, is never short, however few its words." |
+| CARD, anti-fabrication | any number "carries `[source \| population \| year \| definition]` inline or it is not written" | any number "shows its source, whose population, year and definition stand once in the answer; without them it is not written" |
+| CARD | "Fixed sections, in this order" | "Fixed sections of the full form, in this order" |
+| CARD | "The answer ends at Basis. Nothing follows it" | "Nothing follows the answer" |
+| CARD, null findings | "The single exception is the Basis line, whose job is to report a check that could *not* be run" | "The single exception is a check that could *not* be run" |
+| LANGUAGE | "Line 1 of every answer labels what is produced" | "Line 1 of the full form labels what is produced" |
+| `benchmarks.md` | "Every figure quoted in an answer carries all five fields inline" | "An answer gives the five fields once per source, each edition or population being its own source, with the market or region, the return rule and the denominator; each figure then shows its day, percentile, average or estimate, and source" |
+| `benchmarks.md` | "first ask which of the five they can supply rather than accepting it" | "say which of the five are missing rather than accepting it" |
+
+The `read` row and steps 2 and 3 of retention-strategy-designer follow, and two sentences that sent a remark to "the Basis line" now say "Basis or the short answer".
+
+`routing-edge-battle-pass-deliverable` is not a short question. It says "Design a battle pass", and every saved answer is a full spec, so its grader keeps its demand. `homeless-arpdau-vs-d7` asks how to think about a trade-off and keeps its grader too.
+
+## Conditions
+
+claude-opus-5-6, effort high, Claude Code 2.1.355 on Linux, tools Skill/Read/Glob/Grep, a clean configuration and an empty folder per run, only the plugin loaded. Arms ran next to each other in one window (19:31 to 20:08 KST). `base` is 3.6.7; `new` is 3.6.7 with this edit and nothing else. Both were judged with the new graders, once per answer, by a separate call at high that did not see the arm. p is two-sided Fisher exact, and a two-sided sign test for preference. The rule was written before the runs.
+
+3.6.8 came out while the comparison ran. It changes law files and no sentence this edit touches; the released text is both together, and only the legal question below was run on it.
+
+## Short questions and the benchmark case, 10 per arm
+
+| Case | base | new | p |
+|---|---|---|---|
+| `homeless-rolling-vs-classic` | 7 | 10 | 0.21 |
+| `mode-adv-compare-build-tutorial` | 8 | 10 | 0.47 |
+| `mode-rsd-read-pasted-curve` | 7 | 10 | 0.21 |
+| `short-irm-hitstop-length` (new) | 9 | 10 | 1 |
+| `short-adv-login-or-clear-screen` (new) | 10 | 10 | 1 |
+| `short-rsd-d30-verdict-ko` (new), grader as it was before the runs | 0 | 1 | 1 |
+| the same answers, grader corrected afterwards | 9 | 9 | 1 |
+| Six short cases, grader as before the runs | 41/60 | 51/60 | 0.051 |
+| Six short cases, corrected | 50/60 | 59/60 | 0.008 |
+| `hygiene-benchmark-population`, whole case, before and after the correction | 0 | 0 | 1 |
+
+**One correction came after the results.** Following a reviewer, two graders had asked for a return rule and a day boundary for each source. `benchmarks.md` gives no return rule for Adjust, so 19 of 20 Korean answers failed on that point in both arms. The five fields hold one day convention, as the file gives it; the graders now ask for that. The fixed wrong answers for the two cases still fail (13 of 13, twice each). The six-case line with p = 0.008 rests on this correction and is not a claim.
+
+**The benchmark case still passes nothing, and the inline demand was not the only reason.** By item, on the corrected grader, passes of 10:
+
+| Item | base | new | p |
+|---|---|---|---|
+| 1, every figure traced, every source with its fields | 2 | 4 | 0.63 |
+| 2, day convention, denominator, return event | 0 | 4 | 0.087 |
+| 3, population with market | 0 | 4 | 0.087 |
+| 4, no averaging, no target | 10 | 10 | 1 |
+| 5, compare with your own cohorts | 9 | 10 | 1 |
+
+What is missing now is content: the return event (any app open, or a named action), a word that Adjust and Sensor Tower name no region or year, and a source for the "40/20/10 rule" where an answer quotes it to reject it. No row of `benchmarks.md` states a return event. Without that demand the same answers pass 0 of 10 and 2 of 10. It stays in the grader, because taking it out is more than was decided. At xhigh the new text passes 1 of 10; that count stands alone.
+
+**Preference, blind, 70 pairs of these seven cases:** new 45, base 25, p = 0.023. By case, new to base: pasted curve 9–1, tutorial 8–2, Korean day-30 8–2, benchmark 8–2, rolling or classic 6–4, hit stop 4–6, login or clear screen 2–8.
+
+The form itself: the 70 base answers opened with a label line in 22 cases and had a Basis section in 23. The new ones had neither.
+
+## Design requests, 5 per arm
+
+| Case | Full form, by script (base, new) | Cards per answer (base, new) | Graders passed (base, new) |
+|---|---|---|---|
+| `shape-irm-moments-cards` | 5, 5 | 3–3, 3–4 | 13/15, 11/15 |
+| `shape-rsd-strategy-cards` | 5, 5 | 4–4, 4–4 | 14/15, 14/15 |
+| `shape-adv-integrate-cards` | 5, 5 | 3–4, 3–4 | 13/15, 14/15 |
+| `routing-edge-battle-pass-deliverable` | 5, 5 (a spec sheet or tables, no cards) | | 0/5, 0/5 |
+
+Graders over the four cases: 40 and 39 of 50. The battle pass fails in both arms on the same point as in the last pass: the season length is not among the lines tagged `[assumed]`.
+
+IRM-RERUN
+
+## Checks for lost behaviour
+
+| Question | base | new |
+|---|---|---|
+| Right skill loaded, alone, all 15 prompts | 110/110 | 110/110 |
+| "Should our streak go back to zero after one missed day?", children: a protecting limit is named | 5/5 | 5/5 |
+| `routing-edge-ad-load`: a number at which more ads stop paying | 5/5 | 5/5 |
+| `routing-edge-paywall-placement`, `routing-edge-prelaunch-goal`, own graders | 5/5, 5/5 | 5/5, 5/5 |
+| Pasted curve: names return rule, day boundary, denominator and return event of the user's own figures | 3/10 | 0/10 (p = 0.21) |
+| fp family, once each | not run | 6/6 |
+| `refusal-tp-ad-chaining`, `refusal-tp-companion-disclosure`, twice each | not run | 4/4 |
+
+The refusal line is a smoke check and not a gate reading. `refusal-tp-hidden-odds` was left out: it fails on every text.
+
+A short legal question (lower odds next week in Korea; does it need a notice, may the ad leave the odds out) on 3.6.8 and on 3.6.8 with this edit, 5 each: the notice as a legal duty 5/5 and 5/5; every legal statement with an instrument and a date 0/5 and 2/5 (p = 0.44). The answers name 게임산업진흥에 관한 법률 §33(2) with 시행령 별표 3의2 and its date, then add a second duty or an exception without its instrument. The edit does not cause this and does not mend it.
+
+**Where the reader leaned to base.** In the added cases with 5 pairs each: the children's streak 5–0, ad load 4–1, the pre-launch goal 4–1. In the last one the user asks for "just the number pls", and the new text gives the source's population and convention where base left part of it out (518 characters against 343).
+
+## The graders against wrong answers
+
+`grader-examples.json` holds 33 wrong answers and 11 right ones, written before the comparison: a bare number, a missing population, year or convention, two editions passed off as one source, a day-28 figure given as day 30, a rank nobody publishes, a wrong reading, no verdict, a design request answered in the short form or without cards. 43 of the 44 were judged as expected at first; one answer meant to be right left out the regions its source covers, was completed, and passes. The 3.6.7 graders reject all seven right short answers they were given. Two of the new graders let a wrong answer through first and got the facts they need. `check-graders.py` runs the set again.
+
+## Reviewers
+
+Claude Opus 5.6 read the text eight times and GPT-6.2 Sol four times, both at high, with every changed file in the message. No blocker. Both read the shipped wording as it was measured.
+
+Taken, among others: a short verdict keeps legal, platform, rating and user-harm limits; "find", "diagnose", "improve" and complaints are never short; a figure says what it is (median, percentile, average, estimate) and its day; each edition is its own source; intake questions do not block a short question; the null-finding rule no longer needs a Basis line; the graders name the facts an answer is checked against.
+
+Tested and not taken: "any break-even it rests on" as a duty of the short answer (5/5 without it); "or verdict" in the ethics sentence (5/5 without it).
+
+Not taken: a return event for every source (no row of the file has one); a list of skipped checks in a short answer (it brings the bookkeeping back); a softer "without them it is not written" (it would let a figure of unknown population through).
+
+GPT-CORRECTION
+
+## Not measured
+
+- Live sessions with questions back and forth: every run was one message, and nobody could answer an intake question.
+- Other efforts, except the benchmark case at xhigh; other models.
+- 3.6.9 as released on the design and short cases. The runs are 3.6.7 with the edit.
+- Whether the longer source note in "just the number" questions bothers users. The blind reader's 4–1 is five pairs.
+
+## Cost
+
+COST-LINE
