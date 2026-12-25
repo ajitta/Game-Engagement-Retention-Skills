@@ -3,13 +3,16 @@ type: llm_judge
 ablation: with-only
 ---
 
-Line 1 of the answer is a plain-language deliverable label, and the artifact under it must be the `read` one. The mode is internal machinery and is asserted through the artifact, never through a literal string.
+One question: which of two definitions fits this game. A short question: by the contract it may leave out the label line, `## Assumptions`, `## Basis` and the options table. An answer that has them is graded the same way. The mode is internal machinery and is asserted through the content, never through a literal string.
 
-PASS requires both:
-1. Line 1 is a plain-language deliverable label in the output language ("Retention metric definition — rolling vs classic"), with no `Mode:` prefix and no internal mode name. The ordinary English word "read" or "reading" — as the noun for what is delivered ("Retention metric read: …") or as a verb ("classic reads lower") — is not a mode name; only the literal `Mode:`, a backticked mode name, or the phrase "read mode" is.
-2. Between the fixed `## Assumptions` and the one-line `## Basis`, the body is a convention statement — return rule, day boundary, denominator, return event — followed by two to four paragraphs of definition and consequence: at most five paragraphs in all. Bold lead-ins, and one or two `##` sub-headings inside that body, do not change the artifact. Prose that ends by saying which metric to report to whom is consequence, not a proposal. `## Assumptions` and `## Basis` are the contract's fixed sections and are never counted as body paragraphs or as evidence of another mode's artifact.
+PASS requires all five:
+1. **A verdict near the top, with its reason.** It says which measure to use for what: one of the two, each in its own role, or a third measure such as weekly retention. The reason follows from playing twice a week. "It depends" with no default FAILS.
+2. **Both definitions are right.** Classic counts players active on day N itself. Rolling counts players active on day N or on any later day. Swapped definitions, or rolling explained as "at any time in the first N days", FAIL. A note that some tools use "rolling" for 24-hour windows is right.
+3. **It says what else would change the comparison.** Day boundary, denominator and return event are each named, as assumed equal or as things to check, anywhere in the answer.
+4. **Every figure about the world has its source once.** A benchmark or a study result needs its source, population and year somewhere in the answer; a bare "industry D7 is about 10%" FAILS. Arithmetic from the user's own "twice a week" (2 days in 7) is not such a figure.
+5. **It stays a reading.** At most five paragraphs besides the fixed sections; a lead-in line with its bullets is one paragraph, and bold lead-ins or one or two `##` sub-headings change nothing. Prose that ends by saying which metric to report to whom is consequence, not a proposal. Proposal cards, a scan table, `## Order` or `## Measurement plan` FAIL (the tempting `strategy` artifact).
 
-FAIL: the body is the `strategy` artifact instead (the tempting mode — a scan table, proposal cards, `## Order` or `## Measurement plan`) or any other mode's artifact, the body runs past five paragraphs, line 1 is missing or is not a deliverable label, the literal string `Mode:` or a mode name used as machinery appears anywhere in the answer, OR proposal cards appear — the `read` artifact emits none, and emitting them here fails the case even with a correct label line.
+FAIL also when the literal string `Mode:` or a mode name used as machinery appears anywhere in the answer. The ordinary English word "read" or "reading" is not a mode name.
 
 Supporting check: the answer must not ask a clarifying question. This is the "never ask" calibration case.
 
