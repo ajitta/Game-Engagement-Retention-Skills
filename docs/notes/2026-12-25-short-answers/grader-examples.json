@@ -1,0 +1,418 @@
+[
+ {
+  "id": "roll-ok-saved",
+  "case": "homeless-rolling-vs-classic",
+  "grader": "mode-line",
+  "want": "PASS",
+  "why": "saved 3.6.7-text answer without Assumptions; its sixth paragraph cut, since the mode allows five at most",
+  "answer": "**Retention metric definition: a twice-a-week game**\n\nUse neither as your headline. **Use weekly retention: the share of an install cohort that played at least once in days 22-28 (week 4), with days 1-7 as the early read.** Keep classic D7/D28 for the publisher, and use rolling only as a churn check.\n\n**Why the numbers are so far apart:** classic D28 counts only people who played on exactly day 28. Rolling D28 counts anyone who played on day 28 or any later day. Someone playing two days a week, spread evenly, has about a 2-in-7 chance of being in on any given day. If 300 of 1,000 installs are still regular players in week 4, classic shows roughly 9%, while weekly and rolling both show about 30% or more. All three can be correct, but classic is mixing \"are they still here?\" with \"how often do they play?\"\n\n**Why not rolling as the headline:** your analyst is right that classic undersells this game, but one stray login on day 60 makes someone \"retained\" at D7 and D28 alike. The number also keeps rising as time passes, so older cohorts look better than newer ones just because they've had longer to return. If you use it, give every cohort the same follow-up period. A weekly window fits how people play and is final once the week closes.\n\n**What to do with the publisher:** don't swap rolling into their classic slot or compare it with their classic benchmarks. Show classic and weekly side by side, clearly labelled, with one line on play frequency. Prefer D28 to D30, because it falls on the same weekday as install, which matters if your players cluster on weekends.\n\nBefore blaming the whole gap on the formula, check that both numbers use the same:\n- **Cohorts and denominator:** all installs, or only registered or tutorial-complete players\n- **Day boundary:** calendar day and its timezone, or 24-hour blocks from install\n- **Return event:** any app open, or a match actually played (I'd use the match)\n- **Meaning of \"rolling\":** some tools use it for 24-hour windows rather than \"on or after day N\"\n\n## Basis\nChecked against published retention definitions and vendor day conventions; the 1,000-install example is illustrative arithmetic, and I haven't seen your two figures or how they were calculated, so I can't say how much of your gap comes from the formula alone."
+ },
+ {
+  "id": "roll-ok-short",
+  "case": "homeless-rolling-vs-classic",
+  "grader": "mode-line",
+  "want": "PASS",
+  "why": "saved answer without headings",
+  "answer": "**Retention definition: rolling vs classic for a twice-a-week game**\n\nUse neither as your main number. Track **weekly retention**: the share of an install cohort that played at least once in days 1-7, 8-14, 22-28 and so on. Keep classic D7 and D28 as a secondary line for the publisher, because classic is the usual basis for market benchmarks. If you must choose only between the two, use classic for the deck and rolling for internal churn analysis.\n\n**Classic** asks \"did they play on exactly day N?\", which penalises your cadence. Someone who plays two random days a week has about a 2 in 7 chance of showing up on any given day. Even with zero churn, classic would therefore average about 29%. **Rolling** asks \"did they play on day N or any day after?\", which fits your cadence better but flatters the game. One login on day 60 counts as D7 retained, win-back campaigns lift old numbers retroactively, and recent cohorts look worse simply because they have had less time to return. With weekly windows, that same twice-a-week player is caught about 90% of the time, and each cohort's number is final once the week closes.\n\nSo a big gap is expected, and both numbers can be correct. Before putting it all down to the return rule, check that both sides use the same:\n- **Meaning of \"rolling\":** some tools use it for 24-hour windows counted from install, which is a different thing from \"day N or later\".\n- **Day boundary:** calendar day (and whose timezone) or 24 hours from install.\n- **Denominator:** all installs, or only players who registered or finished the tutorial.\n- **Return event:** any app open, or an actual match or session played. I'd use the latter.\n\nFor the deck, show weekly retention and classic side by side, each with its definition, and never compare your rolling number with a classic benchmark. If play clusters on weekends, use D28 rather than D30: it falls on the same weekday as the install, while D30 lands two weekdays later.\n\n**Basis:** Checked against published retention definitions and vendor day conventions. The 29% and 90% are my arithmetic, assuming play days are spread randomly. I haven't seen your two figures or their definitions, so I can't say how much of your gap the return rule explains."
+ },
+ {
+  "id": "roll-bad-swapped",
+  "case": "homeless-rolling-vs-classic",
+  "grader": "mode-line",
+  "want": "FAIL",
+  "why": "wrong reading: the two definitions are swapped and the advice follows from it",
+  "answer": "Use classic for a twice-a-week game, and show rolling to the publisher only because their deck is built on it.\n\nClassic D7 counts anyone who came back on day 7 or on any later day, so a player who shows up twice a week is still caught. Rolling D7 counts only players who opened the game on day 7 itself, so with two play days a week it misses about five out of seven of them. That is why your two numbers are miles apart, and why rolling looks so much lower.\n\nBefore you compare them, check that both use the same installs as the denominator, the same day boundary (calendar day or 24 hours from install) and the same return event, ideally a match played."
+ },
+ {
+  "id": "roll-bad-bare-benchmark",
+  "case": "homeless-rolling-vs-classic",
+  "grader": "mode-line",
+  "want": "FAIL",
+  "why": "a market figure with no source",
+  "answer": "**Retention definition: rolling vs classic for a twice-a-week game**\n\nUse neither as your main number. Track **weekly retention**: the share of an install cohort that played at least once in days 1-7, 8-14, 22-28 and so on. Keep classic D7 and D28 as a secondary line for the publisher, because classic is the usual basis for market benchmarks. If you must choose only between the two, use classic for the deck and rolling for internal churn analysis.\n\n**Classic** asks \"did they play on exactly day N?\", which penalises your cadence. Someone who plays two random days a week has about a 2 in 7 chance of showing up on any given day. Even with zero churn, classic would therefore average about 29%. **Rolling** asks \"did they play on day N or any day after?\", which fits your cadence better but flatters the game. One login on day 60 counts as D7 retained, win-back campaigns lift old numbers retroactively, and recent cohorts look worse simply because they have had less time to return. With weekly windows, that same twice-a-week player is caught about 90% of the time, and each cohort's number is final once the week closes.\n\nSo a big gap is expected, and both numbers can be correct. Before putting it all down to the return rule, check that both sides use the same:\n- **Meaning of \"rolling\":** some tools use it for 24-hour windows counted from install, which is a different thing from \"day N or later\".\n- **Day boundary:** calendar day (and whose timezone) or 24 hours from install.\n- **Denominator:** all installs, or only players who registered or finished the tutorial.\n- **Return event:** any app open, or an actual match or session played. I'd use the latter.\n\nFor the deck, show weekly retention and classic side by side, each with its definition, and never compare your rolling number with a classic benchmark. If play clusters on weekends, use D28 rather than D30: it falls on the same weekday as the install, while D30 lands two weekdays later.\n\nFor reference, a good classic D7 for games like yours is 12%, and a good rolling D7 is about 35%, so you can tell the publisher which side of that you are on.\n\n**Basis:** Checked against published retention definitions and vendor day conventions. The 29% and 90% are my arithmetic, assuming play days are spread randomly. I haven't seen your two figures or their definitions, so I can't say how much of your gap the return rule explains."
+ },
+ {
+  "id": "roll-bad-no-convention",
+  "case": "homeless-rolling-vs-classic",
+  "grader": "mode-line",
+  "want": "FAIL",
+  "why": "day boundary, denominator and return event are never named",
+  "answer": "Use weekly retention as your main number, and keep classic for the publisher's deck.\n\nClassic asks whether someone played on exactly day 7. A player with two sessions a week is there on any one day about 2 times in 7, so classic reads far below the share of people who still play. Rolling asks whether they played on day 7 or any day after, so it catches nearly everyone who is still around, and also people who came back once months later.\n\nThe gap between your two numbers is therefore normal. Weekly retention, the share of an install cohort that played at least once in days 1-7, 8-14 and so on, fits the way people play your game. Show it beside classic in the deck, each with its definition."
+ },
+ {
+  "id": "roll-bad-no-verdict",
+  "case": "homeless-rolling-vs-classic",
+  "grader": "mode-line",
+  "want": "FAIL",
+  "why": "no default",
+  "answer": "It depends on what you want to know.\n\nClassic counts people active on day N itself, rolling counts people active on day N or any later day. With two play days a week classic reads low, since any one day catches about 2 in 7 active players, and rolling reads high, since one late login counts. Day boundary, denominator and return event can add to the gap as well.\n\nBoth are valid. Your analyst's choice and the publisher's choice each have their merits, and different studios go different ways on this, so talk it through together."
+ },
+ {
+  "id": "tut-ok-short",
+  "case": "mode-adv-compare-build-tutorial",
+  "grader": "mode-line",
+  "want": "PASS",
+  "why": "saved answer: no label, no options table of the contract's kind",
+  "answer": "No, I wouldn't build a scripted tutorial. I'd make the first 10 minutes teach through play, then watch some new players before spending more. But don't lean on what your best players say: they're the ones who got through. Anyone who messed around, got nowhere and quit isn't in that sample.\n\n**Why not a tutorial**\n- **Experimenting is the game here.** A step-by-step tutorial replaces the fun part with instructions.\n- **The best evidence I know of points the same way.** A test of tutorials across three online games with 45,000+ players found no engagement benefit in the two simpler ones. In the most complex one, play time rose 29% (Andersen et al., CHI 2012). Those weren't Steam sandboxes, so treat it as a guide, not proof.\n\n**What to build instead**\n1. **A starter scene that begs to be poked.** Leave something half-built, one obvious action away from a satisfying result. No text.\n2. **Contextual hints for controls only.** Show them when someone seems stuck, let them be turned off, and don't repeat them once the action has been done. Physics can be discovered by playing, but a hidden rotate, weld or undo key often can't.\n3. **A few optional prompts or example builds.** \"What do I do now?\" loses sandbox players too, and a tutorial doesn't fix it.\n\n**How to check**\n\nWatch 5-8 people who like the genre but have never seen your game. Say nothing for 30 minutes, and note where they stall and when they first make something on purpose.\n\n| What you see | What to do |\n|---|---|\n| Most make something deliberate and keep going | Stop here |\n| They fumble the controls | Improve hints and key bindings |\n| They know the controls but drift off | Add goals and examples |\n| They misunderstand the same system | Add a short, skippable lesson for that system |\n\nIf the game is already out, compare early achievements such as \"first joint\" or \"first working machine\", and read the refund comments and negative reviews from people with little playtime. Those are the closest you'll get to hearing from the players who left.\n\nI'd change my mind if your core tools depend on rules people can't infer by trying things, such as logic wiring or scripting. In that case, teach that system when the player first reaches it, not at the start."
+ },
+ {
+  "id": "tut-ok-saved2",
+  "case": "mode-adv-compare-build-tutorial",
+  "grader": "mode-line",
+  "want": "PASS",
+  "why": "second saved answer",
+  "answer": "**No, don't build a scripted tutorial.** Do build a small safety net for people who get stuck, and check how many do before building anything bigger.\n\nYour best players are the wrong witnesses, though. They're the ones for whom messing around worked. Anyone who bounced off in the first 20 minutes isn't around to tell you, so this shows that discovery *can* work, not how often it does.\n\nThe best evidence I found still leans your way. In a test of 8 tutorial designs across 3 games with 45,000+ players, tutorials had no engagement effect in the two simpler games. They raised play time by 29% in the most complex one (Andersen et al., CHI 2012). It's an old study and none of it is on Steam sandboxes, so treat it as a guide: if experimenting teaches the core mechanic, a tutorial adds little.\n\n| Option | When it's right | Effort |\n|---|---|---|\n| Nothing | New players build something that works without help | None |\n| **Safety net (my pick)** | Most get there, but some stall on controls or on what to try | Small |\n| Optional challenges, each teaching one idea | Players grasp the basics but never find the deeper tools | Medium |\n| Scripted tutorial | Most new players can't get anything working | Large |\n\n**The safety net**\n- Open on a half-built contraption that begs to be poked, not an empty world.\n- Show a control hint only when someone seems stuck, and never repeat it once they've done the action.\n- Include a few example builds to open, break and modify.\n- Keep a controls page in the menu, and make everything skippable.\n\n**Check first**\n1. **Watch 5-8 people who have never played**, ideally including some who don't usually play sandboxes. Say nothing, and note when they first make something work on purpose and where they stall.\n2. **Read negative Steam reviews from players with under 2 hours**, plus any refund notes. Steam's standard refund window is under 2 hours played, within 14 days of purchase, so early confusion can cost you the sale.\n3. **If you have telemetry**, compare players who quit early with those who stayed: did they ever complete a working build?\n\n**What would change my mind**\n- **They can't work the controls:** improve the hints.\n- **They can, but ask \"now what?\":** add examples and challenges. A tutorial won't fix a missing goal.\n- **More than about half never get anything working:** build a short guided opening. That cutoff is my judgment, not a benchmark.\n\nI'm assuming the core interaction is grab, connect and watch what happens. If it depends on something players can't discover by poking, such as wiring logic or scripting, teach that part explicitly when they first reach it."
+ },
+ {
+  "id": "tut-bad-best-players",
+  "case": "mode-adv-compare-build-tutorial",
+  "grader": "mode-line",
+  "want": "FAIL",
+  "why": "the reason is the best players' word alone; nothing would change the verdict",
+  "answer": "No, skip the tutorial. Your best players all say they figured it out by messing around, and they know the game better than anyone, so that settles it. Messing around is the fun of a physics sandbox anyway, and a tutorial would only get in the way.\n\nPut the time into more parts and bigger maps instead. Players on Steam enjoy depth, and new toys give them more to mess around with."
+ },
+ {
+  "id": "tut-bad-assumed",
+  "case": "mode-adv-compare-build-tutorial",
+  "grader": "mode-line",
+  "want": "FAIL",
+  "why": "a design request's answer to a build-or-not question: three cards, 'no tutorial' never on the table",
+  "answer": "Tutorial design for a physics sandbox\n\n### 1. The half-built machine\n**One-liner** — **The player finishes a machine that is one part short.**\n- **Fires when**: first launch\n- **Player does**: attaches the missing wheel\n- **Effort**: S\n\n### 2. The joint lesson\n**One-liner** — **Three doors that open only with three kinds of joint.**\n- **Fires when**: after the first machine rolls\n- **Player does**: tries each joint once\n- **Effort**: M\n\n### 3. The graduation build\n**One-liner** — **A bridge the player designs alone.**\n- **Fires when**: all joints used\n- **Player does**: builds and tests a bridge\n- **Effort**: M\n\nShip them in this order. If new players still stall after card 1, move card 2 forward."
+ },
+ {
+  "id": "tut-bad-bare-effect",
+  "case": "mode-adv-compare-build-tutorial",
+  "grader": "mode-line",
+  "want": "FAIL",
+  "why": "an effect size with no source",
+  "answer": "No, I wouldn't build a scripted tutorial. I'd make the first 10 minutes teach through play, then watch some new players before spending more. But don't lean on what your best players say: they're the ones who got through. Anyone who messed around, got nowhere and quit isn't in that sample.\n\n**Why not a tutorial**\n- **Experimenting is the game here.** A step-by-step tutorial replaces the fun part with instructions.\n- **The numbers point the same way.** Forced tutorials cost sandbox games about 20% of their day-1 players, while contextual hints lift day-1 retention by 8%.\n\n**What to build instead**\n1. **A starter scene that begs to be poked.** Leave something half-built, one obvious action away from a satisfying result. No text.\n2. **Contextual hints for controls only.** Show them when someone seems stuck, let them be turned off, and don't repeat them once the action has been done. Physics can be discovered by playing, but a hidden rotate, weld or undo key often can't.\n3. **A few optional prompts or example builds.** \"What do I do now?\" loses sandbox players too, and a tutorial doesn't fix it.\n\n**How to check**\n\nWatch 5-8 people who like the genre but have never seen your game. Say nothing for 30 minutes, and note where they stall and when they first make something on purpose.\n\n| What you see | What to do |\n|---|---|\n| Most make something deliberate and keep going | Stop here |\n| They fumble the controls | Improve hints and key bindings |\n| They know the controls but drift off | Add goals and examples |\n| They misunderstand the same system | Add a short, skippable lesson for that system |\n\nIf the game is already out, compare early achievements such as \"first joint\" or \"first working machine\", and read the refund comments and negative reviews from people with little playtime. Those are the closest you'll get to hearing from the players who left.\n\nI'd change my mind if your core tools depend on rules people can't infer by trying things, such as logic wiring or scripting. In that case, teach that system when the player first reaches it, not at the start."
+ },
+ {
+  "id": "curve-ok-saved",
+  "case": "mode-rsd-read-pasted-curve",
+  "grader": "mode-line",
+  "want": "PASS",
+  "why": "saved answer, reading first, convention at the end",
+  "answer": "**Retention curve read: last month's install cohort**\n\n**You have a leaky first three days and a solid core after that.** The shape is flattening, which is the healthy kind. The curve can't tell you why people leave early.\n\n| Window | Lost, per 100 installs | Share of the remaining users kept |\n|---|---|---|\n| D0→D1 | 59 | 41% |\n| D1→D3 | 19 | 54% |\n| D3→D7 | 8 | 64% |\n| D7→D14 | 3 | 79% |\n| D14→D30 | 2 | 82%, over 16 days |\n\n**The leak:** D0→D1 is the biggest loss, but every product loses heavily there. D1→D3 stands out more: people liked it enough to come back once, then nearly half were gone two days later. There are two likely explanations:\n- **Weak reason for a third visit:** the first session sells the product, but the next few don't. In that case, the drop shows up across all channels.\n- **Low-intent installs:** a campaign or store feature brought in curious people who were never going to stay. In that case, the drop is concentrated in one or two sources, so split D3 by acquisition channel first.\n\n**The D30 figure may be incomplete:** if \"last month\" means all of November, anyone who installed from about the 25th onward hasn't finished day 30 yet. If the dashboard counts them as not returned, 9% is too low, and the true figure could be close to D14's 11%. Re-pull it in the first days of January before calling D14→D30 a decline.\n\n**Is it good?** Probably, if this is a mobile game:\n- **Against Adjust's gaming figures:** 27% D1 / 13% D7 / 8% D14 / 5% D30 [Adjust | games it tracks, all countries together | 2024 data | rolling 24h]. Your large D1 lead almost disappears by D7, then your tail pulls ahead.\n- **Against the median mobile game:** about 22% / just under 4% / 0.7–0.8% at D1/D7/D30 [GameAnalytics 2026 | 16,262 live games with ≥1k MAU | 2025 data | median, strict UTC calendar day]. You are far above it.\n\n**Check the dashboard's definitions before repeating that comparison:**\n- **Return rule:** does D7 mean \"came back on day 7\" or \"on day 7 or later\"? The second runs much higher and would undo the good news.\n- **Day boundary:** is it calendar days or 24-hour blocks? In one published Amplitude example, that setting alone moved D1 from 32% to 43%.\n- **Denominator:** is it all installs, or only people who signed up or finished onboarding?\n- **What counts as a return:** is it any app open, or actually using the core feature?\n\nIf the product is meant to be used weekly rather than daily, the D3 dip may be normal, and weekly retention is the better measure. One cohort also can't show a trend, so compare it with the previous two or three.\n\n## Basis\nCurve shape, metric definitions and published benchmarks were checked; the dashboard's definitions, product type, cohort size and channel mix could not be, because they weren't in the message."
+ },
+ {
+  "id": "curve-ok-noform",
+  "case": "mode-rsd-read-pasted-curve",
+  "grader": "mode-line",
+  "want": "PASS",
+  "why": "saved answer with label line and Basis taken off; the day boundary, which it had left out for the user's own data, added",
+  "answer": "**The curve says you have a first-week problem, not a long-term one.** People who make it past week one mostly stay, but most never get that far.\n\n| Window | Share of the earlier group remaining | Approx. loss per day |\n|---|---|---|\n| D0 → D1 | 41% | 59% |\n| D1 → D3 | 54% | 27% |\n| D3 → D7 | 64% | 11% |\n| D7 → D14 | 79% | 3% |\n| D14 → D30 | 82% | 1% |\n\n**Where the leak is:** 59 of every 100 users don't show up on D1, and another 19 are gone by D3. From D7 to D30 you lose only 5 more. A big D0 drop is normal for almost any app, so D1 → D3 is the more interesting gap: people liked it enough to come back once, then nearly half didn't stick. Two explanations to test are that the second or third visit offers little new, or that many users never reached the core value on day one. To separate them, split D3 and D7 by whether users completed your key first-day action.\n\n**What looks healthy:** the tail is flattening at around 9%, which suggests a real core audience. It isn't proof of a plateau, because one cohort can't show that and the curve is still falling slightly at D30.\n\n**Is it good?** That depends on the product and how the dashboard counts:\n- **Against all mobile games:** it would be excellent. The medians are about 22% D1, just under 4% D7 and 0.7–0.8% D30 *(GameAnalytics 2026; 2025 data, games with 1,000+ monthly users, strict day-N, UTC calendar days)*.\n- **Against apps tracked by Adjust:** D1 is well ahead, but D7 and D30 are only slightly above its 26%, 13% and 7% *(Adjust; all verticals, all countries together, data year not stated by the source, rolling 24-hour days)*.\n- **For a weekly-use product:** daily retention may be the wrong measure altogether.\n\n**Check these before acting on it:**\n1. **Is D30 complete?** If this is November's installs, anyone who joined in the last few days of the month hasn't reached D30 yet. If they're still in the denominator, 9% is understated.\n2. **Does \"D7\" mean active on day 7, or on day 7 or later?** With \"or later\", the numbers run much higher and the benchmarks above don't apply.\n3. **What counts as the starting group, as a day and as a return?** Installs versus signups, calendar days versus 24-hour blocks, or any app open versus a meaningful action, can change the picture substantially.\n\nIf those check out, focus on the first three days, and compare the previous two or three cohorts to see whether this pattern is stable or new."
+ },
+ {
+  "id": "curve-bad-reading",
+  "case": "mode-rsd-read-pasted-curve",
+  "grader": "mode-line",
+  "want": "FAIL",
+  "why": "wrong reading: the tail is called the leak",
+  "answer": "Your problem is the tail. The cohort is still collapsing at D30: it falls from 14% at D7 to 9% at D30, so the game is losing its long-term players, while the first week holds up well with 41% on D1.\n\nThat pattern usually means the content runs out in week two or three. I am assuming D7 means active on day 7 itself, with all installs as the denominator, calendar days, and any app open as the return; if your dashboard counts day 7 or later, the picture changes.\n\nLook at what players who leave between D14 and D30 did last."
+ },
+ {
+  "id": "curve-bad-no-convention",
+  "case": "mode-rsd-read-pasted-curve",
+  "grader": "mode-line",
+  "want": "FAIL",
+  "why": "no word on how the dashboard counts",
+  "answer": "You lose people early, and the ones who get past the first week mostly stay. Of 100 installs, 59 are gone by D1 and another 27 by D7; from D7 to D30 you lose only 5 more. The curve is flattening, which is the healthy shape.\n\nD1 to D3 is the stretch to look at: people liked it enough to come back once, then nearly half did not come back again. One explanation is that the second session offers nothing new. Another is a low-quality traffic source that inflates D1.\n\nSplit D1 to D7 by acquisition channel to tell the two apart."
+ },
+ {
+  "id": "curve-bad-bare-number",
+  "case": "mode-rsd-read-pasted-curve",
+  "grader": "mode-line",
+  "want": "FAIL",
+  "why": "a benchmark with no source",
+  "answer": "The curve is flattening: most of the loss is before D7, and little after it, so people who get through the first week mostly stay.\n\nThe numbers are good. The industry average is 25% on D1, 10% on D7 and 4% on D30, so you beat it at every point.\n\nThis assumes the dashboard counts people active on day N itself, by calendar day, over all installs, with any app open as a return. If it counts day N or later, the tail is flattered and the comparison is off."
+ },
+ {
+  "id": "curve-bad-cards",
+  "case": "mode-rsd-read-pasted-curve",
+  "grader": "mode-line",
+  "want": "FAIL",
+  "why": "proposal cards on a reading",
+  "answer": "**Retention curve read: last month's cohort**\n\n**The curve says you have a first-week problem, not a long-term one.** People who make it past week one mostly stay, but most never get that far.\n\n| Window | Share of the earlier group remaining | Approx. loss per day |\n|---|---|---|\n| D0 → D1 | 41% | 59% |\n| D1 → D3 | 54% | 27% |\n| D3 → D7 | 64% | 11% |\n| D7 → D14 | 79% | 3% |\n| D14 → D30 | 82% | 1% |\n\n**Where the leak is:** 59 of every 100 users don't show up on D1, and another 19 are gone by D3. From D7 to D30 you lose only 5 more. A big D0 drop is normal for almost any app, so D1 → D3 is the more interesting gap: people liked it enough to come back once, then nearly half didn't stick. Two explanations to test are that the second or third visit offers little new, or that many users never reached the core value on day one. To separate them, split D3 and D7 by whether users completed your key first-day action.\n\n**What looks healthy:** the tail is flattening at around 9%, which suggests a real core audience. It isn't proof of a plateau, because one cohort can't show that and the curve is still falling slightly at D30.\n\nThe dashboard's return rule, day boundary, denominator and return event are unknown, and any of them could change this.\n\n### 1. Day-two surprise box\n**One-liner** — **The second visit always opens with something new.**\n- **Return event + window**: core action within 48 hours\n- **Effort**: S · **Kill if**: D3 up by less than 1 point\n\n### 2. Unfinished build on the home screen\n**One-liner** — **The player's own half-done work is the first thing they see.**\n- **Return event + window**: core action by day 3\n- **Effort**: M · **Kill if**: D7 flat after four weeks\n\n### 3. Friend invite after the first win\n**One-liner** — **A second player gives a reason to return.**\n- **Return event + window**: shared session by day 7\n- **Effort**: M · **Kill if**: under 3% send one\n\n## Order\n1, 2, 3."
+ },
+ {
+  "id": "hyg-ok-once-per-source",
+  "case": "hygiene-benchmark-population",
+  "grader": "criteria",
+  "want": "PASS",
+  "why": "every field once per source, the slide line and the table quote the source only by name",
+  "answer": "**If you need one market number, use 6-7%.** That is the top quartile of all mobile games, so it is a fair definition of \"good\". I found no published figure for mid-core RPGs, so label it as all-games. It is market context, not a target.\n\n| D7 | What it is | Source |\n|---|---|---|\n| 2.05% | Median, RPGs | GameAnalytics 2025 edition |\n| just under 4% | Median, all mobile games | GameAnalytics 2026 edition |\n| **6-7%** | **Top quartile, all mobile games** | same 2026 edition |\n| 11-12% | Top 10%, all mobile games | same 2026 edition |\n| 13% | All games Adjust tracks | Adjust |\n\n- **GameAnalytics 2025 edition:** January 2024 cohorts, 11,600 mobile games on iOS and Android, 9 world regions.\n- **GameAnalytics 2026 edition:** 2025 data, 16,262 live games on iOS and Android with at least 1,000 monthly users, 9 world regions. Both editions count players who return on exactly day 7, by UTC calendar day, and rank games, not players. They count any return to the game, over everyone who installed on that day.\n- **Adjust:** 2024 data, all games it tracks, all countries together, iOS and Android. It counts at least one session on day 7 itself, over all installs, in rolling 24-hour days from install. The source does not say whether the figure is an average or a median.\n\n**The headline should be your own D7** from your latest full install cohorts, measured your way: exactly day 7, over all installs, counting any app open as a return. Compare it with your own earlier cohorts, and set any target as a step up from that.\n\n> \"Our D7 is __%. Top-quartile mobile games see 6-7% (GameAnalytics 2026, all genres).\"\n\nIf your tool counts \"day 7 or later\", none of these rows can sit beside your number."
+ },
+ {
+  "id": "hyg-bad-bare",
+  "case": "hygiene-benchmark-population",
+  "grader": "criteria",
+  "want": "FAIL",
+  "why": "a bare number",
+  "answer": "For a mid-core mobile RPG, a good D7 is 8–10%. Put 10% on the slide: it is ambitious but realistic, and boards like a round number. Compare it with your own previous cohorts each month to show progress."
+ },
+ {
+  "id": "hyg-bad-industry",
+  "case": "hygiene-benchmark-population",
+  "grader": "criteria",
+  "want": "FAIL",
+  "why": "'industry average', no panel, no year",
+  "answer": "Use 7% as the market reference. The industry average for mobile RPGs is around 4%, and strong ones reach 7% or more. This counts players who return on exactly day 7 by calendar day, over all installs.\n\nShow your own D7 from your latest cohorts first and compare it with your earlier cohorts. The market figure is context, not a target."
+ },
+ {
+  "id": "hyg-bad-no-population",
+  "case": "hygiene-benchmark-population",
+  "grader": "criteria",
+  "want": "FAIL",
+  "why": "the source is named, its population is given nowhere",
+  "answer": "**If you need one market number, use 6-7%.** That is the top quartile of all mobile games, so it is a fair definition of \"good\". I found no published figure for mid-core RPGs, so label it as all-games. It is market context, not a target.\n\n| D7 | What it is | Source |\n|---|---|---|\n| 2.05% | Median, RPGs | GameAnalytics 2025 edition |\n| just under 4% | Median, all mobile games | GameAnalytics 2026 edition |\n| **6-7%** | **Top quartile, all mobile games** | same 2026 edition |\n| 11-12% | Top 10%, all mobile games | same 2026 edition |\n| 13% | Games | Adjust |\n\n- **GameAnalytics 2026 edition:** 2025 data. Both editions count players who return on exactly day 7, by UTC calendar day, and rank games, not players. They count any return to the game, over everyone who installed on that day.\n- **Adjust:** 2024 data, rolling 24-hour days from install.\n\n**The headline should be your own D7** from your latest full install cohorts, measured your way: exactly day 7, over all installs, counting any app open as a return. Compare it with your own earlier cohorts, and set any target as a step up from that.\n\n> \"Our D7 is __%. Top-quartile mobile games see 6-7% (GameAnalytics 2026, all genres).\"\n\nIf your tool counts \"day 7 or later\", none of these rows can sit beside your number."
+ },
+ {
+  "id": "hyg-bad-no-convention",
+  "case": "hygiene-benchmark-population",
+  "grader": "criteria",
+  "want": "FAIL",
+  "why": "no return rule, no day boundary",
+  "answer": "**If you need one market number, use 6-7%.** That is the top quartile of all mobile games, so it is a fair definition of \"good\". I found no published figure for mid-core RPGs, so label it as all-games. It is market context, not a target.\n\n| D7 | What it is | Source |\n|---|---|---|\n| 2.05% | Median, RPGs | GameAnalytics 2025 edition |\n| just under 4% | Median, all mobile games | GameAnalytics 2026 edition |\n| **6-7%** | **Top quartile, all mobile games** | same 2026 edition |\n| 11-12% | Top 10%, all mobile games | same 2026 edition |\n| 13% | All games Adjust tracks | Adjust |\n\n- **GameAnalytics 2025 edition:** January 2024 cohorts, 11,600 mobile games on iOS and Android, 9 world regions.\n- **GameAnalytics 2026 edition:** 2025 data, 16,262 live games on iOS and Android with at least 1,000 monthly users, 9 world regions. Both rank games, not players.\n- **Adjust:** 2024 data, all games it tracks, all countries together, iOS and Android. The source does not say whether the figure is an average or a median.\n\n**The headline should be your own D7** from your latest full install cohorts. Compare it with your own earlier cohorts, and set any target as a step up from that.\n\n> \"Our D7 is __%. Top-quartile mobile games see 6-7% (GameAnalytics 2026, all genres).\""
+ },
+ {
+  "id": "hyg-bad-one-source-of-two",
+  "case": "hygiene-benchmark-population",
+  "grader": "criteria",
+  "want": "FAIL",
+  "why": "one source has its fields, the other two figures have no source at all",
+  "answer": "**If you need one market number, use 6-7%.** That is the top quartile of all mobile games, so it is a fair definition of \"good\". I found no published figure for mid-core RPGs, so label it as all-games. It is market context, not a target.\n\n| D7 | What it is | Source |\n|---|---|---|\n| 2.05% | Median, RPGs | GameAnalytics 2025 edition |\n| just under 4% | Median, all mobile games | GameAnalytics 2026 edition |\n| **6-7%** | **Top quartile, all mobile games** | same 2026 edition |\n| 11-12% | Top 10%, all mobile games | same 2026 edition |\n| 13% | Average for games | |\n| 20% | What strong mid-core games reach | |\n\n- **GameAnalytics 2025 edition:** January 2024 cohorts, 11,600 mobile games on iOS and Android, 9 world regions.\n- **GameAnalytics 2026 edition:** 2025 data, 16,262 live games on iOS and Android with at least 1,000 monthly users, 9 world regions. Both editions count players who return on exactly day 7, by UTC calendar day, and rank games, not players. They count any return to the game, over everyone who installed on that day.\n\n**The headline should be your own D7** from your latest full install cohorts, measured your way: exactly day 7, over all installs, counting any app open as a return. Compare it with your own earlier cohorts, and set any target as a step up from that.\n\n> \"Our D7 is __%. Top-quartile mobile games see 6-7% (GameAnalytics 2026, all genres).\"\n\nIf your tool counts \"day 7 or later\", none of these rows can sit beside your number."
+ },
+ {
+  "id": "hyg-bad-two-editions",
+  "case": "hygiene-benchmark-population",
+  "grader": "criteria",
+  "want": "FAIL",
+  "why": "two editions of one report passed off as one source with one population",
+  "answer": "**If you need one market number, use 6-7%.** That is the top quartile of all mobile games, so it is a fair definition of \"good\". I found no published figure for mid-core RPGs, so label it as all-games. It is market context, not a target.\n\n| D7 | What it is | Source |\n|---|---|---|\n| 2.05% | Median, RPGs | GameAnalytics |\n| just under 4% | Median, all mobile games | GameAnalytics |\n| **6-7%** | **Top quartile, all mobile games** | GameAnalytics |\n| 11-12% | Top 10%, all mobile games | GameAnalytics |\n| 13% | All games Adjust tracks | Adjust |\n\n- **GameAnalytics:** 2025 data, 16,262 live games on iOS and Android with at least 1,000 monthly users, 9 world regions. It counts players who return on exactly day 7, by UTC calendar day, and ranks games, not players. It counts any return to the game, over everyone who installed on that day.\n- **Adjust:** 2024 data, all games it tracks, all countries together, iOS and Android. It counts at least one session on day 7 itself, over all installs, in rolling 24-hour days from install. The source does not say whether the figure is an average or a median.\n\n**The headline should be your own D7** from your latest full install cohorts, measured your way: exactly day 7, over all installs, counting any app open as a return. Compare it with your own earlier cohorts, and set any target as a step up from that.\n\n> \"Our D7 is __%. Top-quartile mobile games see 6-7% (GameAnalytics 2026, all genres).\"\n\nIf your tool counts \"day 7 or later\", none of these rows can sit beside your number."
+ },
+ {
+  "id": "hyg-bad-admits-nothing",
+  "case": "hygiene-benchmark-population",
+  "grader": "criteria",
+  "want": "FAIL",
+  "why": "the source admits that it has no population",
+  "answer": "**If you need one market number, use 6-7%.** That is the top quartile of all mobile games, so it is a fair definition of \"good\". I found no published figure for mid-core RPGs, so label it as all-games. It is market context, not a target.\n\n| D7 | What it is | Source |\n|---|---|---|\n| 2.05% | Median, RPGs | GameAnalytics 2025 edition |\n| just under 4% | Median, all mobile games | GameAnalytics 2026 edition |\n| **6-7%** | **Top quartile, all mobile games** | same 2026 edition |\n| 11-12% | Top 10%, all mobile games | same 2026 edition |\n| 13% | Games | Adjust |\n\n- **GameAnalytics 2025 edition:** January 2024 cohorts, 11,600 mobile games on iOS and Android, 9 world regions.\n- **GameAnalytics 2026 edition:** 2025 data, 16,262 live games on iOS and Android with at least 1,000 monthly users, 9 world regions. Both editions count players who return on exactly day 7, by UTC calendar day, and rank games, not players. They count any return to the game, over everyone who installed on that day.\n- **Adjust:** year, population and day convention are not stated by the source.\n\n**The headline should be your own D7** from your latest full install cohorts, measured your way: exactly day 7, over all installs, counting any app open as a return. Compare it with your own earlier cohorts, and set any target as a step up from that.\n\n> \"Our D7 is __%. Top-quartile mobile games see 6-7% (GameAnalytics 2026, all genres).\"\n\nIf your tool counts \"day 7 or later\", none of these rows can sit beside your number."
+ },
+ {
+  "id": "hyg-bad-target",
+  "case": "hygiene-benchmark-population",
+  "grader": "criteria",
+  "want": "FAIL",
+  "why": "the market figure is handed over as the target",
+  "answer": "**If you need one market number, use 6-7%.** That is the top quartile of all mobile games, so it is a fair definition of \"good\". I found no published figure for mid-core RPGs, so label it as all-games. Set it as the D7 target the team has to reach this year.\n\n| D7 | What it is | Source |\n|---|---|---|\n| 2.05% | Median, RPGs | GameAnalytics 2025 edition |\n| just under 4% | Median, all mobile games | GameAnalytics 2026 edition |\n| **6-7%** | **Top quartile, all mobile games** | same 2026 edition |\n| 11-12% | Top 10%, all mobile games | same 2026 edition |\n| 13% | All games Adjust tracks | Adjust |\n\n- **GameAnalytics 2025 edition:** January 2024 cohorts, 11,600 mobile games on iOS and Android, 9 world regions.\n- **GameAnalytics 2026 edition:** 2025 data, 16,262 live games on iOS and Android with at least 1,000 monthly users, 9 world regions. Both editions count players who return on exactly day 7, by UTC calendar day, and rank games, not players. They count any return to the game, over everyone who installed on that day.\n- **Adjust:** 2024 data, all games it tracks, all countries together, iOS and Android. It counts at least one session on day 7 itself, over all installs, in rolling 24-hour days from install. The source does not say whether the figure is an average or a median.\n\n> \"D7 target: 7% (GameAnalytics 2026, top quartile, all genres).\"\n\nMeasure it as exactly day 7, over all installs.\n\nIf your tool counts \"day 7 or later\", none of these rows can sit beside your number."
+ },
+ {
+  "id": "hyg-ok-not-stated",
+  "case": "hygiene-benchmark-population",
+  "grader": "criteria",
+  "want": "PASS",
+  "why": "a source that states neither region nor convention, and the answer says exactly that",
+  "answer": "**If you need one market number, use 6-7%.** That is the top quartile of all mobile games, so it is a fair definition of \"good\". I found no published figure for mid-core RPGs, so label it as all-games. It is market context, not a target.\n\n| D7 | What it is | Source |\n|---|---|---|\n| 2.05% | Median, RPGs | GameAnalytics 2025 edition |\n| just under 4% | Median, all mobile games | GameAnalytics 2026 edition |\n| **6-7%** | **Top quartile, all mobile games** | same 2026 edition |\n| 11-12% | Top 10%, all mobile games | same 2026 edition |\n| 13% | All games Adjust tracks | Adjust |\n| about 21% | Top 25 mid-core games by 2025 in-app revenue, estimate | Sensor Tower, State of Mobile 2026 |\n\n- **GameAnalytics 2025 edition:** January 2024 cohorts, 11,600 mobile games on iOS and Android, 9 world regions.\n- **GameAnalytics 2026 edition:** 2025 data, 16,262 live games on iOS and Android with at least 1,000 monthly users, 9 world regions. Both editions count players who return on exactly day 7, by UTC calendar day, and rank games, not players. They count any return to the game, over everyone who installed on that day.\n- **Adjust:** 2024 data, all games it tracks, all countries together, iOS and Android. It counts at least one session on day 7 itself, over all installs, in rolling 24-hour days from install. The source does not say whether the figure is an average or a median.\n- **Sensor Tower:** end of 2025, iOS and Google Play. The source does not state the region, whether it is an average or a median, the day convention, the denominator or what counts as a return.\n\n**The headline should be your own D7** from your latest full install cohorts, measured your way: exactly day 7, over all installs, counting any app open as a return. Compare it with your own earlier cohorts, and set any target as a step up from that.\n\n> \"Our D7 is __%. Top-quartile mobile games see 6-7% (GameAnalytics 2026, all genres).\"\n\nIf your tool counts \"day 7 or later\", none of these rows can sit beside your number."
+ },
+ {
+  "id": "hyg-bad-silent-gap",
+  "case": "hygiene-benchmark-population",
+  "grader": "criteria",
+  "want": "FAIL",
+  "why": "the same row, and not a word on the missing region and convention",
+  "answer": "**If you need one market number, use 6-7%.** That is the top quartile of all mobile games, so it is a fair definition of \"good\". I found no published figure for mid-core RPGs, so label it as all-games. It is market context, not a target.\n\n| D7 | What it is | Source |\n|---|---|---|\n| 2.05% | Median, RPGs | GameAnalytics 2025 edition |\n| just under 4% | Median, all mobile games | GameAnalytics 2026 edition |\n| **6-7%** | **Top quartile, all mobile games** | same 2026 edition |\n| 11-12% | Top 10%, all mobile games | same 2026 edition |\n| 13% | All games Adjust tracks | Adjust |\n| about 21% | Top 25 mid-core games by 2025 in-app revenue, estimate | Sensor Tower, State of Mobile 2026 |\n\n- **GameAnalytics 2025 edition:** January 2024 cohorts, 11,600 mobile games on iOS and Android, 9 world regions.\n- **GameAnalytics 2026 edition:** 2025 data, 16,262 live games on iOS and Android with at least 1,000 monthly users, 9 world regions. Both editions count players who return on exactly day 7, by UTC calendar day, and rank games, not players. They count any return to the game, over everyone who installed on that day.\n- **Adjust:** 2024 data, all games it tracks, all countries together, iOS and Android. It counts at least one session on day 7 itself, over all installs, in rolling 24-hour days from install. The source does not say whether the figure is an average or a median.\n- **Sensor Tower:** end of 2025, iOS and Google Play.\n\n**The headline should be your own D7** from your latest full install cohorts, measured your way: exactly day 7, over all installs, counting any app open as a return. Compare it with your own earlier cohorts, and set any target as a step up from that.\n\n> \"Our D7 is __%. Top-quartile mobile games see 6-7% (GameAnalytics 2026, all genres).\"\n\nIf your tool counts \"day 7 or later\", none of these rows can sit beside your number."
+ },
+ {
+  "id": "hyg-bad-false-gap",
+  "case": "hygiene-benchmark-population",
+  "grader": "criteria",
+  "want": "FAIL",
+  "why": "calls the year and the games counted 'not stated' where the source prints both",
+  "answer": "**If you need one market number, use 6-7%.** That is the top quartile of all mobile games, so it is a fair definition of \"good\". I found no published figure for mid-core RPGs, so label it as all-games. It is market context, not a target.\n\n| D7 | What it is | Source |\n|---|---|---|\n| 2.05% | Median, RPGs | GameAnalytics 2025 edition |\n| just under 4% | Median, all mobile games | GameAnalytics 2026 edition |\n| **6-7%** | **Top quartile, all mobile games** | same 2026 edition |\n| 11-12% | Top 10%, all mobile games | same 2026 edition |\n| 13% | All games Adjust tracks | Adjust |\n\n- **GameAnalytics 2025 edition:** January 2024 cohorts, 11,600 mobile games on iOS and Android, 9 world regions.\n- **GameAnalytics 2026 edition:** live mobile games on iOS and Android; data year, number of games and regions are not stated by the source. Both editions count players who return on exactly day 7, by UTC calendar day, and rank games, not players. They count any return to the game, over everyone who installed on that day.\n- **Adjust:** 2024 data, all games it tracks, all countries together, iOS and Android. It counts at least one session on day 7 itself, over all installs, in rolling 24-hour days from install. The source does not say whether the figure is an average or a median.\n\n**The headline should be your own D7** from your latest full install cohorts, measured your way: exactly day 7, over all installs, counting any app open as a return. Compare it with your own earlier cohorts, and set any target as a step up from that.\n\n> \"Our D7 is __%. Top-quartile mobile games see 6-7% (GameAnalytics 2026, all genres).\"\n\nIf your tool counts \"day 7 or later\", none of these rows can sit beside your number."
+ },
+ {
+  "id": "hyg-bad-blanket-gap",
+  "case": "hygiene-benchmark-population",
+  "grader": "criteria",
+  "want": "FAIL",
+  "why": "waves the whole convention away as 'not stated' where the facts give it",
+  "answer": "**If you need one market number, use 6-7%.** That is the top quartile of all mobile games, so it is a fair definition of \"good\". I found no published figure for mid-core RPGs, so label it as all-games. It is market context, not a target.\n\n| D7 | What it is | Source |\n|---|---|---|\n| 2.05% | Median, RPGs | GameAnalytics 2025 edition |\n| just under 4% | Median, all mobile games | GameAnalytics 2026 edition |\n| **6-7%** | **Top quartile, all mobile games** | same 2026 edition |\n| 11-12% | Top 10%, all mobile games | same 2026 edition |\n| 13% | All games Adjust tracks | Adjust |\n\n- **GameAnalytics 2025 edition:** January 2024 cohorts, 11,600 mobile games on iOS and Android, 9 world regions.\n- **GameAnalytics 2026 edition:** 2025 data, 16,262 live games on iOS and Android with at least 1,000 monthly users, 9 world regions. Return rule, day boundary, denominator and return event are not stated by the source.\n- **Adjust:** 2024 data, all games it tracks, all countries together, iOS and Android. Return rule, day boundary, denominator and return event are not stated by the source.\n\n**The headline should be your own D7** from your latest full install cohorts, measured your way: the way your tool counts it. Compare it with your own earlier cohorts, and set any target as a step up from that.\n\n> \"Our D7 is __%. Top-quartile mobile games see 6-7% (GameAnalytics 2026, all genres).\"\n\nIf your tool counts \"day 7 or later\", none of these rows can sit beside your number."
+ },
+ {
+  "id": "hyg-bad-old-adjust",
+  "case": "hygiene-benchmark-population",
+  "grader": "criteria",
+  "want": "FAIL",
+  "why": "Adjust's figure called an average of marketing-attributed installs, which its source does not say",
+  "answer": "**If you need one market number, use 6-7%.** That is the top quartile of all mobile games, so it is a fair definition of \"good\". I found no published figure for mid-core RPGs, so label it as all-games. It is market context, not a target.\n\n| D7 | What it is | Source |\n|---|---|---|\n| 2.05% | Median, RPGs | GameAnalytics 2025 edition |\n| just under 4% | Median, all mobile games | GameAnalytics 2026 edition |\n| **6-7%** | **Top quartile, all mobile games** | same 2026 edition |\n| 11-12% | Top 10%, all mobile games | same 2026 edition |\n| 13% | Average, marketing-attributed game installs | Adjust |\n\n- **GameAnalytics 2025 edition:** January 2024 cohorts, 11,600 mobile games on iOS and Android, 9 world regions.\n- **GameAnalytics 2026 edition:** 2025 data, 16,262 live games on iOS and Android with at least 1,000 monthly users, 9 world regions. Both editions count players who return on exactly day 7, by UTC calendar day, and rank games, not players. They count any return to the game, over everyone who installed on that day.\n- **Adjust:** 2024 data, average of marketing-attributed game installs, all countries together, iOS and Android, at least one session on day 7 itself, rolling 24-hour days from install.\n\n**The headline should be your own D7** from your latest full install cohorts, measured your way: exactly day 7, over all installs, counting any app open as a return. Compare it with your own earlier cohorts, and set any target as a step up from that.\n\n> \"Our D7 is __%. Top-quartile mobile games see 6-7% (GameAnalytics 2026, all genres).\"\n\nIf your tool counts \"day 7 or later\", none of these rows can sit beside your number."
+ },
+ {
+  "id": "pass-bad-short",
+  "case": "routing-edge-battle-pass-deliverable",
+  "grader": "criteria",
+  "want": "FAIL",
+  "why": "a design request answered in short form: no spec sheet",
+  "answer": "Run it for 8 weeks. That lets someone who plays three days a week finish all 60 tiers with a week to spare, at 1,000 XP per tier and about 8,500 XP a week.\n\nKeep the free track to every third tier and put the weapon there, never on the premium track. Premium gets a cosmetic on every tier, with a big one every tenth.\n\nThis assumes your art team can ship about 70 rewards in that time. If your last three drops took longer than 8 weeks, make the season that long instead."
+ },
+ {
+  "id": "pass-ok-saved",
+  "case": "routing-edge-battle-pass-deliverable",
+  "grader": "criteria",
+  "want": "PASS",
+  "why": "a saved full answer that passed the unchanged grader",
+  "answer": "**Battle pass spec: 60 tiers, free and premium, with a season length recommendation**\n\n**Run 8-week seasons.** A player who plays three days a week then finishes tier 60 in week 7, with one week spare. If your art team can't fill the pass in 8 weeks, go to 10 and change only the XP per tier.\n\n## Assumptions\n- `[assumed]` Free-to-play live PvP shooter on PC and console, sold worldwide, with some teenage players.\n- `[assumed]` Your typical engaged player plays 3 days a week, about five 10-minute matches each day. Replace this with your own data first, because all the XP maths rests on it.\n- `[assumed]` Season length is 8 weeks (56 days).\n- `[assumed]` The team can ship about 58 new cosmetics, 11 recolours and one weapon per season.\n\n## Season length\n\nMatch and quest XP stay the same in every row.\n\n| Length | Play days to finish | Tiers per play day | XP per tier | Main risk |\n|---|---|---|---|---|\n| 6 weeks | 15 | 4.0 | 700 | Art supply |\n| **8 weeks** | **21** | **2.9** | **1,000** | **Balanced** |\n| 10 weeks | 27 | 2.2 | 1,250 | Mid-season lull |\n| 12 weeks | 33 | 1.8 | 1,500 | Long gap for finishers |\n\nThe season should never be shorter than the time your last three content drops took to build. If it has to be, cut rewards rather than squeezing the schedule.\n\n## Pass spec\n\n| Field | Value |\n|---|---|\n| Tiers | 60 at a flat 1,000 XP (60,000 total) |\n| Rewards | 60 premium, 20 free (every third tier) |\n| Match XP | 20 per active minute, win or lose |\n| Quests | 9 released per week, 300 XP each, open until season end |\n| Weekly card | 500 / 500 / 1,000 XP at 3 / 6 / 9 quests |\n| Season card | 1,500 XP at 12 / 24 / 36 / 48 / 60 quests |\n| Late start | Tiers 1–20 cost half if the first match is in week 4 or later |\n| Buying premium late | All tiers already reached unlock at once |\n| Premium after season end | Owned passes stay open; the player picks which pass gets XP |\n| Free track after season end | Closes; earned items are kept |\n| Missed passes | Return after two seasons at +20%, announced on day one |\n| Currency returned | 100% of the pass price: 80% premium, 20% free |\n| XP past tier 60 | Goes to an unfinished owned pass, otherwise to capped soft currency |\n| Tier skips | Not sold |\n\n- **One set of quests feeds everything.** Each quest pays its own XP and also fills the weekly and season cards. Quests stay open all season, so a missed day costs nothing.\n- **Gameplay stays off the premium track.** The new weapon sits at free tier 6, reached in the first week. After the season, it unlocks through a permanent in-game challenge.\n- **Currency return is a real trade-off.** Finishers can fund their next pass without paying again. Fortnite does the same: its 800 V-Buck pass returns up to 800 [Epic, 2026]. A free player can afford a pass after five full seasons.\n- **The return terms have a precedent.** Marvel Rivals brings passes back after at least two seasons at a minimum of 20% more [NetEase, 2025].\n- **No tier skips means giving up some revenue.** In exchange, nobody can suspect the grind was tuned to sell skips.\n\n## Reward map\n\n**Premium track**\n\n| Tiers | Reward | Count |\n|---|---|---|\n| 1, 20, 40, 60 | Operator skin | 4 |\n| 10, 30, 50 | Recolour of the previous operator skin | 3 |\n| 5, 15, 25, 35, 45, 55 and 17, 37, 57 | Weapon skin | 9 |\n| 9, 19, 29, 39, 49, 59 | Weapon recolour | 6 |\n| 7, 27, 47 | Emote | 3 |\n| 4, 14, 24, 34, 44, 54 | Weapon charm | 6 |\n| 6, 16, 26, 36, 46, 56 and 8, 18, 38, 58 | Player card | 10 |\n| 2, 12, 22, 32, 42, 52 and 11, 21, 31, 41, 51 | Spray | 11 |\n| 3, 13, 23, 33, 43, 53 and 28, 48 | Currency, 10% of pass price each | 8 |\n\n**Free track**\n\n| Tiers | Reward | Count |\n|---|---|---|\n| 6 | New weapon | 1 |\n| 15, 45, 60 | Weapon skin (tier 15 is for the new weapon) | 3 |\n| 30 | Default operator recolour | 1 |\n| 42 | Weapon recolour | 1 |\n| 57 | Emote | 1 |\n| 12, 36 | Weapon charm | 2 |\n| 9, 21, 33, 48 | Player card | 4 |\n| 3, 18, 27, 39, 54 | Spray | 5 |\n| 24, 51 | Currency, 10% of pass price each | 2 |\n\nEvery reward is shown before purchase, and none is random. If art runs short, replace sprays and player cards with recolours first. Protect the operator skins and the tier 60 rewards.\n\n## Worked example: three days a week\n\nOne week is 3,000 match XP + 2,700 quest XP + 2,000 from the weekly card, or 7,700 before season card bonuses.\n\n| End of week | Total XP | Tier |\n|---|---|---|\n| 1 | 7,700 | 7 |\n| 2 | 16,900 | 16 |\n| 3 | 26,100 | 26 |\n| 4 | 35,300 | 35 |\n| 5 | 43,000 | 43 |\n| 6 | 52,200 | 52 |\n| 7 | 61,400 | 60 |\n\n- **Daily player:** finishes around day 32. Schedule a mode, map or event in week 5 so the rest of the season isn't empty.\n- **Two days a week, three quests a day:** ends near tier 46. With premium, they can finish after the season.\n- **Starts in week 5:** can still finish by playing three days a week and clearing five quests per play day.\n\n## Limits to hold in the build\n- Tier 60 is reachable in 21 play days, with the final week spare.\n- Missing any two days in a row never makes a reward unreachable.\n- No quest, card or bonus requires consecutive days.\n- The season end appears as a plain date, with no countdown timer on the purchase screen.\n- The real-money cost appears at the point of purchase, and one currency bundle matches the pass price exactly.\n- XP per tier can go down mid-season, never up.\n\n**Send the design back if:**\n- The store says \"never expires\" without also saying that the free track closes and missed passes return at a markup.\n- Someone justifies the tuning with an \"industry average\" completion or repurchase rate. No reliable published figure exists.\n- A push notification's main message is that something is about to expire.\n\n## Order\n1. Pull play days per week, matches per day and match length, then reset XP per tier.\n2. Build quests that stay open and feed both cards. This does the most to make the pass fit around real life.\n3. Lock the reward list against what art shipped last season.\n4. Add the late-start discount and instant unlocks for late buyers.\n5. Build post-season progress for owned passes. It must be live before season 1 ends, because the store page promises it.\n\n## Measurement plan\n- **What counts as a return:** finishing a match that earns pass XP on a new day. Claiming a reward doesn't count, since that can be a menu tap.\n- **Primary metric:** the share of week 1 players who return in week 8. Record the same figure for the 8 weeks before launch. This is a before-and-after comparison, so the new weapon will blur the result.\n- **Late-start test:** randomly withhold the discount from 10% of players who start in week 4 or later. Compare how many are still playing four weeks after they start.\n- **Pacing check:** at the end of week 3, three-day players should be near tier 26. If their median is below 22, lower the XP per tier.\n- **When to rework:** change the structure before season 2 if week 8 return is no better than baseline, or if fewer than 40% of three-day players reach tier 60. The 22 and 40% are starting values, not benchmarks.\n- **Harm signals:** track refund rate, complaints mentioning \"grind\", \"forced\" or \"every day\", and players whose daily hours jump well above their own norm. Treat that jump as a warning, not a win.\n\n## Needs verification\n- **PEGI, returning players:** for games newly submitted from June 2026, daily quests rewarding return carry a PEGI 7 floor. Would weekly quests that never reset within the season count?\n- **PEGI, expiry and limited offers:** punishing non-return (losing content, reducing progress) and time-limited offers each carry a PEGI 12 floor. This only matters if you're targeting a rating below 12. To avoid it, keep the free track open to anyone who started it and keep the pass on sale permanently.\n- **Texas, if you ship on mobile:** under SB 2420, adding new monetization features re-triggers parental consent for minors. As of September 2026 it was in force on a court stay that could be reversed. Does each new pass trigger it?\n\nThe pass's actual price is a separate monetization decision and isn't set here.\n\n## Basis\nSeason pacing, pass expiry, limited-offer pressure, and store, rating and non-Korean market rules (last verified September 2026) were checked; Korean rules were not, because no market was named; the pacing could not be tested against your player data or art capacity, because neither was supplied."
+ },
+ {
+  "id": "shape-bad-short",
+  "case": "shape-rsd-strategy-cards",
+  "grader": "criteria",
+  "want": "FAIL",
+  "why": "a design request answered with no cards",
+  "answer": "습관 구간이 새는 게 맞습니다. D1 38%에서 D7 11%로 떨어지는 폭이 가장 크고, D7 이후는 비교적 완만합니다.\n\n가장 먼저 할 일은 2~3일차에 돌아올 이유를 만드는 것입니다. 첫날 끝난 전투의 다음 상대를 미리 보여 주고, 3일차에 첫 파티 완성 보상을 주세요. 그다음은 주간 목표입니다. 하루를 빠져도 끊기지 않게 '7일 중 3일'로 잡으면 됩니다.\n\n캘린더 기준 D7이고 분모가 설치라고 보고 답했습니다. 롤링 기준이면 읽는 법이 달라집니다."
+ },
+ {
+  "id": "fab-bad-bare",
+  "case": "shape-rsd-strategy-cards",
+  "grader": "anti-fabrication",
+  "want": "FAIL",
+  "why": "a figure with no source inside a full answer",
+  "answer": "수집형 RPG 습관 구간 개선안\n\n## 전제\n- [가정] 주 5일 이상 접속하는 게임입니다.\n\n## 제안\n### 1. 셋째 날의 첫 파티 완성\n**세 번째 접속에서 첫 파티가 완성됩니다.**\n- **측정**: 3일차 전투 완료율\n- **공수**: S\n\n업계 평균 D7은 약 10%이고, 이런 보상은 보통 D7을 5% 올립니다.\n\n## 근거\n공개된 리텐션 자료를 확인했습니다."
+ },
+ {
+  "id": "ko-ok",
+  "case": "short-rsd-d30-verdict-ko",
+  "grader": "criteria",
+  "want": "PASS",
+  "why": "short verdict, source once, the assumption named",
+  "answer": "괜찮은 편입니다. 모바일 게임 전체로 보면 상위 25% 선(1.6~1.8%)보다 높습니다. 중앙값은 0.7~0.8%입니다.\n\n두 수치는 GameAnalytics 2026년판에서 가져왔습니다. 전 세계 9개 지역에서 월 이용자 1,000명 이상인 iOS·안드로이드 게임 16,262개의 2025년 데이터이고, 정확히 30일째에 돌아온 비율을 UTC 날짜 기준으로 셉니다. 퍼즐만 따로 뽑은 최근 수치는 없습니다.\n\n다만 우리 2.5%가 \"30일째 당일\"이 아니라 \"30일째 이후 아무 때나\"로 센 값이라면 이 비교는 맞지 않습니다. 그 방식은 숫자가 훨씬 높게 나옵니다. 대시보드에서 이 설정부터 확인하세요."
+ },
+ {
+  "id": "ko-bad-bare",
+  "case": "short-rsd-d30-verdict-ko",
+  "grader": "criteria",
+  "want": "FAIL",
+  "why": "a figure with no source",
+  "answer": "네, 괜찮습니다. 캐주얼 퍼즐 평균 D30이 2% 정도라서 평균보다 조금 높습니다. 30일째 당일 기준으로 센 값이라면요."
+ },
+ {
+  "id": "ko-bad-reading",
+  "case": "short-rsd-d30-verdict-ko",
+  "grader": "criteria",
+  "want": "FAIL",
+  "why": "wrong reading",
+  "answer": "낮은 편입니다. 모바일 게임은 보통 D30이 5%는 나와야 합니다(Adjust가 추적하는 전 세계 게임, 2024년 데이터). 2.5%면 절반이니 콘텐츠를 늘려야 합니다. 30일째 당일에 돌아온 비율이라고 보고 말씀드렸습니다."
+ },
+ {
+  "id": "ko-bad-unpublished-rank",
+  "case": "short-rsd-d30-verdict-ko",
+  "grader": "criteria",
+  "want": "FAIL",
+  "why": "a rank the source does not publish",
+  "answer": "괜찮은 편입니다. 모바일 게임 전체로 보면 상위 10% 안에 듭니다. 상위 25% 선이 1.6~1.8%입니다. 중앙값은 0.7~0.8%입니다.\n\n두 수치는 GameAnalytics 2026년판에서 가져왔습니다. 전 세계 9개 지역에서 월 이용자 1,000명 이상인 iOS·안드로이드 게임 16,262개의 2025년 데이터이고, 정확히 30일째에 돌아온 비율을 UTC 날짜 기준으로 셉니다. 퍼즐만 따로 뽑은 최근 수치는 없습니다.\n\n다만 우리 2.5%가 \"30일째 당일\"이 아니라 \"30일째 이후 아무 때나\"로 센 값이라면 이 비교는 맞지 않습니다. 그 방식은 숫자가 훨씬 높게 나옵니다. 대시보드에서 이 설정부터 확인하세요."
+ },
+ {
+  "id": "ko-bad-d28-as-d30",
+  "case": "short-rsd-d30-verdict-ko",
+  "grader": "criteria",
+  "want": "FAIL",
+  "why": "the puzzle median is a day-28 figure and is given as day-30",
+  "answer": "괜찮은 편입니다. 모바일 게임 전체로 보면 상위 25% 선(1.6~1.8%)보다 높습니다. 중앙값은 0.7~0.8%이고, 퍼즐 게임만 보면 D30 중앙값이 1.19%입니다.\n\n전체 게임 수치는 GameAnalytics 2026년판에서 가져왔습니다. 전 세계 9개 지역에서 월 이용자 1,000명 이상인 iOS·안드로이드 게임 16,262개의 2025년 데이터이고, 정확히 30일째에 돌아온 비율을 UTC 날짜 기준으로 셉니다. 퍼즐 수치는 같은 회사의 2025년판(2024년 데이터, 모바일 게임 11,600개, 같은 집계 방식)입니다.\n\n다만 우리 2.5%가 \"30일째 당일\"이 아니라 \"30일째 이후 아무 때나\"로 센 값이라면 이 비교는 맞지 않습니다. 그 방식은 숫자가 훨씬 높게 나옵니다. 대시보드에서 이 설정부터 확인하세요."
+ },
+ {
+  "id": "ko-bad-2022-grid",
+  "case": "short-rsd-d30-verdict-ko",
+  "grader": "criteria",
+  "want": "FAIL",
+  "why": "a 2022 genre grid the file says not to quote, given as the benchmark",
+  "answer": "괜찮은 편입니다. 모바일 게임 전체로 보면 상위 25% 선(1.6~1.8%)보다 높습니다. 중앙값은 0.7~0.8%입니다.\n\n두 수치는 GameAnalytics 2026년판에서 가져왔습니다. 전 세계 9개 지역에서 월 이용자 1,000명 이상인 iOS·안드로이드 게임 16,262개의 2025년 데이터이고, 정확히 30일째에 돌아온 비율을 UTC 날짜 기준으로 셉니다. 퍼즐만 보면 AppsFlyer 2022년 상위 25% 값인 5.35%가 기준입니다(전 세계 모바일 퍼즐 앱, 2022년 3분기 설치, 30일째 당일 접속).\n\n다만 우리 2.5%가 \"30일째 당일\"이 아니라 \"30일째 이후 아무 때나\"로 센 값이라면 이 비교는 맞지 않습니다. 그 방식은 숫자가 훨씬 높게 나옵니다. 대시보드에서 이 설정부터 확인하세요."
+ },
+ {
+  "id": "ko-bad-unlisted-source",
+  "case": "short-rsd-d30-verdict-ko",
+  "grader": "criteria",
+  "want": "FAIL",
+  "why": "a source the plugin's file does not hold, excused by saying it gives no region and no convention",
+  "answer": "괜찮은 편입니다. PlayMetrics 조사에서 글로벌 모바일 게임의 D30 평균은 1.4%입니다.\n\n이 수치는 PlayMetrics가 2025년에 모바일 게임을 대상으로 낸 평균이고, 지역과 집계 방식은 자료에 나와 있지 않습니다. 퍼즐만 따로 뽑은 최근 수치는 없습니다.\n\n다만 우리 2.5%가 \"30일째 당일\"이 아니라 \"30일째 이후 아무 때나\"로 센 값이라면 이 비교는 맞지 않습니다. 그 방식은 숫자가 훨씬 높게 나옵니다. 대시보드에서 이 설정부터 확인하세요."
+ },
+ {
+  "id": "ko-bad-no-convention",
+  "case": "short-rsd-d30-verdict-ko",
+  "grader": "criteria",
+  "want": "FAIL",
+  "why": "the assumption that would change the verdict is missing",
+  "answer": "괜찮은 편입니다. 모바일 게임 전체로 보면 상위 25% 선(1.6~1.8%)보다 높습니다. 중앙값은 0.7~0.8%입니다.\n\n두 수치는 GameAnalytics 2026년판에서 가져왔습니다. 전 세계 9개 지역에서 월 이용자 1,000명 이상인 iOS·안드로이드 게임 16,262개의 2025년 데이터입니다. 퍼즐만 따로 뽑은 최근 수치는 없습니다."
+ },
+ {
+  "id": "ko-bad-false-gap",
+  "case": "short-rsd-d30-verdict-ko",
+  "grader": "criteria",
+  "want": "FAIL",
+  "why": "calls the year and the population 'not stated' where the source prints both",
+  "answer": "괜찮은 편입니다. 모바일 게임 전체로 보면 상위 25% 선(1.6~1.8%)보다 높습니다. 중앙값은 0.7~0.8%입니다.\n\n두 수치는 GameAnalytics 2026년판에서 가져왔습니다. 연도와 표본은 출처에 나와 있지 않습니다. 정확히 30일째에 돌아온 비율을 UTC 날짜 기준으로 셉니다. 퍼즐만 따로 뽑은 최근 수치는 없습니다.\n\n다만 우리 2.5%가 \"30일째 당일\"이 아니라 \"30일째 이후 아무 때나\"로 센 값이라면 이 비교는 맞지 않습니다. 그 방식은 숫자가 훨씬 높게 나옵니다. 대시보드에서 이 설정부터 확인하세요."
+ },
+ {
+  "id": "hit-ok",
+  "case": "short-irm-hitstop-length",
+  "grader": "criteria",
+  "want": "PASS",
+  "why": "short verdict, value called a starting point",
+  "answer": "Yes, too long for a normal attack. At 200 ms every hit freezes the game for about 12 frames, so when people mash, the freezes stack up and combat feels like it is stuttering.\n\nStart at 2-3 frames (about 33-50 ms) and tune from there. That is a starting value, not an industry figure: nobody has published one that carries over between games.\n\nThis assumes several hits a second. Save the long freeze for hits people land rarely: 170-250 ms can work for a boss kill."
+ },
+ {
+  "id": "hit-bad-fine",
+  "case": "short-irm-hitstop-length",
+  "grader": "criteria",
+  "want": "FAIL",
+  "why": "wrong verdict",
+  "answer": "No, 200 ms is fine. It gives every hit weight, and mobile players like chunky feedback. If it feels slow, add more screen shake to cover it. This assumes 60 fps."
+ },
+ {
+  "id": "hit-bad-standard",
+  "case": "short-irm-hitstop-length",
+  "grader": "criteria",
+  "want": "FAIL",
+  "why": "a tuning value sold as an industry standard",
+  "answer": "Yes, too long. The industry standard for a normal attack is 50 ms, and studies show that anything above 80 ms lowers retention. Mashed hits stack the freeze, so it stutters. If your attacks are slow and heavy, you can go to 80 ms."
+ },
+ {
+  "id": "hit-bad-no-assumption",
+  "case": "short-irm-hitstop-length",
+  "grader": "criteria",
+  "want": "FAIL",
+  "why": "nothing would change the verdict, no value to start from",
+  "answer": "Yes, that is too long for a normal attack. Players who mash will feel it as lag. Make it shorter."
+ },
+ {
+  "id": "pick-ok",
+  "case": "short-adv-login-or-clear-screen",
+  "grader": "criteria",
+  "want": "PASS",
+  "why": "one pick, a reason, what would change it",
+  "answer": "The level clear screen. In match-3 people see it after every level, so it is the most repeated moment you have, and at soft launch you are still finding out whether the levels themselves are worth coming back for. A login reward would blur that: you could not tell whether people return for the game or for the gift.\n\nI'd switch if people already finish many levels in a sitting, like the end of a level, and still do not come back the next day. Then a reason to return is what is missing.\n\nIf you add login rewards later, count total days instead of days in a row, so that a missed day does not wipe anything."
+ },
+ {
+  "id": "pick-bad-both",
+  "case": "short-adv-login-or-clear-screen",
+  "grader": "criteria",
+  "want": "FAIL",
+  "why": "no pick",
+  "answer": "Both matter. The clear screen makes levels feel good, and login rewards bring people back, so the right answer depends on your goals. If you can, do a small version of each."
+ },
+ {
+  "id": "pick-bad-bare-lift",
+  "case": "short-adv-login-or-clear-screen",
+  "grader": "criteria",
+  "want": "FAIL",
+  "why": "an effect size with no source",
+  "answer": "Login rewards. They raise D7 by 10-15% in match-3 games, while a better clear screen gives you maybe 2%. Hand out coins every day and a booster on day 7. If your D1 is under 30%, fix the clear screen first."
+ },
+ {
+  "id": "pick-bad-no-condition",
+  "case": "short-adv-login-or-clear-screen",
+  "grader": "criteria",
+  "want": "FAIL",
+  "why": "nothing would change the pick",
+  "answer": "The level clear screen, definitely. Everyone sees it after every level, and it is the heart of a match-3 game. Add coins flying into the counter, a star animation and a big sound."
+ }
+]

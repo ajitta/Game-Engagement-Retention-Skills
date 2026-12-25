@@ -34,7 +34,7 @@ Merging them produces "add rewards and send a notification". Keeping them apart 
 
 ### Eleven modes
 
-A mode is chosen before anything is written, but it is never printed: line 1 of the answer is a plain-language label of the deliverable in the output language (`Cadence spec — battle pass`, `보상 순간 설계 — 강화 실패 구간`), and the internal mode name never appears. `--mode <name>` still selects the mode explicitly. The mode decides which reference modules are read and what artifact comes out — so a pasted cohort table earns a curve reading instead of five proposals, and a battle-pass ask earns a fillable spec sheet.
+A mode is chosen before anything is written, but it is never printed: line 1 of an answer in full form is a plain-language label of the deliverable in the output language (`Cadence spec — battle pass`, `보상 순간 설계 — 강화 실패 구간`), and the internal mode name never appears. `--mode <name>` still selects the mode explicitly. The mode decides which reference modules are read and what artifact comes out — so a pasted cohort table earns a curve reading instead of five proposals, and a battle-pass ask earns a fillable spec sheet.
 
 | Skill | Mode | Fires when | Output artifact |
 |---|---|---|---|
@@ -91,9 +91,9 @@ Reward-moment design — top-down roguelike, post-room upgrade pick
 - **Effort**: S (client-only, constants remote-configurable) · **Depends on**: nothing · **Kill if**: pair completion lands under chance +5pp
 ```
 
-Every answer carries the same fixed sections in the same order: the deliverable label → assumptions (**at most four lines**, only the guesses that would change *which* proposals you get, each tagged) → the mode's body → ordering by **impact per unit effort** → measurement plan → a redesign section only when a legal or platform bound actually failed → jurisdiction flags → the one-line boundary, only when part of the request is out of scope → **basis — one line in the designer's own words naming the checks that ran, and any check that could not be run**. That last line is a compliance device, not decoration: a skipped mandatory read surfaces there as a check that could not be run, in plain language and never as a filename.
+Every design answer carries the same fixed sections in the same order: the deliverable label → assumptions (**at most four lines**, only the guesses that would change *which* proposals you get, each tagged) → the mode's body → ordering by **impact per unit effort** → measurement plan → a redesign section only when a legal or platform bound actually failed → jurisdiction flags → the one-line boundary, only when part of the request is out of scope → **basis — one line in the designer's own words naming the checks that ran, and any check that could not be run**. That last line is a compliance device, not decoration: a skipped mandatory read surfaces there as a check that could not be run, in plain language and never as a filename. A question that one verdict, number or reading answers may skip that form: you get the answer, the assumption that would change it, and the source of any figure.
 
-Two rules the format enforces against invention. Effort is a band (S ≤1 week / M 1–3 weeks / L >3 weeks or new art or a systems change); ship **order** is stated, but ship weeks, headcounts and costs never are, because the model cannot know your calendar. And any number the skill introduces carries `[source | population | year | definition]` inline, or it is not written.
+Two rules the format enforces against invention. Effort is a band (S ≤1 week / M 1–3 weeks / L >3 weeks or new art or a systems change); ship **order** is stated, but ship weeks, headcounts and costs never are, because the model cannot know your calendar. And any number the skill introduces shows its source, whose population, year and definition stand once in the answer, or it is not written.
 
 **Language.** Answers follow the input language. Korean in → Korean out, with Korean headings and tags (the skill files name every heading and tag in English and the model translates them, so `[assumed]` becomes `[가정]`); never bilingual headings, never a template that reads as a filled-in form.
 
@@ -178,16 +178,16 @@ Copy the three folders under `plugin/skills/` into any `.claude/skills/` directo
 
 ## Token cost
 
-Measured with `claude --plugin-dir ./plugin plugin details game-engagement-retention` on Claude Code 2.1.355, 2026-12-25, for 3.6.8.
+Measured with `claude --plugin-dir ./plugin plugin details game-engagement-retention` on Claude Code 2.1.355, 2026-12-25, for 3.6.9.
 
 | Component | Always-on | On-invoke |
 |---|---|---|
 | Plugin total, all three skills registered | ~1,789 tok | — |
 | Each skill's routing frontmatter | ~580–620 tok | — |
-| `engagement-retention-advisor` body | — | ~9.8k |
-| `interaction-reward-moments` body | — | ~10.3k |
-| `retention-strategy-designer` body | — | ~10k |
-| Reference modules | — | 2–3 per invocation plus one or two `domain-ethics/` files; not re-measured for 3.6.8 (for 3.5.2: +6k to +20k on top of the body, tiktoken `cl100k_base`) |
+| `engagement-retention-advisor` body | — | ~10k |
+| `interaction-reward-moments` body | — | ~10.5k |
+| `retention-strategy-designer` body | — | ~10.2k |
+| Reference modules | — | 2–3 per invocation plus one or two `domain-ethics/` files; not re-measured for 3.6.9 (for 3.5.2: +6k to +20k on top of the body, tiktoken `cl100k_base`) |
 
 These figures do not compare with earlier ones. 3.6.4, whose three `SKILL.md` files differ from these by a few sentences, read ~1,139 tok always-on and bodies of ~7.1k / ~7.5k / ~7.2k on 2026-12-22, on the same Claude Code 2.1.355. So neither the files nor the CLI version explains the difference; the cause is not known.
 
@@ -204,7 +204,7 @@ Game-Engagement-Retention-Skills/
 │       ├── interaction-reward-moments/      # SKILL.md + 9 modules
 │       ├── retention-strategy-designer/     # SKILL.md + 8 modules
 │       └── engagement-retention-advisor/    # SKILL.md + 7 modules + domain-ethics/ (6 per-domain files)
-├── evals/                   # 42 cases, ten families, one prompt + graders each; README.md
+├── evals/                   # 45 cases, eleven families, one prompt + graders each; README.md
 ├── scripts/                 # check-shared-blocks · check-no-facts-in-skills
 │                            #   · check-ethics-rows · check-claims · check-frontmatter
 │                            #   · negative-tests.sh (breaks the tree to prove the five fail)
