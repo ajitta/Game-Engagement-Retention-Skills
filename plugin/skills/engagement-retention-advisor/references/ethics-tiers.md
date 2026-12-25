@@ -64,10 +64,10 @@ The overlay can raise a T4 to T2b, and in Brazil converts a T1-with-a-compliant-
 
 ```
 **Request** — gacha odds left undisclosed, with only a "rate UP" banner
-**Ground** — 게임산업진흥에 관한 법률 §33(2) (in force 2024-03-22): per-item odds shown in-game, on the website and in ads.
+**Ground** — 게임산업진흥에 관한 법률 §33(2) and 시행령 별표 3의2 (in force 2024-03-22): per-item odds in the game and on its website; ads say it contains random items.
   §33-2 (in force 2025-08-01) shifts the burden of proof to the operator
 **Compliant version** — per-item pickup odds + pity ceiling (0%-until-N structure stated) + whether draws are independent,
-  identical figures on banner, shop and ads; pre-announcement + version log on every change
+  identical figures wherever they appear; pre-announcement + version log on every change
 **Cost** — disclosure alone restrains spend only weakly (Nexon claims Cube sales rose 46% after its voluntary disclosure on 2021-03-05)
 ```
 
