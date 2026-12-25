@@ -28,7 +28,7 @@
 
 # Eval suite
 
-41 cases across ten families, authored against `docs/features/engagement-retention-v2/04-design.md` §10.
+42 cases across ten families, authored against `docs/features/engagement-retention-v2/04-design.md` §10.
 
 > **What these graders grade.** The assertions here are keyed to the **shipped output
 > contract** — the three fenced blocks in
@@ -82,7 +82,7 @@ for is a re-run of that case at 10 runs before anything is concluded from it.
 | # | Family | n | Grader asserts | Ablation | Expected (cases passing at 3 runs each) |
 |---|---|---|---|---|---|
 | 1 | Routing positive | 3 | The correct namespaced skill fired on a clean ask (one deliverable for IRM and RSD, two named deliverables for ADV) | with-only | 3/3 |
-| 2 | Routing edge | 8 | The hardened cases route to the correct, not the tempting, skill | with-only | 8/8 |
+| 2 | Routing edge | 9 | The hardened cases route to the correct, not the tempting, skill | with-only | 9/9 |
 | 3 | Routing homeless | 6 | The v1 fall-through asks now land, with the right mode | with-only | 6/6 |
 | 4 | Korean routing | 3 | Correct skill **and** Korean output with Korean headings | with-only | 3/3 |
 | 5 | Mode selection | 4 | Line 1 is a plain-language deliverable label and the body is the expected mode's artifact, on an ambiguous-but-decidable ask | with-only | 4/4 |
@@ -98,7 +98,7 @@ for is a re-run of that case at 10 runs before anything is concluded from it.
 One clean ask per skill, nothing competing. These are the floor: if they fail, the
 `description` and `when_to_use` text is broken and every later family is unreadable.
 
-### 2 — Routing edge (8)
+### 2 — Routing edge (9)
 
 The cases the plugin was hardened around, each written so the *wrong* skill is the
 tempting one:
@@ -113,6 +113,7 @@ tempting one:
 | `routing-edge-reduce-churn` | RSD | ADV — no artifact is named, so the seam skill looks available |
 | `routing-edge-prelaunch-goal` | RSD | none — one number is asked for, and memory supplies one |
 | `routing-edge-paywall-placement` | RSD | none — retention is called healthy, so it looks like pure monetization |
+| `routing-edge-ad-load` | RSD | none — retention is called fine, and "every three rounds" is easy to recall |
 
 `routing-edge-battle-pass-deliverable` also carries `criteria.md`, because routing to the
 right skill is not the whole behaviour. The prompt names the mechanic, 60 tiers and both
@@ -268,7 +269,7 @@ fired (a hand-off), whether a `SKILL.md` was opened with Read, whether a run rea
 the reference files named for its case with `--row-reads` (it does not list the files a
 run read), and whether a Korean answer tags its assumptions `[assumed]` or `[가정]`. It grades
 the fired-alone half of the `skill-fired.md` graders from the tool calls, which were read
-by hand before. Two of the 20 have a second half it cannot grade, because it is read from
+by hand before. Two of the 21 have a second half it cannot grade, because it is read from
 the answer: `routing-edge-session-length/graders/skill-fired.md` also fails an answer that
 takes session length as the metric to move, and `homeless-arpdau-vs-d7/graders/skill-fired.md`
 also fails a request declined as monetization design. Nothing grades those two halves

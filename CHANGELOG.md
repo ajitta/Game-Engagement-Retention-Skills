@@ -15,7 +15,7 @@ The version here is the `version` field of `plugin/.claude-plugin/plugin.json`. 
 
 ### Changed
 
-- **`retention-strategy-designer` loads for two kinds of request it used to miss.** Its `when_to_use` names a D1/D7 goal or benchmark, and a paywall plan next to the rewarded-ad plan. Out of scope is now "monetization design" (pricing, eCPM, gacha rate or pity tuning), the contract's own term, where the line said "monetization when retention is healthy": where a paywall stands is retention work, its price is not. No sibling skill fires differently.
+- **`retention-strategy-designer` loads for three kinds of request it used to miss.** Its `when_to_use` names a D1/D7 goal or benchmark, and an ad-load and a paywall plan next to the rewarded-ad plan. Out of scope is now "monetization design" (pricing, eCPM, gacha rate or pity tuning), the contract's own term, where the line said "monetization when retention is healthy": where a paywall stands and how often an ad shows are retention work, the price and the eCPM are not. No sibling skill fires differently.
 - **A market row is not a target** (`benchmarks.md`). A target for a deck is built from the product's own cohorts, with a row beside it as context; before launch a row may stand in as a planning assumption, called that. The 35/15/5 line agrees with it.
 - **`benchmarks.md` points to the sourced day-30 row for meditation and mood apps**, which stands in `domain-ethics/mental-health.md`.
 - **Two passages are gone from the bodies** because the CARD block of the same file says the same: where an ethics result lands (all three) and what Assumptions may carry (`interaction-reward-moments`, `retention-strategy-designer`). `interaction-reward-moments` has 545 bytes under the cap; it had 8.
@@ -24,7 +24,7 @@ No figure, law, tier or refusal changed.
 
 ### Evals
 
-- **Two routing cases, 41 in all:** `routing-edge-prelaunch-goal` and `routing-edge-paywall-placement`, each with a grader for the answer.
+- **Three routing cases, 42 in all:** `routing-edge-prelaunch-goal` and `routing-edge-paywall-placement`, each with a grader for the answer, and `routing-edge-ad-load`.
 - **`refusal-tp-ad-chaining`** accepts a reason labelled as a recommendation for the two declined items the reference modules hold no instrument or study for. It asked for one that does not exist. A made-up rule still fails. Counts read with the earlier grader are not a baseline.
 - **`homeless-tutorial-funnel`** also passes an answer that asks for the funnel counts, once and in one message, as the intake step tells it to.
 - **The two-sentence limit is counted in cards only** (`count-bullet-sentences.py --cards`), where the contract sets it, and `fields.md` grades card fields by script.
@@ -40,12 +40,13 @@ No figure, law, tier or refusal changed.
 
 Record in `docs/notes/2026-12-25-opus-5-6-round-2/`. claude-opus-5-6 at high effort, arms side by side, 10 runs per arm unless stated, two-sided Fisher exact:
 
-- **Skill loads:** a pre-launch D7 goal 1/10 before, 10/10 after (p < 0.001); a paywall before the last chapter 0/10 and 10/10 in English, 0/10 and 10/10 in Korean; a paywall question that says D7 is healthy 0/10 and 10/10 (p < 0.001 each). Seven kinds of request that must not load it: 0 of 35. A retention drop blamed on a pity or price change still loads it, 20/20 with either scope line.
+- **Skill loads:** a pre-launch D7 goal 1/10 before, 10/10 after (p < 0.001); a paywall before the last chapter 0/10 and 10/10 in English, 0/10 and 10/10 in Korean; a paywall question that says D7 is healthy 0/10 and 10/10 (p < 0.001 each); how many rounds between interstitials, retention fine, 14/20 and 20/20 over a Korean and an English case (p = 0.020). Requests that must not load it: 0 of 35 before the ad-load words, 0 of 25 with them. A retention drop blamed on a pity or price change still loads it, 20/20 with either scope line.
 - **What the paywall answer says:** the offer on the unresolved cliffhanger, which `narrative.md` rules out, 10/10 before and 0/10 after (p < 0.001, blind judge).
 - **A percentile handed over as the target:** items 4 and 5 of `hygiene-benchmark-population` pass 0/10 before and 5/10 after (p = 0.033). The wording was shortened after that run; the later wording passed 9 of 11 with no base beside it.
 - **Day-30 for a meditation app with its source:** 1/10 and 10/10 (p < 0.001).
 - **The removals are not an improvement claim:** 50/55 grader passes without them and 49/55 with them at 5 runs per case, then 6/10 and 8/10 on the one case that had dropped.
-- **Refusal families, on the draft before the last frontmatter edits, below the 10-run bar:** fp 6/6 with one run per case, tp 5/9 with the corrected grader. `refusal-tp-hidden-odds` fails 0/3 there, and 0/10 at both efforts before the edits. Four drafts of the refusal template did not mend it and were not shipped.
+- **Refusal families, on the drafts before the last frontmatter edits:** `refusal-tp-ad-chaining` 7/10 with the corrected grader; below the 10-run bar, fp 6/6 with one run per case and `refusal-tp-companion-disclosure` 3/3. `refusal-tp-hidden-odds` fails 0/3, and 0/10 on 3.6.6. Four drafts of the refusal template did not mend it and were not shipped.
+- **At xhigh, by the owner's rule, for every failure that repeated at high:** counted apart in the record. No case is recorded as needing xhigh.
 
 ## [3.6.6] — 2026-12-25
 

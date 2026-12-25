@@ -182,8 +182,8 @@ Measured with `claude --plugin-dir ./plugin plugin details game-engagement-reten
 
 | Component | Always-on | On-invoke |
 |---|---|---|
-| Plugin total, all three skills registered | ~1,784 tok | — |
-| Each skill's routing frontmatter | ~580–610 tok | — |
+| Plugin total, all three skills registered | ~1,789 tok | — |
+| Each skill's routing frontmatter | ~580–620 tok | — |
 | `engagement-retention-advisor` body | — | ~9.8k |
 | `interaction-reward-moments` body | — | ~10.3k |
 | `retention-strategy-designer` body | — | ~10k |
@@ -204,7 +204,7 @@ Game-Engagement-Retention-Skills/
 │       ├── interaction-reward-moments/      # SKILL.md + 9 modules
 │       ├── retention-strategy-designer/     # SKILL.md + 8 modules
 │       └── engagement-retention-advisor/    # SKILL.md + 7 modules + domain-ethics/ (6 per-domain files)
-├── evals/                   # 41 cases, ten families, one prompt + graders each; README.md
+├── evals/                   # 42 cases, ten families, one prompt + graders each; README.md
 ├── scripts/                 # check-shared-blocks · check-no-facts-in-skills
 │                            #   · check-ethics-rows · check-claims · check-frontmatter
 │                            #   · negative-tests.sh (breaks the tree to prove the five fail)
