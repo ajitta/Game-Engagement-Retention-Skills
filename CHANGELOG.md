@@ -11,7 +11,7 @@ The version here is the `version` field of `plugin/.claude-plugin/plugin.json`. 
 
 ## [Unreleased]
 
-## [3.6.9] — 2026-12-26
+## [3.6.9] — 2026-12-29
 
 ### Changed
 

@@ -171,7 +171,7 @@ The gain in the benchmark case does not depend on the grader's facts: 3.6.8 pass
 
 **Blind preference, final text against 3.6.8:** Korean day 30 10–0, benchmark case 8–2, pasted curve 2–3, pre-launch goal 0–5.
 
-**One condition was missed.** No case was to grow by more than a third. "what D7 number should i put as our goal? just the number pls" did, 512 characters against 347. It had grown as much the day before with the old file (518 against 343). It is the source line the owner's second point asks for, and the reader preferred the shorter answer all five times. Dropping fields there would change his decision, so it is his to say.
+**One condition was missed.** No case was to grow by more than a third. "what D7 number should i put as our goal? just the number pls" did, 512 characters against 347. It had grown as much the day before with the old file (518 against 343). It is the source line the owner's second point asks for, and the reader preferred the shorter answer all five times. Dropping fields there would change his decision, so he was asked: "Just the number", below.
 
 ## Just the number: the rule, written before the runs (2026-12-26)
 
@@ -207,7 +207,7 @@ The repaired text met points 1 and 2 and failed point 3 twice. By the rule above
 
 The five failing answers were read. Their verdict is right each time. What is missing stands beside a side source: that Adjust counts the day itself (2), that its games are another population (2, one of them also in the first group), the market of the 2025 edition (1); and one ranks the user's game against "top puzzle games" with no source. The first wording had failed the same case with 1 of 5. So a sentence that lets one kind of answer cut its source also thins the sources of ordinary answers, at least in this case; 10 answers do not prove it.
 
-**What 3.6.9 does instead:** a "just the number" question gets the number with its full source line, about a third longer than in 3.6.8, and the blind reader likes that less. The owner chose the shorter form on 26 December; whether 3.6.9 goes out without it is his to say.
+**What 3.6.9 does instead:** a "just the number" question gets the number with its full source line, about a third longer than in 3.6.8, and the blind reader likes that less. The owner chose the shorter form on 26 December. On 29 December he heard that it had failed its test and decided that 3.6.9 goes out without it.
 
 Cost of this part, both days: 164 answers and 145 judgements, $55. Not in that sum: 40 preference readings and the readings of the text.
 
