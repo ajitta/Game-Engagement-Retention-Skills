@@ -189,6 +189,28 @@ The first wording met points 1 and 2 and failed point 3: `hygiene-benchmark-popu
 
 The one repair puts both back to the words of `bc7123a`. The exception stands in the CARD block alone and begins with "If only"; the bullet closes with a pointer to it. All points are run again, none carried over. The thresholds stay, with two changes to the design: `bc7123a` runs next to the new text on both cases of point 3, to tell an effect of the text from the ordinary spread, and the Korean day-30 case gets 10 runs per arm with 8 of 10 needed, the same share as 4 of 5. The numbers decide on the new text alone: if it is under one of them, `bc7123a` stays, also when `bc7123a` is under it too, and the record says that.
 
+### The result: the exception does not ship (2026-12-29)
+
+The repaired text met points 1 and 2 and failed point 3 twice. By the rule above the text of `bc7123a` stays, and that is what 3.6.9 carries. The runs of 26 December were cut off by a usage limit after 6 of the 90; the other 84 ran on the 29th, arms next to each other.
+
+| | `bc7123a` | shrunk source | needed | |
+|---|---|---|---|---|
+| 1. "Just the number", characters (3.6.8: 367) | 500 | 365 | at most 489 | met |
+| publisher, edition, data year; called a goal or an assumption | 10/10 | 10/10 | 10/10 | met |
+| own grader | 10/10 | 10/10 | 9/10 | met |
+| chosen by the blind reader over `bc7123a`; over 3.6.8 | | 8/10; 9/10 | 5/10; 2/10 | met |
+| 2. the warning, Korean and English question | | 5/5, 5/5 | 5/5 each | met |
+| 3. `hygiene-benchmark-population` | 9/10 | 8/10 | 7/10 | met |
+| `short-rsd-d30-verdict-ko` | 9/10 | 5/10 (p = 0.14) | 8/10 | **failed** |
+| Korean design request, sources with their fields | 5/5 | 5/5 | 4/5 | met |
+| its full form, headings in Korean | 5/5 | 4/5 (one `## Basis`) | 5/5 | **failed** |
+
+The five failing answers were read. Their verdict is right each time. What is missing stands beside a side source: that Adjust counts the day itself (2), that its games are another population (2, one of them also in the first group), the market of the 2025 edition (1); and one ranks the user's game against "top puzzle games" with no source. The first wording had failed the same case with 1 of 5. So a sentence that lets one kind of answer cut its source also thins the sources of ordinary answers, at least in this case; 10 answers do not prove it.
+
+**What 3.6.9 does instead:** a "just the number" question gets the number with its full source line, about a third longer than in 3.6.8, and the blind reader likes that less. The owner chose the shorter form on 26 December; whether 3.6.9 goes out without it is his to say.
+
+Cost of this part, both days: 164 answers and 145 judgements, $55. Not in that sum: 40 preference readings and the readings of the text.
+
 ## The graders against wrong answers
 
 `grader-examples.json` holds 40 wrong answers and 12 right ones, 35 and 11 of them from the first day, all but two of those written before the comparison: a bare number, a missing population, year or convention, two editions passed off as one source, a day-28 figure given as day 30, a rank nobody publishes, a 2022 grid the file says not to quote, a source outside the file that excuses its own gaps, a wrong reading, no verdict, a design request answered in the short form or without cards. In the run before the comparison 43 of 44 came out as expected; one answer meant to be right left out the regions its source covers, was completed, and passes. The two benchmark graders changed after that, and their examples were judged again, twice each: 34 of 34 as expected. The last change came from both readers at once: a source outside the plugin's file could excuse its own missing fields. A wrong answer of that kind passed once in two judgements before the change and fails now. It makes both graders stricter; the counts in the first table were read before it, the last table after it. The 3.6.7 graders reject all seven right short answers they were given. `check-graders.py` runs the set again.
