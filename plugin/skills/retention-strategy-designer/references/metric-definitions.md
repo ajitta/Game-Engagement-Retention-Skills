@@ -41,7 +41,7 @@ A retention figure measures a product *under a definition, a population and a da
 
 [GameAnalytics Docs 2025 · Adjust Help 2025 · AppsFlyer Help 2025 · Airbridge Help 2024]
 
-Adjust: "ONLY users who have completed the entire 24 hours of day 2 are included in the calculation". Airbridge's worked case: install 20:00 on 2024-01-01, open 08:00 on 2024-01-02 counts as a Day 1 return, 12 hours later. GA4/Firebase adds a 30-minute inactivity timeout (max 7h55m); an "engaged session" needs >10 s, a key event, or 2+ screen views [Google | 2025] — so a game that backgrounds often reports 2–3× more sessions in GameAnalytics than in GA4 for identical behaviour, and any session-count or session-length figure without its session rule is unfalsifiable.
+Adjust, for its "in cohort" revenue metrics: "ONLY users who have completed the entire 24 hours of day 2 are included in the calculation". Airbridge's worked case: install 20:00 on 2024-01-01, open 08:00 on 2024-01-02 counts as a Day 1 return, 12 hours later. GA4/Firebase adds a 30-minute inactivity timeout (max 7h55m); an "engaged session" needs >10 s, a key event, or 2+ screen views [Google | 2025] — so a game that backgrounds often reports 2–3× more sessions in GameAnalytics than in GA4 for identical behaviour, and any session-count or session-length figure without its session rule is unfalsifiable.
 
 **Korea.** Airbridge, the dominant Korean MMP, is calendar-based, so its numbers compare to AppsFlyer and **not** to Adjust or to a default Amplitude chart. GameAnalytics anchors on UTC: a player at UTC+9 installing at 08:30 KST is still on UTC "yesterday" until 09:00 KST, so a KST-calendar in-house D1 and a GameAnalytics benchmark are offset systematically, not randomly.
 
@@ -51,7 +51,7 @@ GameAnalytics' 2025 edition reported D28, its 2026 edition reports D30; Adjust r
 
 ## DAU/MAU is a fit-to-cadence diagnostic, not a quality score
 
-Gaming stickiness "leveled off at 32%" in both APAC and North America [Mixpanel | 2026 | 517.6B events, 808.2M devices]. PC median DAU/MAU is 4–5%, P75 ~7%, P90 13–15% [GameAnalytics | 2026 | 3,582 PC games ≥100 MAU, ≥4 months live]. Both correct: stickiness measures only whether the intended cadence is daily. Tencent says the same of WeChat mini-games' 500M MAU — 「5亿月活里仍有大量用户尚未养成高频习惯」 — while WeChat itself has almost no DAU/MAU gap [WeChat Mini-Game Developer Conference | 2026]. Low stickiness on a weekly or episodic product is a match, not a defect; raising it is a decision to change the product's cadence, and should be argued as one.
+Gaming stickiness "leveled off at 32%" in both APAC and North America [Mixpanel | 2026 | 517.6B events, 808.2M devices]. PC median DAU/MAU is 4–5%, P75 ~7%, P90 13–15% [GameAnalytics | 2026 | 3,582 PC games ≥100 MAU, ≥4 months of 2025 data]. Both correct: stickiness measures only whether the intended cadence is daily. Tencent says the same of WeChat mini-games' 500M MAU — 「5亿月活里仍有大量用户尚未养成高频习惯」 — while WeChat itself has almost no DAU/MAU gap [WeChat Mini-Game Developer Conference | 2026]. Low stickiness on a weekly or episodic product is a match, not a defect; raising it is a decision to change the product's cadence, and should be argued as one.
 
 ## Reading a cohort triangle
 

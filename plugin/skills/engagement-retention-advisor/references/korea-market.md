@@ -19,7 +19,7 @@ Industry ₩23.85T, +3.9%; mobile 59.0%, PC 25.2%, console 5.0%; exports $8.503B
 
 ## Numbers that do not exist
 
-- **No Korean install-cohort D1/D7/D30 is published by anyone.** KOCCA measures usage rate and daily minutes; Mobile Index gates 이탈률; Airbridge's Korea benchmark [H2 2025 | 1,000+ brands] carries no day-N and no LTV; Korean IR decks disclose paying-user deltas, never retention. Stated proxy: Japan games **D1 26% / D7 11% / D30 4%** [Adjust × Sensor Tower | Jan–May 2026 | top-5,000 apps, install cohort]. Never mix it with the Japanese practitioner rule of thumb 50/30/10, which runs on a registered- or tutorial-complete denominator and is ~2× higher for that reason alone.
+- **No Korean install-cohort D1/D7/D30 is published by anyone.** KOCCA measures usage rate and daily minutes; Mobile Index gates 이탈률; Airbridge's Korea benchmark [H2 2025 | 1,000+ brands] carries no day-N and no LTV; Korean IR decks disclose paying-user deltas, never retention. Stated proxy: Japan games **D1 26% / D7 11% / D30 4%** [Adjust × Sensor Tower | Q1 2026 | apps tracked by Adjust in Japan, install cohort]. Never mix it with the Japanese practitioner rule of thumb 50/30/10, which runs on a registered- or tutorial-complete denominator and is not comparable.
 - No current 기다무 conversion rate, wait-versus-pay split or timer-optimisation result from Kakao or Naver. No Korea-specific pass-completion or login-calendar A/B numbers.
 
 ## Session design
