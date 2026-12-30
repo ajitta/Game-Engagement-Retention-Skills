@@ -223,7 +223,20 @@ a 3-run delta of that size is noise.
   the same harness at 10+ runs per case, interleaved in one window, and the difference
   clears noise: report the Fisher exact p-value next to the counts, and claim an
   improvement only below 0.05.
-- **A release below that bar says so.** This rule used to read "no version is bumped on a
+- **A changed body is held against no plugin, not only against the released body.** The owner
+  decided on 2026-12-31 that this comparison is a release criterion; the sizes and thresholds
+  here are this file's. The changed body is run beside the released body and the same message
+  typed without the plugin: at least 40 new cases, one run or more each, written by another
+  model from the skills' purposes, in messages that name no skill, with web tools on, read by
+  two model families that are not told the arm. It meets this bar when it is chosen over the
+  released body and over no plugin in at least half of the readings each, with key items no more
+  than 1/20 below either. That is a floor: two equal texts reach it about half the time, so
+  meeting it is not called better or an improvement (first rule above). A wrong fact, law or
+  store rule is corrected without waiting for this. The form graders in `evals/` say what broke;
+  passing them is no reason to ship. On that day the released body was chosen over no plugin in
+  44 of 80 readings (`docs/notes/2026-12-31-no-plugin-arm/`): over the floor, and not shown to
+  be better.
+- **A release below either bar says so.** This rule used to read "no version is bumped on a
   3-run result", and the record does not bear it out: releases have shipped on one, three
   and five runs per case and with no run at all. Three entries record that as the owner's
   choice (3.5.2: "below the CONTRIBUTING bar of 10+ runs per case"; 3.5.3; 3.6.4: "ship
