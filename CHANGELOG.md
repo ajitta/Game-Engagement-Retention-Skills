@@ -11,6 +11,11 @@ The version here is the `version` field of `plugin/.claude-plugin/plugin.json`. 
 
 ## [Unreleased]
 
+### Tooling
+
+- **A changed skill body is held against no plugin before it ships** (`CONTRIBUTING.md`, Judging a change; `evals/README.md`, Release gates): on at least 40 new cases it is chosen in at least half of the readings over the released body and over the same message without the plugin. That is a floor and no claim of an improvement. A wrong fact, law or store rule is corrected without waiting for it. By the owner's decision of 2026-12-31.
+- **Record of the first two such comparisons** (`docs/notes/2026-12-31-no-plugin-arm/`). On 40 new cases the released body is chosen over no plugin in 44 of 80 readings: no difference shown. Without the CARD block it is chosen less (31:49); without ROUTING (40:40) or LANGUAGE (39:41) no difference in choice is shown. No skill changed.
+
 ## [3.6.10] — 2026-12-31
 
 ### Fixed
