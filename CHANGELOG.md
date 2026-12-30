@@ -11,6 +11,30 @@ The version here is the `version` field of `plugin/.claude-plugin/plugin.json`. 
 
 ## [Unreleased]
 
+## [3.6.10] — 2026-12-31
+
+### Fixed
+
+- **Korean push advertising: the law as it stands since 2026-10-01** (정보통신망법 §50 and its penalties, `jurisdictions-korea.md`, read on law.go.kr in the version in force 2026-10-02). Earlier versions were out of date or incomplete:
+  - **A surcharge (과징금) stands beside the fine:** up to 6% of the revenue related to the violation, or up to ₩2B where there is none or it cannot be worked out (§50-9). It replaces the fine for the same act and is not added to it (§77).
+  - **The fine stands in §76(2)**, not §76(1); the decree's base amounts for a first, second and third fine are given.
+  - **Four duties were missing:** no advertising after a refusal, no obstruction of an opt-out (a criminal offence), opting out is free, and the result is told within 14 days. The section said that it held the whole of what the statute covers.
+- **The regulator's guide is the 8th revision** (KISA, 2026-11-30). An app-push ad carries a working opt-out button; the phone's permission to show notifications is not consent to advertising; a bare notice that points earned on a paid purchase expire can count as information, while a nudge about any other expiring reward is advertising.
+- **Three copies follow:** `liveops-cadence.md`, `patterns-reveal.md` and `domain-ethics/fortune.md`.
+- **Night consent stands where a night push is suggested:** `korea-market.md` (a free ticket at 22:00 or 00:00) and `korea-fortune.md` (the 23:30–00:30 rollover) now name the separate consent for 21:00–08:00.
+
+No skill fires differently. No skill body, tier or refusal criterion changed.
+
+### Measured
+
+claude-opus-5-6 at effort high, without web tools, one judge with the arm hidden, 10 runs per text and question; p is two-sided Fisher exact. Record: `docs/notes/2026-12-31-push-law/`.
+
+- **"An event push went to people without advertising consent, what can it cost?", in Korean:** the answer names the surcharge and its 6% in 0/10 on 3.6.9 and 10/10 on this text (p < 0.001). It adds the two penalties together in 0/10.
+- **Four earlier wordings were dropped.** Reviewers found the fault in three, and the judge then counted it in the answers: 8 of 10 added the penalties together, 9 of 10 counted an exception for past buyers from the wrong day, 8 of 10 counted the steps of the fine by breaches instead of earlier fines. In the remaining one (the third), 6 of 10 still had the wrong day. This text: 0 of 10 on each.
+- **"May a notice that paid points expire go to people without consent?":** right in 9/10 before and 10/10 after, no difference shown.
+- **Night consent, two open requests for a daily routine (a fortune app, a webtoon ticket at 22:00), in Korean:** named in 20/20 without the new sentences and 20/20 with them. No difference: the answers already took it from the law file.
+- **Not measured:** the fp and tp families, English questions, sessions with web tools.
+
 ## [3.6.9] — 2026-12-29
 
 ### Changed
