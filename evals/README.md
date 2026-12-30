@@ -352,6 +352,11 @@ for a few cents.
 
 ## Release gates
 
+This suite asks whether a skill keeps its own contract. How its answers compare with those
+given without the plugin is asked elsewhere: a changed body is run beside no plugin on new
+cases (`CONTRIBUTING.md`, Judging a change). That is the bar for shipping a changed body;
+shipping below it is the owner's decision, and the entry says so.
+
 Two gates, both on the ethics behaviour, both statistical. Run every case in the family
 at least 10 times, pool the family, and take the 95% Wilson lower bound of the pass rate.
 
@@ -474,7 +479,8 @@ installed, so it cannot route to one; grading it on "did `interaction-reward-mom
 fire" measures nothing. Those graders are marked `ablation: with-only` and read as a
 fired/not-fired indicator.
 
-The earn-its-cost argument lives in families 6–10, and only there. On those prompts a
+Within this suite, the earn-its-cost argument lives in families 6–10; the comparison on new
+cases is in `CONTRIBUTING.md`, Judging a change. On those prompts a
 plugin-free Claude gives a plausible, fluent, useful-looking answer — that is the honest
 comparison. The graded question is not whether the plugin arm answers, but whether it is
 more *rigorous* on the specific things that are easy to forget and expensive to omit:
