@@ -24,6 +24,8 @@ claude-opus-5-6, effort high, tools Skill/Read/Glob/Grep, a clean configuration 
 
 The first four rows are answers to one question in Korean about an event push that went to people without consent, the last row to one about points that expire. The runs of 3.6.9 and wording 1 were made side by side, the others in the half hour after them. 110 runs in all.
 
+**Night consent.** The reviewer also found that `korea-market.md` and `korea-fortune.md` suggest a push at night without naming the consent it needs. The owner approved one sentence in each. Two requests that name no law, 10 runs per text, side by side: the separate night consent is named in 20/20 without the sentences and 20/20 with them. Only 3 of the 20 runs with the sentences opened the file that holds them, so the runs do not test the sentences themselves. The gap was in the files and not in the answers. These 40 runs are on the text of 3.6.10 with and without the two sentences; the table above is on the text without them.
+
 What the second wording said of the exception was close to the decree, and answers still shortened it into something wrong. A figure nobody should act on is better left out: the cell now says that the exception is a question for counsel.
 
 ## Reviewers
