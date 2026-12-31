@@ -26,7 +26,7 @@ Every loss, before any retry offer: one line naming a cause the player could hav
 ## 4. Forgiveness mechanics
 
 Decide what a miss destroys before the miss: accrual pauses and earned artifacts are never erased; a **minimum-viable action** satisfies the period (one line, one mood tap, one round) so the all-or-nothing cliff never forms; the period is flexible ("4 of 7 days", a cumulative visit count), never a consecutive chain. All-or-nothing thinkers choose complete inaction over a reduced version [Segar, 2025 | n=27, qualitative, exercise] **[contested]** — small-n qualitative only, and Silverman & Barasch argue for keeping streaks.
-- **Rating price (T2b)** — rewarding return is PEGI 7; punishing non-return by "losing content or reducing progress" is **PEGI 12 from June 2026**; EU DSA Art. 28 guidelines (2025-07-14) put streaks default-off for minors.
+- **Rating price (T2b)** — rewarding return sets a minimum PEGI age; punishing non-return by "losing content or reducing progress" a higher one; the EU DSA Art. 28 guidelines put streaks default-off for minors. Current ages: `${CLAUDE_SKILL_DIR}/../engagement-retention-advisor/references/jurisdictions.md` names the page.
 
 ## 5. Streak repair
 

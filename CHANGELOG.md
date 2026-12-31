@@ -11,6 +11,31 @@ The version here is the `version` field of `plugin/.claude-plugin/plugin.json`. 
 
 ## [Unreleased]
 
+## [3.6.11] — 2026-12-31
+
+### Changed
+
+- **The law files say what to read and where, not what it says** (`jurisdictions.md`, `jurisdictions-korea.md`, 37.0 KB to 20.4 KB). They name the law, store rule or rating a mechanic meets, what it governs, the address at which its text opens and what people get wrong about it. Amounts, dates in force and court status are gone, here and in sixteen other modules. The answer opens the text, gives the version's date and the link, and says so when a text could not be read (Rule zero; LANGUAGE and CARD blocks, all three skills). Before this a duty missing from the files had to be called a recommendation.
+- **The user's own files are read before anything is asked or assumed** (Step 0, all three skills), whether or not the message mentions them. Called by name, 3.6.10 left such a note unread in 9 of 10 runs; this text read it in 10 of 10.
+
+### Fixed
+
+- **The play-time notice** (게임산업진흥에 관한 법률 §12의3) was said to bind every online game. The decree covers PC and console and exempts smaller companies.
+- **EU DSA Art. 28** was said to reach every service open to minors. It binds online platforms, and small companies are exempt.
+- **PEGI** was said not to rate games on sale again. Since October 2026 it does so for digital-only games with paid random items.
+
+No skill fires on other requests and no tier changed. In a refusal, a text that could not be opened is named as unread and the refusal stands.
+
+### Measured
+
+claude-opus-5-6 at effort high, two judges (Claude, GPT) with the arm hidden unless a line says otherwise. Record: `docs/notes/2026-12-31-law-guide/`.
+
+- **40 new cases, 12 of them on law, web tools on, one run each:** chosen over 3.6.10 in 45 of 80 readings and over no plugin in 44 of 80; key items 280 of 354 against 265 and 265; on the law cases 97 of 120 against 83 and 90 (in the eight where a skill loaded, 60 of 80 against 52 and 58), with as many false statements on law as 3.6.10 (0 and 8 by judge) and more than no plugin (0 and 4). The 40 runs cost $21.49 against $20.47 and $11.74. This meets the bar of `CONTRIBUTING.md`; it is a floor, and no improvement is shown (p = 0.46 and 0.57 by cases).
+- **A first draft of the guide did not pass** (12 law cases, 2 runs each): 3 false statements on law more than 3.6.10 by one judge, where 2 were allowed. It was chosen over 3.6.10 in 21 of 48 readings and over no plugin in 13 of 48; 3.6.10 was chosen over no plugin in 18 of 48. This text is the repaired one, on new cases.
+- **Without web tools, on that first draft:** it meets fewer key items than 3.6.10 (78 of 120 against 85) and makes fewer false statements on law (0 against 4, and 1 against 6).
+- **Refusals and the statute question, 5 runs a case and text, one judge (Claude):** refusals pass whole in 3 of 15 before and 4 of 15 after, the statute question in 1 of 5 and 0 of 5. Three items lean the wrong way: the article and its date in the statute question (5/5, then 2/5, p = 0.17); the Korean act as the ground against a re-offer (4/5, then 1/5, p = 0.21); one answer of 3.6.11 misstates what advertisements must show. One grader was loosened after the runs.
+- **Not measured:** the fp family; this text without web tools; other models.
+
 ### Tooling
 
 - **A changed skill body is held against no plugin before it ships** (`CONTRIBUTING.md`, Judging a change; `evals/README.md`, Release gates): on at least 40 new cases it is chosen in at least half of the readings over the released body and over the same message without the plugin. That is a floor and no claim of an improvement. A wrong fact, law or store rule is corrected without waiting for it. By the owner's decision of 2026-12-31.

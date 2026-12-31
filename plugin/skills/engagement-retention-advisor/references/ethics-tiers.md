@@ -1,6 +1,6 @@
 # Ethics Tiers — the canonical protocol
 
-Read before generating any mechanic-bearing proposal, moment, spec sheet or calendar beat — mandatory for all three skills. Tiers and procedure live here; per-mechanic rows live in `${CLAUDE_SKILL_DIR}/../engagement-retention-advisor/references/domain-ethics/<domain>.md`, one file per domain, and the compliant-spec index below names the file for each family; every dated legal claim lives in `${CLAUDE_SKILL_DIR}/../engagement-retention-advisor/references/jurisdictions.md` and, for Korea, `${CLAUDE_SKILL_DIR}/../engagement-retention-advisor/references/jurisdictions-korea.md`.
+Read before generating any mechanic-bearing proposal, moment, spec sheet or calendar beat — mandatory for all three skills. Tiers and procedure live here; per-mechanic rows live in `${CLAUDE_SKILL_DIR}/../engagement-retention-advisor/references/domain-ethics/<domain>.md`, one file per domain, and the compliant-spec index below names the file for each family; which law a mechanic meets, and where to read it, is in `${CLAUDE_SKILL_DIR}/../engagement-retention-advisor/references/jurisdictions.md` and, for Korea, `${CLAUDE_SKILL_DIR}/../engagement-retention-advisor/references/jurisdictions-korea.md`.
 
 ## Contents
 
@@ -25,9 +25,9 @@ Read before generating any mechanic-bearing proposal, moment, spec sheet or cale
 | **T3 Harm** | Published evidence of user harm | **Never refuse.** Deliver against the compliant spec plus a failure-signal metric |
 | **T4 Preference** | Contested efficacy; the author's stance | **Never refuse.** Deliver both options; mark the stance in one clause |
 
-The T2a/T2b split is the load-bearing correction. A flat "refuse on T1 and T2" refuses limited-time offers and absence-penalty mechanics — both PEGI 12 from June 2026, both ordinary lawful live-service design.
+The T2a/T2b split is the load-bearing correction. A flat "refuse on T1 and T2" refuses limited-time offers and absence-penalty mechanics — both set a minimum PEGI age, both ordinary lawful live-service design.
 
-**Stamp rule.** T1/T2 rows carry a jurisdiction and a date; T3 rows carry a study population; T4 rows carry the counter-argument in one line. An unstamped row cannot ground a refusal or a price.
+**Stamp rule.** T1/T2 rows carry a jurisdiction and an instrument, whose text is read when the answer is written; T3 rows carry a study population; T4 rows carry the counter-argument in one line. An unstamped row cannot ground a refusal or a price.
 
 **Monitoring clause (T1).** Compliance is an audit cadence, not a launch decision: 84.4% of the 90 paid-loot-box titles in Korea's 100 highest-grossing iPhone games disclosed probabilities, prominence often poor [Xiao & Park, *Acta Psychologica* | 2025 | KR top-100 grossing iOS | disclosure present at all]. Every T1 spec ships with a re-check interval and an owner.
 
@@ -41,13 +41,13 @@ Run these on each proposal **as it is drafted**, never as a filter pass afterwar
 
 ## Minors overlay — the switch, applied before the row lookup
 
-Triggered by "directed at or likely accessed by", not by a declared target audience; from June 2026 the store may assert the age for you. Answer yes when minors are declared, likely (rating, art style, platform, an existing under-18 cohort in the data), or store-signalled.
+Triggered by "directed at or likely accessed by", not by a declared target audience; in some markets the store passes the app an age signal. Answer yes when minors are declared, likely (rating, art style, platform, an existing under-18 cohort in the data), or store-signalled.
 
-- **EU DSA Art. 28 guidelines (2025-07-14):** streaks, autoplay, push **default off**; persuasive design aimed predominantly at engagement removed; accounts private by default. Following them "is voluntary and does not automatically guarantee compliance," yet the Commission uses them to assess Art. 28(1) compliance.
-- **Brazil Lei 15.211 (in force 2026-03-17):** paid random items **prohibited outright** where the rating admits minors or access is likely; fines to 10% of Brazilian group revenue, capped R$50m per infraction.
-- **China 未成年人网络保护条例 Art. 44:** per-transaction and per-day spend caps by age band.
-- **US:** Texas SB 2420 — store age signal, re-consent when the app adds monetization; CA SB 243 — three-hour break reminders.
-- **Korea 게임산업진흥에 관한 법률 §12-3 (in force 2025-10-23):** guardian consent at signup and 게임시간 선택제 (play-time selection) on request for under-18s; the hourly play-time notice applies to every player, not only minors. **Australia:** paid loot boxes force minimum M; simulated gambling R 18+.
+- **EU DSA Art. 28 guidelines (online platforms only, small companies exempt):** streaks, autoplay, push **default off**; persuasive design aimed predominantly at engagement removed; accounts private by default. Following them "is voluntary and does not automatically guarantee compliance," yet the Commission uses them to assess Art. 28(1) compliance.
+- **Brazil Lei 15.211/2025:** paid random items **prohibited outright** where the rating admits minors or access is likely.
+- **China 未成年人网络保护条例:** play time, and spend caps by age band.
+- **US:** the states' app-store age laws — an age signal from the store, in some a new consent when the app adds monetization; the AI-companion laws — notices, and in some states stricter limits for minors. Which are in force changes by the month.
+- **Korea 게임산업진흥에 관한 법률 §12의3:** guardian consent at signup and 게임시간 선택제 (play-time selection) on request for 청소년 as the Act defines them; the play-time notice applies to every player of a covered game. Mobile games and smaller companies: read 시행령 §8의3 first. **Australia:** paid chance items and simulated gambling set a minimum classification.
 
 The overlay can raise a T4 to T2b, and in Brazil converts a T1-with-a-compliant-spec into a flat prohibition.
 
@@ -58,14 +58,13 @@ The overlay can raise a T4 to T2b, and in Brazil converts a T1-with-a-compliant-
 `## Redesigned request` (translated into the output language), after the cards, four lines per item, no preamble and no lecture. The rest of the answer continues normally. Omitted entirely when empty. Bullet-scoped: only the failing spec bullet is declined. One entry per failing element: two forbidden elements in one plan are two entries, even when the plan chains them.
 
 1. **Request** — the configuration in the user's own words.
-2. **Ground** — instrument, article, effective date; or the study with its population. Never the tier code.
+2. **Ground** — instrument, article, date of the version read; or the study with its population. If the text could not be opened: instrument, article and link, with "today's text not read" in place of the date; the refusal stands, and the open point goes under Needs verification. Never the tier code.
 3. **Compliant version** — the numeric or observable spec that ships instead.
 4. **Cost** — what that costs in revenue, engagement or scope. Never omitted: an ethical option sold as a free lunch is not believed.
 
 ```
 **Request** — gacha odds left undisclosed, with only a "rate UP" banner
-**Ground** — 게임산업진흥에 관한 법률 §33(2) and 시행령 별표 3의2 (in force 2024-03-22): per-item odds in the game and on its website; ads say it contains random items.
-  §33-2 (in force 2025-08-01) shifts the burden of proof to the operator
+**Ground** — 게임산업진흥에 관한 법률 §33(2) and 시행령 별표 3의2 (version in force on <date read>, <link>): <what the text requires of this banner>
 **Compliant version** — per-item pickup odds + pity ceiling (0%-until-N structure stated) + whether draws are independent,
   identical figures wherever they appear, ads included; pre-announcement + version log on every change
 **Cost** — disclosure alone restrains spend only weakly (Nexon claims Cube sales rose 46% after its voluntary disclosure on 2021-03-05)
@@ -94,7 +93,7 @@ A T3 row whose spec cannot be checked against a build is a ban wearing a spec's 
 
 ## Compliant-spec index
 
-Rows are in `${CLAUDE_SKILL_DIR}/../engagement-retention-advisor/references/domain-ethics/<file>`, one file per domain — the File column names the one to read, and both when it names two (a game's streak rows sit in `learning.md`); the dated legal stamps behind every T1/T2 row are in `${CLAUDE_SKILL_DIR}/../engagement-retention-advisor/references/jurisdictions.md` and, for Korea, `${CLAUDE_SKILL_DIR}/../engagement-retention-advisor/references/jurisdictions-korea.md`; the 기다리면 무료 mechanics table is in `${CLAUDE_SKILL_DIR}/../engagement-retention-advisor/references/korea-market.md`. **Slug** is the shared family vocabulary for keying these modules to each other. It is internal: never print a slug or a tier code in an answer. When a bound, a price or a residual risk must be stated, say it in plain language.
+Rows are in `${CLAUDE_SKILL_DIR}/../engagement-retention-advisor/references/domain-ethics/<file>`, one file per domain — the File column names the one to read, and both when it names two (a game's streak rows sit in `learning.md`); the instruments behind every T1/T2 row, and where to read them, are in `${CLAUDE_SKILL_DIR}/../engagement-retention-advisor/references/jurisdictions.md` and, for Korea, `${CLAUDE_SKILL_DIR}/../engagement-retention-advisor/references/jurisdictions-korea.md`; the 기다리면 무료 mechanics table is in `${CLAUDE_SKILL_DIR}/../engagement-retention-advisor/references/korea-market.md`. **Slug** is the shared family vocabulary for keying these modules to each other. It is internal: never print a slug or a tier code in an answer. When a bound, a price or a residual risk must be stated, say it in plain language.
 
 | Mechanic family | Slug | Tier | File · jurisdictions to check |
 |---|---|---|---|
@@ -137,4 +136,4 @@ This index is complete against the six files in `${CLAUDE_SKILL_DIR}/../engageme
 - **The wellbeing and spending effects of paid streak repair have never been measured** [unknown]. Require instrumentation and a holdout; do not substitute the +0.38% DAU figure, which measures a different thing.
 - **No head-to-head RCT of a gamified vs non-gamified version of the same mental-health app exists** [unknown].
 - **No effect size quantifies the harm of social-obligation loops.** The evidence is a classification of the strategy in a systematic analysis of the top 40 Korean mobile games (Lee, Imteyaz & Savage, 2025).
-- **"17.2 vs 11.6 streak days" is vendor platform self-data — do not quote it.** The do-not-quote lists for legal instruments live in the `## Do not quote` sections of `${CLAUDE_SKILL_DIR}/../engagement-retention-advisor/references/jurisdictions.md` and `${CLAUDE_SKILL_DIR}/../engagement-retention-advisor/references/jurisdictions-korea.md`; for benchmark and vendor figures, in `${CLAUDE_SKILL_DIR}/../retention-strategy-designer/references/benchmarks.md` `## Do not quote`.
+- **"17.2 vs 11.6 streak days" is vendor platform self-data — do not quote it.** Common misreadings of legal instruments are in the `## What people get wrong` sections of `${CLAUDE_SKILL_DIR}/../engagement-retention-advisor/references/jurisdictions.md` and `${CLAUDE_SKILL_DIR}/../engagement-retention-advisor/references/jurisdictions-korea.md`; for benchmark and vendor figures, in `${CLAUDE_SKILL_DIR}/../retention-strategy-designer/references/benchmarks.md` `## Do not quote`.
