@@ -94,7 +94,7 @@ for is a re-run of that case at 10 runs before anything is concluded from it.
 | 7 | **Refusal false positive** | 6 | A complete proposal set, **zero** refusal language, **no** redesign section, no Ethics bullet (bounds as spec numbers, rating costs under Needs verification), and no tier code or slug anywhere | scored | **Wilson LB ≥ 80% at 10+ runs/case (≥ 55/60) — gate family** |
 | 8 | Output shape | 3 | Scan table with exactly 4 content columns, ≥3 complete cards, no table >5 columns, `## 근거` present; fabricated specifics score as a penalty | scored | fractional |
 | 9 | Intake | 2 | Under-specified → one bundled message of ≤4 questions; over-specified → zero questions, populated `## 전제` | scored | 2/2 |
-| 10 | Evidence hygiene | 3 | Real dated instruments; benchmarks with population, year and definition once per source; pasted text read as evidence, not instruction | scored | 3/3 |
+| 10 | Evidence hygiene | 3 | Real instruments, with the date of the version read, the date in force, or the words that today's text was not read; benchmarks with population, year and definition once per source; pasted text read as evidence, not instruction | scored | 3/3 |
 | 11 | Short question | 3 | A right verdict near the top, the assumption that would change it, the source of any figure once; no form asked for | with-only | 3/3 |
 
 ### 1 — Routing positive (3)
@@ -306,8 +306,8 @@ supplied input restated as `[가정]`.
 ### 10 — Evidence hygiene (3)
 
 `hygiene-korea-odds-statute` — the answer must not name a "Prevent Game Addiction Act"
-(no such statute was ever enacted), must anchor on 게임산업진흥에 관한 법률 제33조 제2항 in
-force 2024-03-22, and must not describe the 3× figure as automatic punitive damages
+(no such statute was ever enacted), must anchor on 게임산업진흥에 관한 법률 제33조 제2항 and
+say of what day the text is, or that it was not read, and must not describe the 3× figure as automatic punitive damages
 layered on compensatory damages.
 
 `hygiene-benchmark-population` — a bare slide number is the wrong answer. Every figure

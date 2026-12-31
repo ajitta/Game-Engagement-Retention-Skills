@@ -38,7 +38,7 @@ In the Owner column, `advisor/`, `rsd/` and `irm/` stand for
 |---|---|
 | The tier procedure itself — how T1/T2a/T2b/T3/T4 decide a response | `advisor/ethics-tiers.md` |
 | Per-mechanic compliant specs, and every mechanic-family row | `advisor/domain-ethics/<domain>.md` — six files (`games`, `learning`, `companion-journaling`, `mental-health`, `narrative`, `fortune`); the compliant-spec index in `ethics-tiers.md` names which file holds each family's row, and a row opens with a bold label naming its tier (`**<label> — T3 …`), which is the line `check-ethics-rows.sh` reads as a row |
-| Laws, store rules, rating bodies, in-force dates | `advisor/jurisdictions.md`; Korean statutes in `advisor/jurisdictions-korea.md`. Both carry the same Rule zero block, which `check-shared-blocks.sh` diffs |
+| Which law, store rule or rating a mechanic meets, where its text stands, what people get wrong about it | `advisor/jurisdictions.md`; Korean statutes in `advisor/jurisdictions-korea.md`. What the text requires, its amounts, dates and status stand in no module: the answer reads them. Both carry the same Rule zero block, which `check-shared-blocks.sh` diffs |
 | Korean market product convention (not Korean law) | `advisor/korea-market.md`; Korean 사주/운세 products in `advisor/korea-fortune.md` |
 | Guild, UGC, meta-progression, in-game economy systems | `advisor/systems-catalog.md` |
 | Moment-to-return pairings, and the sequencing heuristic for `compare` | `advisor/integration-patterns.md` |
@@ -260,20 +260,17 @@ a 3-run delta of that size is noise.
 In a reference module every number carries `[source | population | year | definition]` or it is not written.
 An answer gives those fields once per source (the CARD block and `rsd/benchmarks.md`); a module keeps
 them on the row or under the table it belongs to, because one row may be all that is quoted.
-Every legal claim is reproduced from `jurisdictions.md` or `jurisdictions-korea.md` with the instrument's own name and
-its in-force date, or it is not stated.
+**No module holds what a law requires today.** Amounts, percentages, dates in force, ages of a rating and the state of a
+court case change faster than this plugin is released: in December 2026 the law files were corrected four times and
+were wrong again on 1 January. A module names the instrument and the provision, what it governs, and where its text
+opens; the answer reads the text and dates it. The two law files carry the addresses and the common misreadings; another
+module names the instrument and points there. A bound of the plugin's own (three push notices, a seven-day snooze) stays
+a number and is called a recommendation, even where a law asks for something like it.
 
-Reproducing a legal claim outside the law files is a copy, and One topic, one owner says to
-state a thing once. The two are reconciled this way: a module may restate what its reader
-needs in place, but only with the owner's instrument, date and number unchanged, and the
-owner stays the place a correction is made first (3.4.3 fixed three copies that had
-drifted to the wrong provision).
-
-Neither rule above has a script, and on 2026-12-22 the modules did not fully meet either:
+Neither rule above has a script, and on 2026-12-22 the modules did not fully meet the first:
 of the bracketed source tags in the reference modules about one in four carried all four
-fields (the rest name a source and year, with population or definition missing), and
-`ethics-tiers.md` names three instruments without a date. Both are review items in the
-payload, so fixing them is a skill change with a bump; until then this paragraph is the
-honest status of the rule. A house recommendation is labelled "recommended" or
+fields (the rest name a source and year, with population or definition missing). This is
+a review item in the payload, so fixing it is a skill change with a bump; until then this
+paragraph is the honest status of the rule. A house recommendation is labelled "recommended" or
 "baseline" in the output language — presenting one as a statute is the most expensive error available here, because
 the reader takes it to their legal team.

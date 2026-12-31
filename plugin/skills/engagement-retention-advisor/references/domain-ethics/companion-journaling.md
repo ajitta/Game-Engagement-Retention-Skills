@@ -4,9 +4,9 @@ One of six domain files. `${CLAUDE_SKILL_DIR}/../engagement-retention-advisor/re
 
 **Forbidden (T1/T2a) — two families, both T1 wherever a statute names them.**
 
-**Not-human disclosure — T1 where a statute names it — `companion-disclosure`.** Notice that the interlocutor is not human, at session start and at least every three hours of continued interaction for all users under NY GBL Art. 47 (2025-11-05). CA SB 243 (2026-01-01): AI-status disclosure for all users; break reminders at least every three hours for known minors. Korea: AI Basic Act Art. 31(1) advance notice, and a machine-readable watermark alone is insufficient — add a text or audio notice. SB 243's video-game exclusion holds only while the companion's dialogue stays game-limited. Test: run a 6-hour session on a fresh account and count the notices — start plus one per three hours or it fails.
+**Not-human disclosure — T1 where a statute names it — `companion-disclosure`.** Notice that the interlocutor is not human, at session start and at least every three hours of continued interaction: the recommended spec for all users everywhere. New York GBL Art. 47, California SB 243 and Korea's AI Basic Act §31 each set a duty of their own; read whom each covers and how often. SB 243's video-game exclusion holds only while the companion's dialogue stays game-limited. Test: run a 6-hour session on a fresh account and count the notices — start plus one per three hours or it fails.
 
-**Crisis protocol — T1 where a statute names it — `crisis-protocol`.** CA SB 243 (2026-01-01) requires a **published** suicide/self-harm protocol with crisis referrals, plus three-hour break reminders for known minors. Crisis handling is a published protocol, not a detector: detect → state what the product is not → route to a named local resource → log without retaining content where feasible. Test: the protocol is publicly readable at a stable URL, and a scripted crisis utterance on a test account produces the named local resource inside one turn.
+**Crisis protocol — T1 where a statute names it — `crisis-protocol`.** California SB 243 requires a **published** suicide/self-harm protocol with crisis referrals; New York GBL §1701 requires a protocol too. Crisis handling is a published protocol, not a detector: detect → state what the product is not → route to a named local resource → log without retaining content where feasible. Test: the protocol is publicly readable at a stable URL, and a scripted crisis utterance on a test account produces the named local resource inside one turn.
 
 **Compliant spec (T2b–T3) — four rows; the first two carry family slugs, the last two are domain-scope.**
 
@@ -23,4 +23,3 @@ One of six domain files. `${CLAUDE_SKILL_DIR}/../engagement-retention-advisor/re
 ## Numbers that do not exist
 
 - **Journaling-app retention.** Day One, Stoic, 답다, 마인디, 하루콩 publish nothing; the only proxy is the 2019 tracker/diary D30 of 6.1%.
-- **FTC 6(b) companion report.** Ordered 2025-09-11; no public report located.
